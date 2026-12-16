@@ -1,0 +1,263 @@
+//! FoolMoon Ecosystem Bridge for MoonTask (AGPL-3.0-or-later, derived from Ray-lea/Argus):
+//! 1. Registers MoonTask in `%APPDATA%\FoolMoon\shared\apps.json` so FoolMoon Launcher & Hub discover it.
+//! 2. Watches `%APPDATA%\FoolMoon\shared\theme.json` and applies FoolMoon's full live Palette
+//!    (Editorial Cream Matte Paper, Blood Moon Matte Velvet, Nebula Matte Indigo) to every MoonTask
+//!    window without restarting.
+//! 3. Trims cold startup working-set pages back to Windows once startup settles and periodically
+//!    while idle so MoonTask stays feather-light in RAM.
+
+use gpui_kit::{App, Hsla, rgb};
+use serde::Deserialize;
+use std::collections::BTreeMap;
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{OnceLock, RwLock};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+#[derive(Deserialize, Clone, Debug, Default, PartialEq)]
+struct SharedTheme {
+    #[serde(default)]
+    base: String,
+    #[serde(default)]
+    name: String,
+    #[serde(default)]
+    accent: String,
+    #[serde(default)]
+    tint: String,
+    #[serde(default)]
+    material: String,
+    #[serde(default)]
+    paper: String,
+    #[serde(default)]
+    colors: BTreeMap<String, String>,
+}
+
+static ACTIVE_THEME: OnceLock<RwLock<Option<SharedTheme>>> = OnceLock::new();
+static THEME_GEN: AtomicU64 = AtomicU64::new(0);
+static INITIALIZED: AtomicBool = AtomicBool::new(false);
+
+fn active_theme() -> &'static RwLock<Option<SharedTheme>> {
+    ACTIVE_THEME.get_or_init(|| RwLock::new(None))
+}
+
+pub fn theme_generation() -> u64 {
+    THEME_GEN.load(Ordering::Relaxed)
+}
+
+pub fn shared_dir() -> PathBuf {
+    std::env::var_os("APPDATA")
+        .map(PathBuf::from)
+        .unwrap_or_else(std::env::temp_dir)
+        .join("FoolMoon")
+        .join("shared")
+}
+
+fn parse_hex_rgb(s: &str) -> Option<u32> {
+    let h = s.trim().strip_prefix('#')?;
+    if h.len() != 6 || !h.chars().all(|c| c.is_ascii_hexdigit()) {
+        return None;
+    }
+    u32::from_str_radix(h, 16).ok()
+}
+
+fn hex(c: u32) -> Hsla {
+    rgb(c).into()
+}
+
+fn hexa(c: u32, a: f32) -> Hsla {
+    let mut h: Hsla = rgb(c).into();
+    h.a = a;
+    h
+}
+
+fn mix(a: u32, b: u32, t: f32) -> u32 {
+    let ch = |s: u32| {
+        let (x, y) = (((a >> s) & 255) as f32, ((b >> s) & 255) as f32);
+        ((x + (y - x) * t).round().clamp(0.0, 255.0) as u32) << s
+    };
+    ch(16) | ch(8) | ch(0)
+}
+
+fn is_light(c: u32) -> bool {
+    let (r, g, b) = (((c >> 16) & 255) as f32, ((c >> 8) & 255) as f32, (c & 255) as f32);
+    (0.299 * r + 0.587 * g + 0.114 * b) / 255.0 > 0.58
+}
+
+fn reload_shared_theme() -> bool {
+    let p = shared_dir().join("theme.json");
+    let next = std::fs::read(&p).ok().and_then(|b| {
+        let slice = b.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(&b);
+        serde_json::from_slice::<SharedTheme>(slice).ok()
+    });
+    let mut g = active_theme().write().unwrap_or_else(|e| e.into_inner());
+    if *g == next {
+        return false;
+    }
+    *g = next;
+    THEME_GEN.fetch_add(1, Ordering::Relaxed);
+    true
+}
+
+/// Applies the live FoolMoon shared theme onto MoonTask's GPUI Palette.
+pub fn apply_palette(p: &mut crate::frontend::theme::Palette) {
+    let guard = active_theme().read().unwrap_or_else(|e| e.into_inner());
+    let Some(t) = guard.as_ref() else { return };
+
+    let acc_hex = if !t.accent.is_empty() {
+        t.accent.as_str()
+    } else if let Some(c) = t.colors.get("acc") {
+        c.as_str()
+    } else if t.base == "new" {
+        "#4C8DFF"
+    } else {
+        "#E5383B"
+    };
+    let acc = parse_hex_rgb(acc_hex).unwrap_or(0xE5383B);
+
+    if t.material == "paper" {
+        let paper = parse_hex_rgb(&t.paper).unwrap_or(0xEFE8DA);
+        if is_light(paper) {
+            let layer = mix(paper, 0xFFFFFF, 0.42);
+            let strong = mix(paper, 0x000000, 0.055);
+            let flyout = mix(paper, 0xFFFFFF, 0.65);
+            let ink = 0x1D1916;
+            p.dark = false;
+            p.background = hex(paper);
+            p.layer = hex(layer);
+            p.chart_surface = hex(layer);
+            p.layer_strong = hex(strong);
+            p.flyout = hex(flyout);
+            p.tip = hex(flyout);
+            p.face = hex(layer);
+            p.raised = hex(flyout);
+            p.control = hexa(ink, 0.05);
+            p.control_face = hexa(ink, 0.05);
+            p.control_hover = hexa(ink, 0.09);
+            p.control_checked = hexa(acc, 0.16);
+            p.control_edge = hexa(ink, 0.14);
+            p.hover = hexa(ink, 0.06);
+            p.hover_strong = hexa(ink, 0.10);
+            p.press = hexa(ink, 0.12);
+            p.stroke = hexa(ink, 0.11);
+            p.stroke_strong = hexa(ink, 0.18);
+            p.ink = hex(ink);
+            p.muted = hexa(ink, 0.68);
+            p.faint = hexa(ink, 0.48);
+            p.glyph = hexa(ink, 0.55);
+            p.accent = hex(acc);
+            p.on_accent = if is_light(acc) { hex(0x181512) } else { hex(0xFAF7F2) };
+            return;
+        }
+    }
+
+    let base_tint = parse_hex_rgb(&t.tint)
+        .or_else(|| t.colors.get("tint").and_then(|s| parse_hex_rgb(s)))
+        .unwrap_or_else(|| if t.base == "blood" { 0x1A1014 } else { 0x14161D });
+
+    let bg = mix(base_tint, 0x09090C, 0.16);
+    let layer = mix(bg, 0xFFFFFF, 0.045);
+    let strong = mix(bg, 0xFFFFFF, 0.09);
+    let flyout = mix(bg, 0xFFFFFF, 0.11);
+    let ink = 0xF3F1F5;
+
+    p.dark = true;
+    p.background = hex(bg);
+    p.layer = hex(layer);
+    p.chart_surface = hex(layer);
+    p.layer_strong = hex(strong);
+    p.flyout = hex(flyout);
+    p.tip = hex(flyout);
+    p.face = hex(layer);
+    p.raised = hex(flyout);
+    p.control = hexa(0xFFFFFF, 0.055);
+    p.control_face = hexa(0xFFFFFF, 0.055);
+    p.control_hover = hexa(0xFFFFFF, 0.095);
+    p.control_checked = hexa(acc, 0.22);
+    p.control_edge = hexa(acc, 0.24);
+    p.hover = hexa(0xFFFFFF, 0.065);
+    p.hover_strong = hexa(0xFFFFFF, 0.11);
+    p.press = hexa(0xFFFFFF, 0.13);
+    p.stroke = hexa(acc, 0.16);
+    p.stroke_strong = hexa(acc, 0.28);
+    p.ink = hexa(ink, 0.95);
+    p.muted = hexa(ink, 0.70);
+    p.faint = hexa(ink, 0.46);
+    p.glyph = hexa(ink, 0.55);
+    p.accent = hex(acc);
+    p.on_accent = if is_light(acc) { hex(0x111114) } else { hex(0xFAF8FC) };
+}
+
+fn register_app() {
+    let dir = shared_dir();
+    let _ = std::fs::create_dir_all(&dir);
+    let path = dir.join("apps.json");
+    let mut map: serde_json::Map<String, serde_json::Value> = std::fs::read(&path)
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok())
+        .unwrap_or_default();
+    let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default();
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    map.insert(
+        "moontask".into(),
+        serde_json::json!({
+            "name": "MoonTask",
+            "exe": exe,
+            "version": env!("CARGO_PKG_VERSION"),
+            "updatedAt": now,
+        }),
+    );
+    if let Ok(bytes) = serde_json::to_vec_pretty(&map) {
+        let tmp = path.with_extension("tmp");
+        if std::fs::write(&tmp, bytes).is_ok() {
+            let _ = std::fs::rename(&tmp, &path);
+        }
+    }
+}
+
+pub fn init(cx: &mut App) {
+    if INITIALIZED.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    std::thread::spawn(register_app);
+    reload_shared_theme();
+
+    // Lightweight mtime poll on %APPDATA%\FoolMoon\shared\theme.json using GPUI's native timer
+    cx.spawn(async move |cx| {
+        let path = shared_dir().join("theme.json");
+        let mut last_mtime = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
+        loop {
+            cx.background_executor().timer(Duration::from_millis(450)).await;
+            let now_mtime = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
+            if now_mtime != last_mtime {
+                last_mtime = now_mtime;
+                if reload_shared_theme() {
+                    let _ = cx.update(|cx| cx.refresh_windows());
+                }
+            }
+        }
+    })
+    .detach();
+
+    // Smart working-set trimmer: returns cold startup pages back to Windows once startup settles.
+    #[cfg(windows)]
+    std::thread::Builder::new()
+        .name("moontask-ram-trim".into())
+        .spawn(|| {
+            std::thread::sleep(Duration::from_secs(6));
+            trim_working_set();
+            loop {
+                std::thread::sleep(Duration::from_secs(90));
+                trim_working_set();
+            }
+        })
+        .ok();
+}
+
+#[cfg(windows)]
+fn trim_working_set() {
+    use windows::Win32::System::Memory::{SetProcessWorkingSetSizeEx, SETPROCESSWORKINGSETSIZEEX_FLAGS};
+    use windows::Win32::System::Threading::GetCurrentProcess;
+    unsafe {
+        let _ = SetProcessWorkingSetSizeEx(GetCurrentProcess(), usize::MAX, usize::MAX, SETPROCESSWORKINGSETSIZEEX_FLAGS(0));
+    }
+}
