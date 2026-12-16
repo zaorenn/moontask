@@ -29,6 +29,8 @@ struct SharedTheme {
     #[serde(default)]
     paper: String,
     #[serde(default)]
+    opacity: Option<f32>,
+    #[serde(default)]
     colors: BTreeMap<String, String>,
 }
 
@@ -114,6 +116,67 @@ pub fn apply_palette(p: &mut crate::frontend::theme::Palette) {
     };
     let acc = parse_hex_rgb(acc_hex).unwrap_or(0xE5383B);
 
+    if t.material == "neumorph" {
+        let base_hex = if !t.paper.is_empty() { t.paper.as_str() } else if !t.tint.is_empty() { t.tint.as_str() } else { "#E7EBF0" };
+        let bg = parse_hex_rgb(base_hex).unwrap_or(0xE7EBF0);
+        if is_light(bg) {
+            let ink = 0x1B2028;
+            p.dark = false;
+            p.background = hex(bg);
+            p.layer = hex(mix(bg, 0xFFFFFF, 0.28));
+            p.chart_surface = hex(mix(bg, 0xA2AEBD, 0.08));
+            p.layer_strong = hex(mix(bg, 0xA2AEBD, 0.14));
+            p.flyout = hex(mix(bg, 0xFFFFFF, 0.55));
+            p.tip = hex(mix(bg, 0xFFFFFF, 0.65));
+            p.face = hex(bg);
+            p.raised = hex(mix(bg, 0xFFFFFF, 0.36));
+            p.control = hex(mix(bg, 0xFFFFFF, 0.34));
+            p.control_face = hex(mix(bg, 0xFFFFFF, 0.34));
+            p.control_hover = hex(mix(bg, 0xFFFFFF, 0.52));
+            p.control_checked = hexa(acc, 0.15);
+            p.control_edge = hexa(0xFFFFFF, 0.72);
+            p.hover = hexa(ink, 0.045);
+            p.hover_strong = hexa(ink, 0.08);
+            p.press = hexa(ink, 0.11);
+            p.stroke = hexa(0x8D9BB0, 0.28);
+            p.stroke_strong = hexa(0x8D9BB0, 0.44);
+            p.ink = hex(ink);
+            p.muted = hexa(ink, 0.70);
+            p.faint = hexa(ink, 0.50);
+            p.glyph = hexa(ink, 0.58);
+            p.accent = hex(acc);
+            p.on_accent = if is_light(acc) { hex(0x16191D) } else { hex(0xFAFBFD) };
+            return;
+        }
+        let ink = 0xEEF1F6;
+        p.dark = true;
+        p.background = hex(bg);
+        p.layer = hex(mix(bg, 0xFFFFFF, 0.035));
+        p.chart_surface = hex(mix(bg, 0x000000, 0.14));
+        p.layer_strong = hex(mix(bg, 0xFFFFFF, 0.075));
+        p.flyout = hex(mix(bg, 0xFFFFFF, 0.09));
+        p.tip = hex(mix(bg, 0xFFFFFF, 0.11));
+        p.face = hex(bg);
+        p.raised = hex(mix(bg, 0xFFFFFF, 0.05));
+        p.control = hex(mix(bg, 0xFFFFFF, 0.045));
+        p.control_face = hex(mix(bg, 0xFFFFFF, 0.045));
+        p.control_hover = hex(mix(bg, 0xFFFFFF, 0.08));
+        p.control_checked = hexa(acc, 0.20);
+        p.control_edge = hexa(0xFFFFFF, 0.07);
+        p.hover = hexa(0xFFFFFF, 0.05);
+        p.hover_strong = hexa(0xFFFFFF, 0.09);
+        p.press = hexa(0x000000, 0.24);
+        p.stroke = hexa(0xFFFFFF, 0.07);
+        p.stroke_strong = hexa(0xFFFFFF, 0.14);
+        p.ink = hex(ink);
+        p.muted = hexa(ink, 0.68);
+        p.faint = hexa(ink, 0.46);
+        p.glyph = hexa(ink, 0.56);
+        p.accent = hex(acc);
+        p.on_accent = if is_light(acc) { hex(0x16191D) } else { hex(0xFAFBFD) };
+        return;
+    }
+
     if t.material == "paper" {
         let paper = parse_hex_rgb(&t.paper).unwrap_or(0xEFE8DA);
         if is_light(paper) {
@@ -160,9 +223,14 @@ pub fn apply_palette(p: &mut crate::frontend::theme::Palette) {
     let flyout = mix(bg, 0xFFFFFF, 0.11);
     let ink = 0xF3F1F5;
 
+    let glass_a = if matches!(t.material.as_str(), "glass" | "frost") {
+        t.opacity.unwrap_or(if t.material == "frost" { 0.62 } else { 0.48 }).clamp(0.18, 0.96)
+    } else {
+        1.0
+    };
     p.dark = true;
-    p.background = hex(bg);
-    p.layer = hex(layer);
+    p.background = hexa(bg, glass_a);
+    p.layer = hexa(layer, (glass_a + 0.08).min(1.0));
     p.chart_surface = hex(layer);
     p.layer_strong = hex(strong);
     p.flyout = hex(flyout);
