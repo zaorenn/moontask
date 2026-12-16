@@ -238,19 +238,104 @@ pub fn init(cx: &mut App) {
     })
     .detach();
 
-    // Smart working-set trimmer: returns cold startup pages back to Windows once startup settles.
+    // Smart working-set trimmer & optional Ctrl+Shift+Esc replacement watcher.
     #[cfg(windows)]
     std::thread::Builder::new()
         .name("moontask-ram-trim".into())
         .spawn(|| {
+            refresh_system_flags();
             std::thread::sleep(Duration::from_secs(6));
             trim_working_set();
+            let mut ticks = 0u32;
             loop {
-                std::thread::sleep(Duration::from_secs(90));
-                trim_working_set();
+                std::thread::sleep(Duration::from_secs(2));
+                refresh_system_flags();
+                ticks = ticks.wrapping_add(1);
+                if ticks % 45 == 0 {
+                    trim_working_set();
+                }
             }
         })
         .ok();
+
+    #[cfg(windows)]
+    spawn_taskmgr_hotkey_hook();
+}
+
+static TASKMGR_REPLACE: AtomicBool = AtomicBool::new(false);
+static ESC_SWALLOWED: AtomicBool = AtomicBool::new(false);
+
+fn refresh_system_flags() {
+    let p = shared_dir().join("system.json");
+    let on = std::fs::read(&p)
+        .ok()
+        .and_then(|b| {
+            let s = b.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(&b);
+            serde_json::from_slice::<serde_json::Value>(s).ok()
+        })
+        .and_then(|v| v.get("taskMgrReplace").and_then(serde_json::Value::as_bool))
+        .unwrap_or(false);
+    TASKMGR_REPLACE.store(on, Ordering::Relaxed);
+}
+
+/// Matches strictly `Ctrl+Shift+Esc` with no Alt or Win modifiers so every other shortcut
+/// (`Esc`, `Ctrl+Esc`, `Shift+Esc`, `Ctrl+Alt+Esc`, `Ctrl+Shift+Tab`, `Win+*`) stays untouched.
+pub(crate) fn is_exact_ctrl_shift_esc(vk: u16, ctrl: bool, shift: bool, alt: bool, win: bool) -> bool {
+    vk == 0x1B && ctrl && shift && !alt && !win
+}
+
+#[cfg(windows)]
+fn spawn_taskmgr_hotkey_hook() {
+    let _ = std::thread::Builder::new().name("moontask-cse-hook".into()).spawn(|| {
+        use windows::Win32::Foundation::{LPARAM, LRESULT, WPARAM};
+        use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+        use windows::Win32::UI::Input::KeyboardAndMouse::GetAsyncKeyState;
+        use windows::Win32::UI::WindowsAndMessaging::{
+            CallNextHookEx, DispatchMessageW, GetMessageW, SetWindowsHookExW, TranslateMessage,
+            KBDLLHOOKSTRUCT, LLKHF_INJECTED, MSG, WH_KEYBOARD_LL, WM_KEYDOWN, WM_KEYUP,
+            WM_SYSKEYDOWN, WM_SYSKEYUP,
+        };
+
+        unsafe extern "system" fn proc(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+            if code >= 0 && TASKMGR_REPLACE.load(Ordering::Relaxed) {
+                let kb = unsafe { &*(lparam.0 as *const KBDLLHOOKSTRUCT) };
+                if kb.flags.0 & LLKHF_INJECTED.0 == 0 {
+                    let vk = kb.vkCode as u16;
+                    let msg = wparam.0 as u32;
+                    let down = msg == WM_KEYDOWN || msg == WM_SYSKEYDOWN;
+                    let up = msg == WM_KEYUP || msg == WM_SYSKEYUP;
+                    let held = |k: i32| unsafe { (GetAsyncKeyState(k) as u16 & 0x8000) != 0 };
+                    if down {
+                        let ctrl = held(0x11) || held(0xA2) || held(0xA3);
+                        let shift = held(0x10) || held(0xA0) || held(0xA1);
+                        let alt = held(0x12) || held(0xA4) || held(0xA5);
+                        let win = held(0x5B) || held(0x5C);
+                        if is_exact_ctrl_shift_esc(vk, ctrl, shift, alt, win) {
+                            ESC_SWALLOWED.store(true, Ordering::Relaxed);
+                            if let Ok(exe) = std::env::current_exe() {
+                                let _ = std::process::Command::new(exe).spawn();
+                            }
+                            return LRESULT(1);
+                        }
+                    } else if up && vk == 0x1B && ESC_SWALLOWED.swap(false, Ordering::Relaxed) {
+                        return LRESULT(1);
+                    }
+                }
+            }
+            unsafe { CallNextHookEx(None, code, wparam, lparam) }
+        }
+
+        unsafe {
+            let module = GetModuleHandleW(None).ok();
+            if SetWindowsHookExW(WH_KEYBOARD_LL, Some(proc), module.map(Into::into), 0).is_ok() {
+                let mut msg = MSG::default();
+                while GetMessageW(&mut msg, None, 0, 0).into() {
+                    let _ = TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+            }
+        }
+    });
 }
 
 #[cfg(windows)]
@@ -259,5 +344,21 @@ fn trim_working_set() {
     use windows::Win32::System::Threading::GetCurrentProcess;
     unsafe {
         let _ = SetProcessWorkingSetSizeEx(GetCurrentProcess(), usize::MAX, usize::MAX, SETPROCESSWORKINGSETSIZEEX_FLAGS(0));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_exact_ctrl_shift_esc;
+
+    #[test]
+    fn matches_only_exact_ctrl_shift_esc() {
+        assert!(is_exact_ctrl_shift_esc(0x1B, true, true, false, false));
+        assert!(!is_exact_ctrl_shift_esc(0x1B, false, false, false, false));
+        assert!(!is_exact_ctrl_shift_esc(0x1B, true, false, false, false));
+        assert!(!is_exact_ctrl_shift_esc(0x1B, false, true, false, false));
+        assert!(!is_exact_ctrl_shift_esc(0x1B, true, true, true, false));
+        assert!(!is_exact_ctrl_shift_esc(0x1B, true, true, false, true));
+        assert!(!is_exact_ctrl_shift_esc(0x09, true, true, false, false));
     }
 }

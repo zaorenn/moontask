@@ -1,0 +1,13 @@
+{
+  "id": "moontask",
+  "name": "MoonTask",
+  "version": "0.8.0",
+  "tagline": "D���k RAM T�ketimli G�rev & Sistem Telemetrisi (AGPL-3.0)",
+  "exe": "moontask.exe",
+  "dir": "MoonTask",
+  "repo": "zaorenn/moontask",
+  "shortcutOption": "taskMgrReplace",
+  "shortcutLabel": "Ctrl+Shift+Esc ile MoonTask'i a�",
+  "shortcutDesc": "Yaln�zca tam Ctrl+Shift+Esc k�sayolunu devral�r; di�er t�m Windows k�sayollar� korunur.",
+  "pipe": ""
+}
