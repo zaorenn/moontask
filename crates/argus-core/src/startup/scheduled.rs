@@ -898,6 +898,18 @@ mod tests {
     }
 
     #[test]
+    fn find_executable_ignores_empty_path_entries() {
+        let cwd = std::env::current_dir().unwrap();
+        let dir = cwd.join("Contoso Missing");
+        let found = super::super::native::find_executable(
+            "Cargo.toml",
+            Some(&dir),
+            Some(std::ffi::OsStr::new(r"C:\Windows\System32;;C:\Windows;")),
+        );
+        assert!(found.is_none());
+    }
+
+    #[test]
     fn exec_action_adds_exe_but_does_not_look_for_subfolders_in_the_working_directory() {
         let root = std::env::var("SystemRoot").unwrap();
         let cmd = format!(r"{root}\System32\cmd.exe");
