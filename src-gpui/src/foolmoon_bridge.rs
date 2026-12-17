@@ -8,8 +8,10 @@
 
 use gpui_kit::{App, Hsla, rgb};
 use serde::Deserialize;
+use serde_json::{Map, Value};
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::io::Write;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{OnceLock, RwLock};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -47,6 +49,12 @@ pub fn theme_generation() -> u64 {
 }
 
 pub fn shared_dir() -> PathBuf {
+    if let Some(d) = std::env::var_os("FOOLMOON_SHARED").filter(|d| !d.is_empty()) {
+        return PathBuf::from(d);
+    }
+    if cfg!(debug_assertions) {
+        return std::env::temp_dir().join("FoolMoon-dev").join("shared");
+    }
     std::env::var_os("APPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir)
@@ -255,31 +263,151 @@ pub fn apply_palette(p: &mut crate::frontend::theme::Palette) {
     p.on_accent = if is_light(acc) { hex(0x111114) } else { hex(0xFAF8FC) };
 }
 
-fn register_app() {
-    let dir = shared_dir();
-    let _ = std::fs::create_dir_all(&dir);
-    let path = dir.join("apps.json");
-    let mut map: serde_json::Map<String, serde_json::Value> = std::fs::read(&path)
-        .ok()
-        .and_then(|b| serde_json::from_slice(&b).ok())
-        .unwrap_or_default();
-    let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default();
-    let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
-    map.insert(
-        "moontask".into(),
-        serde_json::json!({
-            "name": "MoonTask",
-            "exe": exe,
-            "version": env!("CARGO_PKG_VERSION"),
-            "updatedAt": now,
-        }),
-    );
-    if let Ok(bytes) = serde_json::to_vec_pretty(&map) {
-        let tmp = path.with_extension("tmp");
-        if std::fs::write(&tmp, bytes).is_ok() {
-            let _ = std::fs::rename(&tmp, &path);
+#[cfg(windows)]
+struct SharedLock(Option<windows::Win32::Foundation::HANDLE>);
+
+#[cfg(windows)]
+impl SharedLock {
+    fn acquire(path: &Path) -> Self {
+        use windows::Win32::System::Threading::{CreateMutexW, WaitForSingleObject};
+        use windows::core::PCWSTR;
+        let key: String = path
+            .to_string_lossy()
+            .to_lowercase()
+            .chars()
+            .map(|c| if c.is_alphanumeric() { c } else { '_' })
+            .collect();
+        let tail = key.char_indices().rev().nth(180).map_or(0, |x| x.0);
+        let wide: Vec<u16> = format!("Local\\FoolMoon.{}", &key[tail..])
+            .encode_utf16()
+            .chain(std::iter::once(0))
+            .collect();
+        unsafe {
+            match CreateMutexW(None, false, PCWSTR(wide.as_ptr())) {
+                Ok(h) if !h.is_invalid() => {
+                    let _ = WaitForSingleObject(h, 3000);
+                    Self(Some(h))
+                }
+                _ => Self(None),
+            }
         }
     }
+}
+
+#[cfg(windows)]
+impl Drop for SharedLock {
+    fn drop(&mut self) {
+        use windows::Win32::Foundation::CloseHandle;
+        use windows::Win32::System::Threading::ReleaseMutex;
+        if let Some(h) = self.0.take() {
+            unsafe {
+                let _ = ReleaseMutex(h);
+                let _ = CloseHandle(h);
+            }
+        }
+    }
+}
+
+#[cfg(not(windows))]
+struct SharedLock;
+
+#[cfg(not(windows))]
+impl SharedLock {
+    fn acquire(_path: &Path) -> Self {
+        Self
+    }
+}
+
+fn now_ms() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or(0)
+}
+
+fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    static SEQ: AtomicU64 = AtomicU64::new(0);
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    let name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let tmp = path.with_file_name(format!(
+        ".{name}.{}-{}.tmp",
+        std::process::id(),
+        SEQ.fetch_add(1, Ordering::Relaxed)
+    ));
+    let put = || -> std::io::Result<()> {
+        let mut f = std::fs::File::create(&tmp)?;
+        f.write_all(bytes)?;
+        f.sync_all()?;
+        drop(f);
+        let mut left = 12;
+        loop {
+            match std::fs::rename(&tmp, path) {
+                Err(e) if left > 0 && matches!(e.raw_os_error(), Some(5 | 32 | 33)) => {
+                    left -= 1;
+                    std::thread::sleep(Duration::from_millis(15));
+                }
+                r => return r,
+            }
+        }
+    };
+    let r = put();
+    if r.is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+    r
+}
+
+pub(crate) fn register_app_in(dir: &Path, exe: &str, version: &str) -> std::io::Result<()> {
+    std::fs::create_dir_all(dir)?;
+    let path = dir.join("apps.json");
+    let _lock = SharedLock::acquire(&path);
+    let mut map: Map<String, Value> = match std::fs::read(&path) {
+        Ok(b) => {
+            let slice = b.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(&b);
+            serde_json::from_slice(slice)
+                .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Map::new(),
+        Err(e) => return Err(e),
+    };
+
+    let old = map.get("moontask").and_then(Value::as_object).cloned();
+    let mut entry = old.clone().unwrap_or_default();
+    let old_version = entry.get("version").and_then(Value::as_str).unwrap_or("");
+    if old_version != version {
+        entry.remove("newer");
+    }
+    let unchanged = old.as_ref().is_some_and(|o| {
+        o.get("name").and_then(Value::as_str) == Some("MoonTask")
+            && o.get("exe").and_then(Value::as_str) == Some(exe)
+            && o.get("version").and_then(Value::as_str) == Some(version)
+            && *o == entry
+    });
+    if unchanged {
+        return Ok(());
+    }
+
+    entry.insert("name".into(), Value::String("MoonTask".into()));
+    entry.insert("exe".into(), Value::String(exe.into()));
+    entry.insert("version".into(), Value::String(version.into()));
+    entry.insert("updatedAt".into(), Value::from(now_ms()));
+    map.insert("moontask".into(), Value::Object(entry));
+
+    let bytes = serde_json::to_vec_pretty(&map)
+        .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?;
+    write_atomic(&path, &bytes)
+}
+
+fn register_app() {
+    let exe = std::env::current_exe()
+        .map(|p| p.display().to_string())
+        .unwrap_or_default();
+    let _ = register_app_in(&shared_dir(), &exe, env!("CARGO_PKG_VERSION"));
 }
 
 pub fn init(cx: &mut App) {
@@ -417,7 +545,8 @@ fn trim_working_set() {
 
 #[cfg(test)]
 mod tests {
-    use super::is_exact_ctrl_shift_esc;
+    use super::{is_exact_ctrl_shift_esc, register_app_in};
+    use serde_json::{Value, json};
 
     #[test]
     fn matches_only_exact_ctrl_shift_esc() {
@@ -428,5 +557,57 @@ mod tests {
         assert!(!is_exact_ctrl_shift_esc(0x1B, true, true, true, false));
         assert!(!is_exact_ctrl_shift_esc(0x1B, true, true, false, true));
         assert!(!is_exact_ctrl_shift_esc(0x09, true, true, false, false));
+    }
+
+    #[test]
+    fn register_app_creates_and_preserves_other_apps_and_bom() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("apps.json");
+        let mut initial = vec![0xEF, 0xBB, 0xBF];
+        initial.extend_from_slice(br#"{"moonfiles":{"name":"MoonFiles","exe":"C:\\mf.exe","version":"1.4.0","updatedAt":1}}"#);
+        std::fs::write(&path, initial).unwrap();
+
+        register_app_in(dir.path(), r"C:\mt.exe", "0.8.0").unwrap();
+        let got: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+        assert_eq!(got["moonfiles"]["name"], "MoonFiles");
+        assert_eq!(got["moontask"]["name"], "MoonTask");
+        assert_eq!(got["moontask"]["exe"], r"C:\mt.exe");
+        assert_eq!(got["moontask"]["version"], "0.8.0");
+    }
+
+    #[test]
+    fn register_app_preserves_newer_on_same_version_and_clears_on_upgrade() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("apps.json");
+        let seeded = json!({
+            "moontask": {
+                "name": "MoonTask",
+                "exe": r"C:\mt.exe",
+                "version": "0.8.0",
+                "newer": "0.9.0",
+                "updatedAt": 42
+            }
+        });
+        std::fs::write(&path, serde_json::to_vec(&seeded).unwrap()).unwrap();
+
+        register_app_in(dir.path(), r"C:\mt.exe", "0.8.0").unwrap();
+        let same: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+        assert_eq!(same["moontask"]["newer"], "0.9.0");
+        assert_eq!(same["moontask"]["updatedAt"], 42);
+
+        register_app_in(dir.path(), r"C:\mt.exe", "0.9.0").unwrap();
+        let upgraded: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+        assert!(upgraded["moontask"].get("newer").is_none());
+        assert_eq!(upgraded["moontask"]["version"], "0.9.0");
+    }
+
+    #[test]
+    fn register_app_does_not_overwrite_corrupt_apps_json() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("apps.json");
+        std::fs::write(&path, b"{not json").unwrap();
+
+        assert!(register_app_in(dir.path(), r"C:\mt.exe", "0.8.0").is_err());
+        assert_eq!(std::fs::read(&path).unwrap(), b"{not json");
     }
 }
