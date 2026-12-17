@@ -13,37 +13,58 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - uses: dtolnay/rust-toolchain@stable
+
       - uses: Swatinem/rust-cache@v2
+
       - name: Test view logic
         run: cargo test -p argus-view-logic -- --nocapture
+
+      - name: Test FoolMoon bridge
+        run: cargo test -p argus --lib foolmoon_bridge -- --nocapture
+
       - name: Build task manager helpers
         run: cargo build -p argus-service --release --bin argus-taskmgr-launcher --bin argus-taskmgr-recover
+
       - name: Build MoonTask release
         run: cargo build --manifest-path src-gpui/Cargo.toml --release --bin moontask
-      - name: Build animated setup stub
+
+      - name: Gather the files
+        run: node scripts/payload.mjs target/release dist/moontask
+
+      - name: NSIS
+        shell: pwsh
+        run: if (-not (Test-Path 'C:/Program Files (x86)/NSIS/makensis.exe')) { winget install --id NSIS.NSIS -e --silent --accept-package-agreements --accept-source-agreements }
+
+      # A tag is only packed with the signature the launcher asks for (kit/pack.mjs stops without the key)
+      - name: Installer
         env:
-          RUSTFLAGS: -C target-feature=+crt-static
-        run: cargo build --manifest-path installer/Cargo.toml --release
-      - name: Package single-file setup
-        shell: pwsh
-        run: |
-          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'v0.1.0' }
-          $ver = $tag.TrimStart('v')
-          New-Item -ItemType Directory -Force dist\payload | Out-Null
-          Copy-Item target\release\moontask.exe dist\payload\
-          Compress-Archive -Path dist\payload\* -DestinationPath dist\payload.zip -Force
-          $out = "dist\MoonTask_${ver}_x64-setup.exe"
-          .\installer\pack-setup.ps1 -StubExe installer\target\release\moon-setup.exe -ManifestJson installer\manifest.json -PayloadZip dist\payload.zip -OutExe $out
-          "TAG=$tag" >> $env:GITHUB_ENV
-          "OUT=$out" >> $env:GITHUB_ENV
-      - name: Publish Release
-        shell: pwsh
+          UPDATE_SIGNING_KEY: ${{ github.ref_type == 'tag' && secrets.UPDATE_SIGNING_KEY || '' }}
+        run: node crates/foolmoon-core/kit/pack.mjs dist/moontask dist/out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MoonTask-setup
+          path: dist/out/*
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: MoonTask-setup
+          path: out
+      - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if (gh release view $env:TAG 2>$null) {
-            gh release upload $env:TAG $env:OUT "$($env:OUT).sha256" --clobber
-          } else {
-            gh release create $env:TAG $env:OUT "$($env:OUT).sha256" --title "MoonTask $env:TAG" --generate-notes
-          }
+        run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --title "MoonTask $GITHUB_REF_NAME" --generate-notes
