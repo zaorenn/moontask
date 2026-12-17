@@ -322,6 +322,7 @@ dependencies = [
  "argus-view-logic",
  "base64 0.23.1",
  "embed-resource",
+ "foolmoon-core",
  "futures-util",
  "gpui-kit",
  "gpui-pre",
@@ -2111,6 +2112,16 @@ dependencies = [
  "memmap2",
  "slotmap",
  "tinyvec",
+]
+
+[[package]]
+name = "foolmoon-core"
+version = "0.1.0"
+dependencies = [
+ "miniz_oxide 0.8.9",
+ "serde",
+ "serde_json",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

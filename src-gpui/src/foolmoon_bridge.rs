@@ -6,42 +6,23 @@
 //! 3. Trims cold startup working-set pages back to Windows once startup settles and periodically
 //!    while idle so MoonTask stays feather-light in RAM.
 
+use foolmoon_core::{Color, Look, Theme};
 use gpui_kit::{App, Hsla, rgb};
-use serde::Deserialize;
 use serde_json::{Map, Value};
-use std::collections::BTreeMap;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{OnceLock, RwLock};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-#[derive(Deserialize, Clone, Debug, Default, PartialEq)]
-struct SharedTheme {
-    #[serde(default)]
-    base: String,
-    #[serde(default)]
-    name: String,
-    #[serde(default)]
-    accent: String,
-    #[serde(default)]
-    tint: String,
-    #[serde(default)]
-    material: String,
-    #[serde(default)]
-    paper: String,
-    #[serde(default)]
-    opacity: Option<f32>,
-    #[serde(default)]
-    colors: BTreeMap<String, String>,
-}
-
-static ACTIVE_THEME: OnceLock<RwLock<Option<SharedTheme>>> = OnceLock::new();
+/// The look the launcher chose, worked out by the same engine as every FoolMoon app (foolmoon-core),
+/// so a material (Ceramic, Crystal…) reads here exactly as it does in the launcher and MoonFiles.
+static ACTIVE_LOOK: OnceLock<RwLock<Option<Look>>> = OnceLock::new();
 static THEME_GEN: AtomicU64 = AtomicU64::new(0);
 static INITIALIZED: AtomicBool = AtomicBool::new(false);
 
-fn active_theme() -> &'static RwLock<Option<SharedTheme>> {
-    ACTIVE_THEME.get_or_init(|| RwLock::new(None))
+fn active_look() -> &'static RwLock<Option<Look>> {
+    ACTIVE_LOOK.get_or_init(|| RwLock::new(None))
 }
 
 pub fn theme_generation() -> u64 {
@@ -62,44 +43,19 @@ pub fn shared_dir() -> PathBuf {
         .join("shared")
 }
 
-fn parse_hex_rgb(s: &str) -> Option<u32> {
-    let h = s.trim().strip_prefix('#')?;
-    if h.len() != 6 || !h.chars().all(|c| c.is_ascii_hexdigit()) {
-        return None;
-    }
-    u32::from_str_radix(h, 16).ok()
-}
-
-fn hex(c: u32) -> Hsla {
-    rgb(c).into()
-}
-
-fn hexa(c: u32, a: f32) -> Hsla {
-    let mut h: Hsla = rgb(c).into();
-    h.a = a;
+fn color(c: Color) -> Hsla {
+    let mut h: Hsla = rgb(c.rgb()).into();
+    h.a = c.alpha();
     h
 }
 
-fn mix(a: u32, b: u32, t: f32) -> u32 {
-    let ch = |s: u32| {
-        let (x, y) = (((a >> s) & 255) as f32, ((b >> s) & 255) as f32);
-        ((x + (y - x) * t).round().clamp(0.0, 255.0) as u32) << s
-    };
-    ch(16) | ch(8) | ch(0)
-}
-
-fn is_light(c: u32) -> bool {
-    let (r, g, b) = (((c >> 16) & 255) as f32, ((c >> 8) & 255) as f32, (c & 255) as f32);
-    (0.299 * r + 0.587 * g + 0.114 * b) / 255.0 > 0.58
+fn veil(c: Color, a: f32) -> Hsla {
+    Hsla { a, ..color(c) }
 }
 
 fn reload_shared_theme() -> bool {
-    let p = shared_dir().join("theme.json");
-    let next = std::fs::read(&p).ok().and_then(|b| {
-        let slice = b.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(&b);
-        serde_json::from_slice::<SharedTheme>(slice).ok()
-    });
-    let mut g = active_theme().write().unwrap_or_else(|e| e.into_inner());
+    let next = std::fs::read(shared_dir().join("theme.json")).ok().and_then(|b| Theme::parse(&b)).map(|t| t.choice.resolve());
+    let mut g = active_look().write().unwrap_or_else(|e| e.into_inner());
     if *g == next {
         return false;
     }
@@ -108,159 +64,46 @@ fn reload_shared_theme() -> bool {
     true
 }
 
-/// Applies the live FoolMoon shared theme onto MoonTask's GPUI Palette.
+/// Applies the live FoolMoon look onto MoonTask's GPUI palette.
 pub fn apply_palette(p: &mut crate::frontend::theme::Palette) {
-    let guard = active_theme().read().unwrap_or_else(|e| e.into_inner());
-    let Some(t) = guard.as_ref() else { return };
-
-    let acc_hex = if !t.accent.is_empty() {
-        t.accent.as_str()
-    } else if let Some(c) = t.colors.get("acc") {
-        c.as_str()
-    } else if t.base == "new" {
-        "#4C8DFF"
-    } else {
-        "#E5383B"
-    };
-    let acc = parse_hex_rgb(acc_hex).unwrap_or(0xE5383B);
-
-    if t.material == "neumorph" {
-        let base_hex = if !t.paper.is_empty() { t.paper.as_str() } else if !t.tint.is_empty() { t.tint.as_str() } else { "#E7EBF0" };
-        let bg = parse_hex_rgb(base_hex).unwrap_or(0xE7EBF0);
-        if is_light(bg) {
-            let ink = 0x1B2028;
-            p.dark = false;
-            p.background = hex(bg);
-            p.layer = hex(mix(bg, 0xFFFFFF, 0.28));
-            p.chart_surface = hex(mix(bg, 0xA2AEBD, 0.08));
-            p.layer_strong = hex(mix(bg, 0xA2AEBD, 0.14));
-            p.flyout = hex(mix(bg, 0xFFFFFF, 0.55));
-            p.tip = hex(mix(bg, 0xFFFFFF, 0.65));
-            p.face = hex(bg);
-            p.raised = hex(mix(bg, 0xFFFFFF, 0.36));
-            p.control = hex(mix(bg, 0xFFFFFF, 0.34));
-            p.control_face = hex(mix(bg, 0xFFFFFF, 0.34));
-            p.control_hover = hex(mix(bg, 0xFFFFFF, 0.52));
-            p.control_checked = hexa(acc, 0.15);
-            p.control_edge = hexa(0xFFFFFF, 0.72);
-            p.hover = hexa(ink, 0.045);
-            p.hover_strong = hexa(ink, 0.08);
-            p.press = hexa(ink, 0.11);
-            p.stroke = hexa(0x8D9BB0, 0.28);
-            p.stroke_strong = hexa(0x8D9BB0, 0.44);
-            p.ink = hex(ink);
-            p.muted = hexa(ink, 0.70);
-            p.faint = hexa(ink, 0.50);
-            p.glyph = hexa(ink, 0.58);
-            p.accent = hex(acc);
-            p.on_accent = if is_light(acc) { hex(0x16191D) } else { hex(0xFAFBFD) };
-            return;
-        }
-        let ink = 0xEEF1F6;
-        p.dark = true;
-        p.background = hex(bg);
-        p.layer = hex(mix(bg, 0xFFFFFF, 0.035));
-        p.chart_surface = hex(mix(bg, 0x000000, 0.14));
-        p.layer_strong = hex(mix(bg, 0xFFFFFF, 0.075));
-        p.flyout = hex(mix(bg, 0xFFFFFF, 0.09));
-        p.tip = hex(mix(bg, 0xFFFFFF, 0.11));
-        p.face = hex(bg);
-        p.raised = hex(mix(bg, 0xFFFFFF, 0.05));
-        p.control = hex(mix(bg, 0xFFFFFF, 0.045));
-        p.control_face = hex(mix(bg, 0xFFFFFF, 0.045));
-        p.control_hover = hex(mix(bg, 0xFFFFFF, 0.08));
-        p.control_checked = hexa(acc, 0.20);
-        p.control_edge = hexa(0xFFFFFF, 0.07);
-        p.hover = hexa(0xFFFFFF, 0.05);
-        p.hover_strong = hexa(0xFFFFFF, 0.09);
-        p.press = hexa(0x000000, 0.24);
-        p.stroke = hexa(0xFFFFFF, 0.07);
-        p.stroke_strong = hexa(0xFFFFFF, 0.14);
-        p.ink = hex(ink);
-        p.muted = hexa(ink, 0.68);
-        p.faint = hexa(ink, 0.46);
-        p.glyph = hexa(ink, 0.56);
-        p.accent = hex(acc);
-        p.on_accent = if is_light(acc) { hex(0x16191D) } else { hex(0xFAFBFD) };
-        return;
+    let guard = active_look().read().unwrap_or_else(|e| e.into_inner());
+    if let Some(look) = guard.as_ref() {
+        paint(p, look);
     }
+}
 
-    if t.material == "paper" {
-        let paper = parse_hex_rgb(&t.paper).unwrap_or(0xEFE8DA);
-        if is_light(paper) {
-            let layer = mix(paper, 0xFFFFFF, 0.42);
-            let strong = mix(paper, 0x000000, 0.055);
-            let flyout = mix(paper, 0xFFFFFF, 0.65);
-            let ink = 0x1D1916;
-            p.dark = false;
-            p.background = hex(paper);
-            p.layer = hex(layer);
-            p.chart_surface = hex(layer);
-            p.layer_strong = hex(strong);
-            p.flyout = hex(flyout);
-            p.tip = hex(flyout);
-            p.face = hex(layer);
-            p.raised = hex(flyout);
-            p.control = hexa(ink, 0.05);
-            p.control_face = hexa(ink, 0.05);
-            p.control_hover = hexa(ink, 0.09);
-            p.control_checked = hexa(acc, 0.16);
-            p.control_edge = hexa(ink, 0.14);
-            p.hover = hexa(ink, 0.06);
-            p.hover_strong = hexa(ink, 0.10);
-            p.press = hexa(ink, 0.12);
-            p.stroke = hexa(ink, 0.11);
-            p.stroke_strong = hexa(ink, 0.18);
-            p.ink = hex(ink);
-            p.muted = hexa(ink, 0.68);
-            p.faint = hexa(ink, 0.48);
-            p.glyph = hexa(ink, 0.55);
-            p.accent = hex(acc);
-            p.on_accent = if is_light(acc) { hex(0x181512) } else { hex(0xFAF7F2) };
-            return;
-        }
-    }
-
-    let base_tint = parse_hex_rgb(&t.tint)
-        .or_else(|| t.colors.get("tint").and_then(|s| parse_hex_rgb(s)))
-        .unwrap_or_else(|| if t.base == "blood" { 0x1A1014 } else { 0x14161D });
-
-    let bg = mix(base_tint, 0x09090C, 0.16);
-    let layer = mix(bg, 0xFFFFFF, 0.045);
-    let strong = mix(bg, 0xFFFFFF, 0.09);
-    let flyout = mix(bg, 0xFFFFFF, 0.11);
-    let ink = 0xF3F1F5;
-
-    let glass_a = if matches!(t.material.as_str(), "glass" | "frost") {
-        t.opacity.unwrap_or(if t.material == "frost" { 0.62 } else { 0.48 }).clamp(0.18, 0.96)
-    } else {
-        1.0
-    };
-    p.dark = true;
-    p.background = hexa(bg, glass_a);
-    p.layer = hexa(layer, (glass_a + 0.08).min(1.0));
-    p.chart_surface = hex(layer);
-    p.layer_strong = hex(strong);
-    p.flyout = hex(flyout);
-    p.tip = hex(flyout);
-    p.face = hex(layer);
-    p.raised = hex(flyout);
-    p.control = hexa(0xFFFFFF, 0.055);
-    p.control_face = hexa(0xFFFFFF, 0.055);
-    p.control_hover = hexa(0xFFFFFF, 0.095);
-    p.control_checked = hexa(acc, 0.22);
-    p.control_edge = hexa(acc, 0.24);
-    p.hover = hexa(0xFFFFFF, 0.065);
-    p.hover_strong = hexa(0xFFFFFF, 0.11);
-    p.press = hexa(0xFFFFFF, 0.13);
-    p.stroke = hexa(acc, 0.16);
-    p.stroke_strong = hexa(acc, 0.28);
-    p.ink = hexa(ink, 0.95);
-    p.muted = hexa(ink, 0.70);
-    p.faint = hexa(ink, 0.46);
-    p.glyph = hexa(ink, 0.55);
-    p.accent = hex(acc);
-    p.on_accent = if is_light(acc) { hex(0x111114) } else { hex(0xFAF8FC) };
+/// A look as MoonTask's palette. The words come checked from the core: each reads on every ground it stands on.
+fn paint(p: &mut crate::frontend::theme::Palette, look: &Look) {
+    let t = &look.tokens;
+    // a clear material lets the desktop through the window's ground; what lies on it stays a step of the same stone
+    let clear = look.finish.clear as f32;
+    let glassy = clear > 0.02;
+    p.dark = !t.light;
+    p.background = veil(t.canvas, 1. - clear);
+    p.layer = veil(t.stone, if glassy { (1. - clear).min(0.72) } else { 1. });
+    p.chart_surface = color(t.sunk);
+    p.layer_strong = color(t.raise);
+    p.flyout = color(t.float);
+    p.tip = color(t.float);
+    p.face = veil(t.stone, if glassy { 0.8 } else { 1. });
+    p.raised = color(t.raise);
+    p.control = veil(t.sunk, if glassy { 0.6 } else { 1. });
+    p.control_face = color(t.raise);
+    p.control_hover = color(t.raise.toward(t.ink1, 0.05));
+    p.control_checked = color(t.accent_soft);
+    p.control_edge = color(t.edge);
+    let wash = |a: f32| veil(t.ink1, a);
+    p.hover = wash(if t.light { 0.05 } else { 0.055 });
+    p.hover_strong = wash(0.09);
+    p.press = wash(if t.light { 0.11 } else { 0.13 });
+    p.stroke = color(t.line);
+    p.stroke_strong = color(t.edge);
+    p.ink = color(t.ink1);
+    p.muted = color(t.ink2);
+    p.faint = color(t.ink3);
+    p.glyph = color(t.ink2);
+    p.accent = color(t.accent);
+    p.on_accent = color(t.on_accent);
 }
 
 #[cfg(windows)]
@@ -545,7 +388,24 @@ fn trim_working_set() {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_exact_ctrl_shift_esc, register_app_in};
+    use super::{is_exact_ctrl_shift_esc, paint, register_app_in};
+    use foolmoon_core::{Choice, Material};
+
+    #[test]
+    fn every_material_reads_on_its_own_ground_and_light_ones_paint_light() {
+        for material in Material::ALL {
+            let look = Choice { material, ..Default::default() }.resolve();
+            let mut p = crate::frontend::theme::Palette::default();
+            paint(&mut p, &look);
+            assert_eq!(p.dark, !look.tokens.light, "{material:?}");
+            assert!(look.tokens.ink1.contrast(look.tokens.stone) >= 7., "{material:?}");
+        }
+        let mut p = crate::frontend::theme::Palette::default();
+        paint(&mut p, &Choice { material: Material::Ceramic, ..Default::default() }.resolve());
+        assert!(!p.dark && p.background.l > 0.8);
+        paint(&mut p, &Choice { material: Material::Crystal, ..Default::default() }.resolve());
+        assert!(!p.dark && p.background.a < 0.7, "crystal lets the desktop through");
+    }
     use serde_json::{Value, json};
 
     #[test]
