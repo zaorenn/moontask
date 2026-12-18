@@ -639,7 +639,8 @@ impl Sampler {
                         .iter()
                         .map(|p| crate::hog::Seen { pid: p.pid, birth: p.create_time.0, name: &p.name, cpu: p.cpu })
                         .collect();
-                    if let Some(hog) = hogs.look(&seen, now, crate::hog::quieted) {
+                    let bar = foolmoon_core::focus::current().map(|m| m.hog_bar()).map(|(s, c, f)| (s, c, std::time::Duration::from_secs(f))).unwrap_or((crate::hog::SHARE, crate::hog::CALM, crate::hog::FOR));
+                    if let Some(hog) = hogs.look_by(&seen, now, crate::hog::quieted, bar) {
                         crate::hog::say(&hog);
                     }
                     if let Some(recorder) = &mut history {

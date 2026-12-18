@@ -9,6 +9,9 @@
 //! Told: the busiest program over [`SHARE`] of the whole machine for [`FOR`] without a pause below [`CALM`]. Never Windows'
 //! own core (System, Idle, …) nor MoonTask itself, and never one the user said to leave alone from the notch (the shared
 //! `system.json` list `hogQuiet`, read only when there is someone to tell about).
+//!
+//! Akıllı Odak: while a focus session runs the bar is lower and the wait shorter (foolmoon_core::focus::Mode::hog_bar): while
+//! gaming a program busy in the background is told of after 20 s over a tenth of the machine.
 
 use serde::Serialize;
 use std::collections::HashMap;
@@ -55,6 +58,12 @@ pub struct HogWatch {
 impl HogWatch {
     /// Takes one sample. Returns what to write when it is news (someone new, someone gone, or the 30 s again).
     pub fn look(&mut self, procs: &[Seen], now: Instant, quiet: impl Fn(&str) -> bool) -> Option<Option<Hog>> {
+        self.look_by(procs, now, quiet, (SHARE, CALM, FOR))
+    }
+
+    /// [`look`](Self::look) with a bar of its own: (share, calm, for how long).
+    pub fn look_by(&mut self, procs: &[Seen], now: Instant, quiet: impl Fn(&str) -> bool, bar: (f32, f32, Duration)) -> Option<Option<Hog>> {
+        let (share, calm, wait) = bar;
         let mut still = HashMap::new();
         let mut best: Option<(&Seen, f32)> = None;
         for p in procs {
@@ -63,18 +72,18 @@ impl HogWatch {
             }
             let key = (p.pid, p.birth);
             let since = match self.busy.get(&key) {
-                Some(&t) if p.cpu >= CALM => t,
-                _ if p.cpu >= SHARE => now,
+                Some(&t) if p.cpu >= calm => t,
+                _ if p.cpu >= share => now,
                 _ => continue,
             };
             still.insert(key, since);
-            if p.cpu >= SHARE && now.saturating_duration_since(since) >= FOR && best.is_none_or(|(_, c)| p.cpu > c) {
+            if p.cpu >= share && now.saturating_duration_since(since) >= wait && best.is_none_or(|(_, c)| p.cpu > c) {
                 best = Some((p, p.cpu));
             }
         }
         self.busy = still;
         // the one told about stays told while it is still busy, so the notch does not hop from one to another
-        let keep = self.told.as_ref().and_then(|t| procs.iter().find(|p| p.pid == t.pid && p.cpu >= CALM));
+        let keep = self.told.as_ref().and_then(|t| procs.iter().find(|p| p.pid == t.pid && p.cpu >= calm));
         let pick = keep.or(best.map(|(p, _)| p)).filter(|p| !quiet(&p.name.to_ascii_lowercase()));
         let hog = pick.map(|p| Hog { pid: p.pid, name: p.name.to_string(), cpu: p.cpu.round() as u32 });
         let same = self.told.as_ref().map(|t| t.pid) == hog.as_ref().map(|h| h.pid);
@@ -130,6 +139,22 @@ mod tests {
         assert!(w.look(&[p(10, "chrome.exe", 40.0)], t0 + Duration::from_secs(122), |_| false).is_some());
         // calm again: gone
         assert_eq!(w.look(&[p(10, "chrome.exe", 3.0)], t0 + Duration::from_secs(130), |_| false), Some(None));
+    }
+
+    #[test]
+    fn while_gaming_a_busy_program_is_told_sooner() {
+        let mut w = HogWatch::default();
+        let t = Instant::now();
+        let bar = foolmoon_core::focus::Mode::Game.hog_bar();
+        let bar = (bar.0, bar.1, Duration::from_secs(bar.2));
+        let seen = [p(9, "updater.exe", 12.0)];
+        assert_eq!(w.look_by(&seen, t, |_| false, bar), Some(None));
+        let told = w.look_by(&seen, t + Duration::from_secs(21), |_| false, bar);
+        assert_eq!(told.flatten().map(|h| h.name), Some("updater.exe".into()));
+        // the usual bar would not have told of it at all
+        let mut u = HogWatch::default();
+        let _ = u.look(&seen, t, |_| false);
+        assert_eq!(u.look(&seen, t + Duration::from_secs(200), |_| false), None);
     }
 
     #[test]
