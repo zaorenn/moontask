@@ -6,13 +6,13 @@
     "done": "{name} sonlandırıldı.",
     "failed": "{name} sonlandırılamadı. {error}",
     "error": {
-      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da Argus'u yönetici olarak çalıştırın. Korumalı işlemler yine de sonlanmayabilir.",
+      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da MoonTask'u yönetici olarak çalıştırın. Korumalı işlemler yine de sonlanmayabilir.",
       "accessDeniedPrivileged": "Windows, yönetici haklarıyla bile işlemi reddetti. Bu işlem Windows veya güvenlik yazılımı tarafından korunuyor olabilir.",
       "notFound": "İşlem zaten sonlanmış.",
       "critical": "Bu, kritik bir sistem işlemi. Sonlandırılması Windows'un çökmesine yol açacağından eylem engellendi.",
-      "refused": "Argus bu işlemin sonlandırılmasına izin vermiyor.",
+      "refused": "MoonTask bu işlemin sonlandırılmasına izin vermiyor.",
       "serviceOutdated": "Erişim reddedildi. Ayrıcalıklı hizmet sürümü uyumsuz; hizmeti güncelleyip tekrar deneyin.",
-      "criticalityUnknown": "Argus bunun kritik bir sistem işlemi olup olmadığını denetleyemediği için eylem engellendi."
+      "criticalityUnknown": "MoonTask bunun kritik bir sistem işlemi olup olmadığını denetleyemediği için eylem engellendi."
     }
   },
   "endGroup": {
@@ -56,18 +56,18 @@
     },
     "done": "{name} işleminin önceliği “{priority}” olarak ayarlandı.",
     "error": {
-      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da Argus'u yönetici olarak çalıştırın. Korumalı işlemler önceliklerinin değiştirilmesini yine de engelleyebilir.",
+      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da MoonTask'u yönetici olarak çalıştırın. Korumalı işlemler önceliklerinin değiştirilmesini yine de engelleyebilir.",
       "accessDeniedPrivileged": "Windows, yönetici haklarıyla bile değişikliği reddetti. Bu işlem Windows veya güvenlik yazılımı tarafından korunuyor olabilir.",
-      "refused": "Argus bu işlem için bu değişikliğe izin vermiyor.",
+      "refused": "MoonTask bu işlem için bu değişikliğe izin vermiyor.",
       "serviceOutdated": "Erişim reddedildi. Ayrıcalıklı hizmet sürümü uyumsuz; hizmeti güncelleyip tekrar deneyin."
     }
   },
   "ioPriority": {
     "failed": "{name} işleminin I/O önceliği değiştirilemedi. {error}",
     "error": {
-      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da Argus'u yönetici olarak çalıştırın. Korumalı işlemler I/O önceliklerinin değiştirilmesini yine de engelleyebilir.",
+      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da MoonTask'u yönetici olarak çalıştırın. Korumalı işlemler I/O önceliklerinin değiştirilmesini yine de engelleyebilir.",
       "accessDeniedPrivileged": "Windows, yönetici haklarıyla bile değişikliği reddetti. Bu işlem Windows veya güvenlik yazılımı tarafından korunuyor olabilir.",
-      "refused": "Argus bu işlem için bu değişikliğe izin vermiyor.",
+      "refused": "MoonTask bu işlem için bu değişikliğe izin vermiyor.",
       "serviceOutdated": "Erişim reddedildi. Ayrıcalıklı hizmet sürümü uyumsuz; hizmeti güncelleyip tekrar deneyin.",
       "notFound": "{name} zaten sonlanmış."
     },
@@ -80,9 +80,9 @@
   "memoryPriority": {
     "failed": "{name} işleminin bellek önceliği değiştirilemedi. {error}",
     "error": {
-      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da Argus'u yönetici olarak çalıştırın; korumalı işlemlere yine de erişilemeyebilir.",
+      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da MoonTask'u yönetici olarak çalıştırın; korumalı işlemlere yine de erişilemeyebilir.",
       "accessDeniedPrivileged": "Windows, yönetici haklarıyla bile değişikliği reddetti. Bu işlem Windows veya güvenlik yazılımı tarafından korunuyor olabilir.",
-      "refused": "Argus bu işlem için bu değişikliğe izin vermiyor.",
+      "refused": "MoonTask bu işlem için bu değişikliğe izin vermiyor.",
       "serviceOutdated": "Erişim reddedildi. Ayrıcalıklı hizmet sürümü uyumsuz; hizmeti güncelleyip tekrar deneyin.",
       "notFound": "{name} zaten sonlanmış."
     },
@@ -110,9 +110,9 @@
       "done": "{name} için Verimlilik modu kapatıldı."
     },
     "error": {
-      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da Argus'u yönetici olarak çalıştırın. Korumalı işlemler Verimlilik modlarının değiştirilmesini yine de engelleyebilir.",
+      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da MoonTask'u yönetici olarak çalıştırın. Korumalı işlemler Verimlilik modlarının değiştirilmesini yine de engelleyebilir.",
       "accessDeniedPrivileged": "Windows, yönetici haklarıyla bile değişikliği reddetti. Bu işlem Windows veya güvenlik yazılımı tarafından korunuyor olabilir.",
-      "refused": "Argus bu işlem için bu değişikliğe izin vermiyor.",
+      "refused": "MoonTask bu işlem için bu değişikliğe izin vermiyor.",
       "serviceOutdated": "Erişim reddedildi. Ayrıcalıklı hizmet sürümü uyumsuz; hizmeti güncelleyip tekrar deneyin."
     }
   },
@@ -125,9 +125,9 @@
     },
     "confirm": "Askıya al",
     "error": {
-      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da Argus'u yönetici olarak çalıştırın; korumalı işlemlere yine de erişilemeyebilir.",
+      "accessDenied": "Erişim reddedildi. Ayarlar'dan ayrıcalıklı hizmeti açın ya da MoonTask'u yönetici olarak çalıştırın; korumalı işlemlere yine de erişilemeyebilir.",
       "accessDeniedPrivileged": "Windows, yönetici haklarıyla bile işlemi reddetti. Bu işlem Windows veya güvenlik yazılımı tarafından korunuyor olabilir.",
-      "refused": "Bu bir sistem işlemi, Windows tarafından dondurulmuş bir işlem ya da askıya alınması ekranın veya Argus'un yanıt vermemesine yol açacak bir işlem.",
+      "refused": "Bu bir sistem işlemi, Windows tarafından dondurulmuş bir işlem ya da askıya alınması ekranın veya MoonTask'un yanıt vermemesine yol açacak bir işlem.",
       "serviceOutdated": "Erişim reddedildi. Ayrıcalıklı hizmet sürümü uyumsuz; hizmeti güncelleyip tekrar deneyin.",
       "critical": "{name} kritik bir sistem işlemi. Askıya alınması Windows'un yanıt vermemesine yol açacağından eylem engellendi.",
       "stillSuspended": "{name} hâlâ askıda olabilir: bazı iş parçacıkları sürdürülemedi ya da durumları okunamadı. Tekrar deneyin."
@@ -170,7 +170,7 @@
     "done": "{name} için bellek dökümü dosyası oluşturuldu",
     "failed": "{name} için bellek dökümü dosyası oluşturulamadı. {error}",
     "error": {
-      "accessDenied": "{name} için erişim reddedildi. Bellek dökümü dosyasını oluşturmak için Argus'u yönetici olarak çalıştırın; korumalı işlemlerin dökümü alınamaz.",
+      "accessDenied": "{name} için erişim reddedildi. Bellek dökümü dosyasını oluşturmak için MoonTask'u yönetici olarak çalıştırın; korumalı işlemlerin dökümü alınamaz.",
       "accessDeniedPrivileged": "{name} Windows tarafından korunduğu için bellek dökümü dosyası oluşturulamıyor.",
       "notFound": "{name} zaten sonlanmış.",
       "refused": "{name} için bellek dökümü dosyası oluşturulamaz."
@@ -182,10 +182,10 @@
     "started": "{name} için {debugger} başlatıldı.",
     "failed": "{name} hata ayıklanamadı. {error}",
     "error": {
-      "accessDenied": "{name} için erişim reddedildi. Hata ayıklamak için Argus'u yönetici olarak çalıştırın; korumalı işlemlerde hata ayıklanamaz.",
+      "accessDenied": "{name} için erişim reddedildi. Hata ayıklamak için MoonTask'u yönetici olarak çalıştırın; korumalı işlemlerde hata ayıklanamaz.",
       "accessDeniedPrivileged": "{name} Windows tarafından korunuyor ve hata ayıklanamaz.",
       "notFound": "{name} zaten sonlanmış.",
-      "refused": "{name} hata ayıklanamaz: duraklatıldığında ekran veya Argus yanıt vermeyi durdurur.",
+      "refused": "{name} hata ayıklanamaz: duraklatıldığında ekran veya MoonTask yanıt vermeyi durdurur.",
       "critical": "{name} kritik bir sistem işlemi. Hata ayıklama bittiğinde sonlanırsa Windows çöker; bu yüzden eylem engellendi.",
       "criticalityUnknown": "{name} işleminin kritik bir sistem işlemi olup olmadığı denetlenemedi. Hata ayıklama engellendi."
     }
@@ -268,11 +268,11 @@
   "window": {
     "failed": "{name} penceresi denetlenemedi. {error}",
     "error": {
-      "accessDenied": "Erişim reddedildi. Argus'u yönetici olarak çalıştırıp tekrar deneyin.",
+      "accessDenied": "Erişim reddedildi. MoonTask'u yönetici olarak çalıştırıp tekrar deneyin.",
       "accessDeniedPrivileged": "Pencere, yönetici haklarıyla bile işlemi reddetti.",
       "windowRejected": "Pencere işlemi reddetti.",
       "notFound": "Pencere kapandı veya işlem sonlandı.",
-      "refused": "Argus bu pencerenin denetlenmesine izin vermiyor."
+      "refused": "MoonTask bu pencerenin denetlenmesine izin vermiyor."
     }
   }
 }

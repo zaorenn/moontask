@@ -54,7 +54,7 @@ fn veil(c: Color, a: f32) -> Hsla {
 }
 
 fn reload_shared_theme() -> bool {
-    let next = std::fs::read(shared_dir().join("theme.json")).ok().and_then(|b| Theme::parse(&b)).map(|t| t.choice.resolve());
+    let next = Theme::load().map(|t| t.choice.resolve());
     let mut g = active_look().write().unwrap_or_else(|e| e.into_inner());
     if *g == next {
         return false;
@@ -247,10 +247,20 @@ pub(crate) fn register_app_in(dir: &Path, exe: &str, version: &str) -> std::io::
 }
 
 fn register_app() {
-    let exe = std::env::current_exe()
-        .map(|p| p.display().to_string())
-        .unwrap_or_default();
-    let _ = register_app_in(&shared_dir(), &exe, env!("CARGO_PKG_VERSION"));
+    let Some(exe) = std::env::current_exe().ok().and_then(|p| listed_exe(&p)) else { return };
+    let _ = register_app_in(&shared_dir(), &exe.display().to_string(), env!("CARGO_PKG_VERSION"));
+}
+
+/// The program the other apps should start: this one when it is the installed `moontask.exe`; never a copy running as
+/// administrator (`moontask-admin.exe` in the service's folder), which only the service may start. Listed, that copy sent the
+/// launcher and MoonFiles to a folder they cannot run from; the installed program is named in its place.
+fn listed_exe(current: &Path) -> Option<PathBuf> {
+    let is_plain = current.file_name().is_some_and(|n| n.eq_ignore_ascii_case("moontask.exe"));
+    if is_plain {
+        return Some(current.to_owned());
+    }
+    let installed = PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join(r"FoolMoon\MoonTask\moontask.exe");
+    installed.is_file().then_some(installed)
 }
 
 pub fn init(cx: &mut App) {
@@ -260,18 +270,15 @@ pub fn init(cx: &mut App) {
     std::thread::spawn(register_app);
     reload_shared_theme();
 
-    // Lightweight mtime poll on %APPDATA%\FoolMoon\shared\theme.json using GPUI's native timer
+    // The look changes when the launcher writes it (the shared one, or MoonTask's own): Windows says so, and nothing is read
+    // in between. It used to be looked at twice a second, all day.
+    let (said, heard) = smol::channel::unbounded::<()>();
+    let watch = foolmoon_core::shared::watch(&["theme.json"], move |_| { let _ = said.try_send(()); });
     cx.spawn(async move |cx| {
-        let path = shared_dir().join("theme.json");
-        let mut last_mtime = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
-        loop {
-            cx.background_executor().timer(Duration::from_millis(450)).await;
-            let now_mtime = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
-            if now_mtime != last_mtime {
-                last_mtime = now_mtime;
-                if reload_shared_theme() {
-                    let _ = cx.update(|cx| cx.refresh_windows());
-                }
+        let _watch = watch;
+        while heard.recv().await.is_ok() {
+            if reload_shared_theme() {
+                let _ = cx.update(|cx| cx.refresh_windows());
             }
         }
     })

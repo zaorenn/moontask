@@ -6,13 +6,13 @@
     "done": "{name} wurde beendet.",
     "failed": "{name} konnte nicht beendet werden. {error}",
     "error": {
-      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie Argus als Administrator aus. Geschützte Prozesse lassen sich möglicherweise weiterhin nicht beenden.",
+      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie MoonTask als Administrator aus. Geschützte Prozesse lassen sich möglicherweise weiterhin nicht beenden.",
       "accessDeniedPrivileged": "Windows hat den Vorgang auch mit Administratorrechten abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Prozess.",
       "notFound": "Der Prozess wurde bereits beendet.",
       "critical": "Es handelt sich um einen kritischen Systemprozess. Das Beenden würde Windows zum Absturz bringen; die Aktion wurde blockiert.",
-      "refused": "Argus lässt das Beenden dieses Prozesses nicht zu.",
+      "refused": "MoonTask lässt das Beenden dieses Prozesses nicht zu.",
       "serviceOutdated": "Zugriff verweigert. Die Version des privilegierten Dienstes ist nicht kompatibel; aktualisieren Sie den Dienst und versuchen Sie es erneut.",
-      "criticalityUnknown": "Argus konnte nicht prüfen, ob es sich um einen kritischen Systemprozess handelt; die Aktion wurde blockiert."
+      "criticalityUnknown": "MoonTask konnte nicht prüfen, ob es sich um einen kritischen Systemprozess handelt; die Aktion wurde blockiert."
     }
   },
   "endGroup": {
@@ -56,18 +56,18 @@
     },
     "done": "Die Priorität von {name} wurde auf {priority} gesetzt.",
     "error": {
-      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie Argus als Administrator aus. Die Priorität geschützter Prozesse lässt sich möglicherweise weiterhin nicht ändern.",
+      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie MoonTask als Administrator aus. Die Priorität geschützter Prozesse lässt sich möglicherweise weiterhin nicht ändern.",
       "accessDeniedPrivileged": "Windows hat die Änderung auch mit Administratorrechten abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Prozess.",
-      "refused": "Argus lässt diese Änderung für diesen Prozess nicht zu.",
+      "refused": "MoonTask lässt diese Änderung für diesen Prozess nicht zu.",
       "serviceOutdated": "Zugriff verweigert. Die Version des privilegierten Dienstes ist nicht kompatibel; aktualisieren Sie den Dienst und versuchen Sie es erneut."
     }
   },
   "ioPriority": {
     "failed": "Die I/O-Priorität von {name} konnte nicht geändert werden. {error}",
     "error": {
-      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie Argus als Administrator aus. Die I/O-Priorität geschützter Prozesse lässt sich möglicherweise weiterhin nicht ändern.",
+      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie MoonTask als Administrator aus. Die I/O-Priorität geschützter Prozesse lässt sich möglicherweise weiterhin nicht ändern.",
       "accessDeniedPrivileged": "Windows hat die Änderung auch mit Administratorrechten abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Prozess.",
-      "refused": "Argus lässt diese Änderung für diesen Prozess nicht zu.",
+      "refused": "MoonTask lässt diese Änderung für diesen Prozess nicht zu.",
       "serviceOutdated": "Zugriff verweigert. Die Version des privilegierten Dienstes ist nicht kompatibel; aktualisieren Sie den Dienst und versuchen Sie es erneut.",
       "notFound": "{name} wurde bereits beendet."
     },
@@ -80,9 +80,9 @@
   "memoryPriority": {
     "failed": "Die Speicherpriorität von {name} konnte nicht geändert werden. {error}",
     "error": {
-      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie Argus als Administrator aus; geschützte Prozesse bleiben möglicherweise unerreichbar.",
+      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie MoonTask als Administrator aus; geschützte Prozesse bleiben möglicherweise unerreichbar.",
       "accessDeniedPrivileged": "Windows hat die Änderung auch mit Administratorrechten abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Prozess.",
-      "refused": "Argus lässt diese Änderung für diesen Prozess nicht zu.",
+      "refused": "MoonTask lässt diese Änderung für diesen Prozess nicht zu.",
       "serviceOutdated": "Zugriff verweigert. Die Version des privilegierten Dienstes ist nicht kompatibel; aktualisieren Sie den Dienst und versuchen Sie es erneut.",
       "notFound": "{name} wurde bereits beendet."
     },
@@ -110,9 +110,9 @@
       "done": "Effizienzmodus für {name} deaktiviert."
     },
     "error": {
-      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie Argus als Administrator aus. Der Effizienzmodus geschützter Prozesse lässt sich möglicherweise weiterhin nicht ändern.",
+      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie MoonTask als Administrator aus. Der Effizienzmodus geschützter Prozesse lässt sich möglicherweise weiterhin nicht ändern.",
       "accessDeniedPrivileged": "Windows hat die Änderung auch mit Administratorrechten abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Prozess.",
-      "refused": "Argus lässt diese Änderung für diesen Prozess nicht zu.",
+      "refused": "MoonTask lässt diese Änderung für diesen Prozess nicht zu.",
       "serviceOutdated": "Zugriff verweigert. Die Version des privilegierten Dienstes ist nicht kompatibel; aktualisieren Sie den Dienst und versuchen Sie es erneut."
     }
   },
@@ -125,9 +125,9 @@
     },
     "confirm": "Anhalten",
     "error": {
-      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie Argus als Administrator aus; geschützte Prozesse bleiben möglicherweise unerreichbar.",
+      "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie MoonTask als Administrator aus; geschützte Prozesse bleiben möglicherweise unerreichbar.",
       "accessDeniedPrivileged": "Windows hat den Vorgang auch mit Administratorrechten abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Prozess.",
-      "refused": "Es handelt sich um einen Systemprozess, Windows hat ihn eingefroren, oder beim Anhalten würden der Bildschirm oder Argus nicht mehr reagieren.",
+      "refused": "Es handelt sich um einen Systemprozess, Windows hat ihn eingefroren, oder beim Anhalten würden der Bildschirm oder MoonTask nicht mehr reagieren.",
       "serviceOutdated": "Zugriff verweigert. Die Version des privilegierten Dienstes ist nicht kompatibel; aktualisieren Sie den Dienst und versuchen Sie es erneut.",
       "critical": "{name} ist ein kritischer Systemprozess. Das Anhalten würde Windows einfrieren; die Aktion wurde blockiert.",
       "stillSuspended": "{name} ist möglicherweise noch angehalten: Einige Threads konnten nicht fortgesetzt oder ihr Zustand nicht gelesen werden. Versuchen Sie es erneut."
@@ -170,7 +170,7 @@
     "done": "Speicherabbilddatei von {name} erstellt",
     "failed": "Die Speicherabbilddatei von {name} konnte nicht erstellt werden. {error}",
     "error": {
-      "accessDenied": "Der Zugriff auf {name} wurde verweigert. Führen Sie Argus als Administrator aus, um die Speicherabbilddatei zu erstellen; von geschützten Prozessen lässt sich kein Abbild erstellen.",
+      "accessDenied": "Der Zugriff auf {name} wurde verweigert. Führen Sie MoonTask als Administrator aus, um die Speicherabbilddatei zu erstellen; von geschützten Prozessen lässt sich kein Abbild erstellen.",
       "accessDeniedPrivileged": "{name} ist von Windows geschützt; die Speicherabbilddatei kann nicht erstellt werden.",
       "notFound": "{name} wurde bereits beendet.",
       "refused": "Für {name} kann keine Speicherabbilddatei erstellt werden."
@@ -182,10 +182,10 @@
     "started": "{debugger} für {name} gestartet.",
     "failed": "{name} konnte nicht gedebuggt werden. {error}",
     "error": {
-      "accessDenied": "Der Zugriff auf {name} wurde verweigert. Führen Sie Argus als Administrator aus, um den Prozess zu debuggen; geschützte Prozesse lassen sich nicht debuggen.",
+      "accessDenied": "Der Zugriff auf {name} wurde verweigert. Führen Sie MoonTask als Administrator aus, um den Prozess zu debuggen; geschützte Prozesse lassen sich nicht debuggen.",
       "accessDeniedPrivileged": "{name} ist von Windows geschützt und kann nicht gedebuggt werden.",
       "notFound": "{name} wurde bereits beendet.",
-      "refused": "{name} kann nicht gedebuggt werden: Solange der Prozess angehalten ist, reagiert der Bildschirm oder Argus nicht mehr.",
+      "refused": "{name} kann nicht gedebuggt werden: Solange der Prozess angehalten ist, reagiert der Bildschirm oder MoonTask nicht mehr.",
       "critical": "{name} ist ein kritischer Systemprozess. Wird er mit dem Ende des Debuggens beendet, stürzt Windows ab; die Aktion wurde blockiert.",
       "criticalityUnknown": "Es konnte nicht geprüft werden, ob {name} ein kritischer Systemprozess ist. Das Debuggen wurde blockiert."
     }
@@ -268,11 +268,11 @@
   "window": {
     "failed": "Das Fenster von {name} konnte nicht gesteuert werden. {error}",
     "error": {
-      "accessDenied": "Zugriff verweigert. Führen Sie Argus als Administrator aus und versuchen Sie es erneut.",
+      "accessDenied": "Zugriff verweigert. Führen Sie MoonTask als Administrator aus und versuchen Sie es erneut.",
       "accessDeniedPrivileged": "Das Fenster hat den Vorgang auch mit Administratorrechten abgelehnt.",
       "windowRejected": "Das Fenster hat den Vorgang abgelehnt.",
       "notFound": "Das Fenster wurde geschlossen oder der Prozess wurde bereits beendet.",
-      "refused": "Argus lässt das Steuern dieses Fensters nicht zu."
+      "refused": "MoonTask lässt das Steuern dieses Fensters nicht zu."
     }
   }
 }

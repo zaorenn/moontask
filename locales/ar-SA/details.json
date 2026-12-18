@@ -108,10 +108,10 @@
   "gpuDedicated": "ذاكرة GPU المخصصة",
   "gpuShared": "ذاكرة GPU المشتركة",
   "powerTrend": "{level} · الاتجاه: {trend}",
-  "netNeedsAdmin": "شغّل Argus كمسؤول للعرض",
+  "netNeedsAdmin": "شغّل MoonTask كمسؤول للعرض",
   "threads": "مؤشرات الترابط",
   "handles": "المقابض",
-  "noAccess": "سطر الأوامر ومعلومات المستخدم غير متاحة بالصلاحيات الحالية. جرّب تشغيل Argus كمسؤول.",
+  "noAccess": "سطر الأوامر ومعلومات المستخدم غير متاحة بالصلاحيات الحالية. جرّب تشغيل MoonTask كمسؤول.",
   "product": "المنتج",
   "version": "الإصدار",
   "copy": {

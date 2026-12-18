@@ -6,11 +6,11 @@
     "done": "{name} finalizado.",
     "failed": "Não foi possível finalizar {name}. {error}",
     "error": {
-      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o Argus como administrador. Processos protegidos ainda podem não ser finalizados.",
+      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o MoonTask como administrador. Processos protegidos ainda podem não ser finalizados.",
       "accessDeniedPrivileged": "O Windows negou a operação, mesmo com privilégios de administrador. Este processo pode estar protegido pelo Windows ou por um software de segurança.",
       "notFound": "O processo já foi encerrado.",
       "critical": "Este é um processo crítico do sistema. Finalizá-lo causaria uma falha no Windows, portanto a ação foi bloqueada.",
-      "refused": "O Argus não permite finalizar este processo.",
+      "refused": "O MoonTask não permite finalizar este processo.",
       "serviceOutdated": "Acesso negado. A versão do serviço privilegiado é incompatível; atualize o serviço e tente novamente.",
       "criticalityUnknown": "Não foi possível verificar se este é um processo crítico do sistema, portanto a ação foi bloqueada."
     }
@@ -62,18 +62,18 @@
     },
     "done": "A prioridade de {name} foi definida como “{priority}”.",
     "error": {
-      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o Argus como administrador. Processos protegidos ainda podem impedir a alteração de prioridade.",
+      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o MoonTask como administrador. Processos protegidos ainda podem impedir a alteração de prioridade.",
       "accessDeniedPrivileged": "O Windows negou a alteração, mesmo com privilégios de administrador. Este processo pode estar protegido pelo Windows ou por um software de segurança.",
-      "refused": "O Argus não permite esta alteração para este processo.",
+      "refused": "O MoonTask não permite esta alteração para este processo.",
       "serviceOutdated": "Acesso negado. A versão do serviço privilegiado é incompatível; atualize o serviço e tente novamente."
     }
   },
   "ioPriority": {
     "failed": "Não foi possível alterar a prioridade de I/O de {name}. {error}",
     "error": {
-      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o Argus como administrador. Processos protegidos ainda podem impedir a alteração da prioridade de I/O.",
+      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o MoonTask como administrador. Processos protegidos ainda podem impedir a alteração da prioridade de I/O.",
       "accessDeniedPrivileged": "O Windows negou a alteração, mesmo com privilégios de administrador. Este processo pode estar protegido pelo Windows ou por um software de segurança.",
-      "refused": "O Argus não permite esta alteração para este processo.",
+      "refused": "O MoonTask não permite esta alteração para este processo.",
       "serviceOutdated": "Acesso negado. A versão do serviço privilegiado é incompatível; atualize o serviço e tente novamente.",
       "notFound": "{name} já foi encerrado."
     },
@@ -87,9 +87,9 @@
   "memoryPriority": {
     "failed": "Não foi possível alterar a prioridade de memória de {name}. {error}",
     "error": {
-      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o Argus como administrador; processos protegidos ainda podem permanecer inacessíveis.",
+      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o MoonTask como administrador; processos protegidos ainda podem permanecer inacessíveis.",
       "accessDeniedPrivileged": "O Windows negou a alteração, mesmo com privilégios de administrador. Este processo pode estar protegido pelo Windows ou por um software de segurança.",
-      "refused": "O Argus não permite esta alteração para este processo.",
+      "refused": "O MoonTask não permite esta alteração para este processo.",
       "serviceOutdated": "Acesso negado. A versão do serviço privilegiado é incompatível; atualize o serviço e tente novamente.",
       "notFound": "{name} já foi encerrado."
     },
@@ -120,9 +120,9 @@
       "done": "Modo de eficiência desativado para {name}."
     },
     "error": {
-      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o Argus como administrador. Processos protegidos ainda podem impedir a alteração do Modo de eficiência.",
+      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o MoonTask como administrador. Processos protegidos ainda podem impedir a alteração do Modo de eficiência.",
       "accessDeniedPrivileged": "O Windows negou a alteração, mesmo com privilégios de administrador. Este processo pode estar protegido pelo Windows ou por um software de segurança.",
-      "refused": "O Argus não permite esta alteração para este processo.",
+      "refused": "O MoonTask não permite esta alteração para este processo.",
       "serviceOutdated": "Acesso negado. A versão do serviço privilegiado é incompatível; atualize o serviço e tente novamente."
     }
   },
@@ -136,9 +136,9 @@
     },
     "confirm": "Suspender",
     "error": {
-      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o Argus como administrador; processos protegidos ainda podem permanecer inacessíveis.",
+      "accessDenied": "Acesso negado. Ative o serviço privilegiado em Configurações ou execute o MoonTask como administrador; processos protegidos ainda podem permanecer inacessíveis.",
       "accessDeniedPrivileged": "O Windows negou a operação, mesmo com privilégios de administrador. Este processo pode estar protegido pelo Windows ou por um software de segurança.",
-      "refused": "É um processo do sistema, congelado pelo Windows ou cuja suspensão faria a tela ou o Argus parar de responder.",
+      "refused": "É um processo do sistema, congelado pelo Windows ou cuja suspensão faria a tela ou o MoonTask parar de responder.",
       "serviceOutdated": "Acesso negado. A versão do serviço privilegiado é incompatível; atualize o serviço e tente novamente.",
       "critical": "{name} é um processo crítico do sistema. Suspendê-lo faria o Windows parar de responder, portanto a ação foi bloqueada.",
       "stillSuspended": "{name} ainda pode estar suspenso: algumas threads não puderam ser retomadas ou não foi possível ler seu estado. Tente novamente."
@@ -183,7 +183,7 @@
     "done": "Arquivo de despejo de memória de {name} criado",
     "failed": "Não foi possível criar o arquivo de despejo de memória de {name}. {error}",
     "error": {
-      "accessDenied": "O acesso a {name} foi negado. Execute o Argus como administrador para criar o arquivo de despejo de memória; processos protegidos não podem ser despejados.",
+      "accessDenied": "O acesso a {name} foi negado. Execute o MoonTask como administrador para criar o arquivo de despejo de memória; processos protegidos não podem ser despejados.",
       "accessDeniedPrivileged": "{name} é protegido pelo Windows, portanto seu arquivo de despejo de memória não pode ser criado.",
       "notFound": "{name} já foi encerrado.",
       "refused": "Não é possível criar um arquivo de despejo de memória para {name}."
@@ -195,10 +195,10 @@
     "started": "{debugger} iniciado para {name}.",
     "failed": "Não foi possível depurar {name}. {error}",
     "error": {
-      "accessDenied": "O acesso a {name} foi negado. Execute o Argus como administrador para depurá-lo; processos protegidos não podem ser depurados.",
+      "accessDenied": "O acesso a {name} foi negado. Execute o MoonTask como administrador para depurá-lo; processos protegidos não podem ser depurados.",
       "accessDeniedPrivileged": "{name} é protegido pelo Windows e não pode ser depurado.",
       "notFound": "{name} já foi encerrado.",
-      "refused": "Não é possível depurar {name}: enquanto estiver pausado, a tela ou o Argus para de responder.",
+      "refused": "Não é possível depurar {name}: enquanto estiver pausado, a tela ou o MoonTask para de responder.",
       "critical": "{name} é um processo crítico do sistema. Se ele encerrar ao final da depuração, o Windows falhará, portanto a ação foi bloqueada.",
       "criticalityUnknown": "Não foi possível verificar se {name} é um processo crítico do sistema. A depuração foi bloqueada."
     }
@@ -292,11 +292,11 @@
   "window": {
     "failed": "Não foi possível controlar a janela de {name}. {error}",
     "error": {
-      "accessDenied": "Acesso negado. Execute o Argus como administrador e tente novamente.",
+      "accessDenied": "Acesso negado. Execute o MoonTask como administrador e tente novamente.",
       "accessDeniedPrivileged": "A janela recusou a operação, mesmo com privilégios de administrador.",
       "windowRejected": "A janela recusou a operação.",
       "notFound": "A janela foi fechada ou o processo foi encerrado.",
-      "refused": "O Argus não permite controlar esta janela."
+      "refused": "O MoonTask não permite controlar esta janela."
     }
   }
 }

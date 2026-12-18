@@ -41,14 +41,14 @@
   },
   "language": {
     "title": "Display language",
-    "notSaved": "The language was changed but couldn't be saved; Argus may return to the previous language the next time it starts. {error}"
+    "notSaved": "The language was changed but couldn't be saved; MoonTask may return to the previous language the next time it starts. {error}"
   },
   "theme": {
     "title": "Theme",
     "system": "Same as Windows",
     "light": "Light",
     "dark": "Dark",
-    "notSaved": "The theme was changed but couldn't be saved; Argus may return to the previous theme the next time it starts. {error}"
+    "notSaved": "The theme was changed but couldn't be saved; MoonTask may return to the previous theme the next time it starts. {error}"
   },
   "navigation": {
     "title": "Navigation position",
@@ -64,7 +64,7 @@
     },
     "startPage": {
       "title": "Default page",
-      "desc": "The page shown when the window first opens after Argus starts."
+      "desc": "The page shown when the window first opens after MoonTask starts."
     },
     "trayPage": {
       "title": "Reopen from tray",
@@ -94,7 +94,7 @@
     "runTask": "Start a program or open a file or folder from any page. Not while typing.",
     "pause": "Hold to pause updates on Processes or Performance; release to return to the previous state.",
     "end": "End the selected process or app group, with confirmation.",
-    "taskManager": "Open Argus when Task Manager replacement is enabled.",
+    "taskManager": "Open MoonTask when Task Manager replacement is enabled.",
     "close": "Close reference",
     "table": "When a list has focus",
     "select": "Select the previous / next item",
@@ -151,7 +151,7 @@
     }
   },
   "hotkey": {
-    "title": "Show or hide Argus",
+    "title": "Show or hide MoonTask",
     "desc": "Works in most programs.",
     "help": "Press and release a key combination to save it. Esc cancels; Backspace turns the shortcut off.",
     "recording": "Press a new key combination…",
@@ -173,14 +173,14 @@
     },
     "warning": {
       "common": "{shortcut} has its own use in many apps. As a global shortcut, it will stop working there.",
-      "inApp": "{shortcut} switches pages or searches in Argus. As a global shortcut, it will no longer do that.",
+      "inApp": "{shortcut} switches pages or searches in MoonTask. As a global shortcut, it will no longer do that.",
       "imeSwitch": "Ctrl+Space usually switches the input method. As a global shortcut, it will no longer do that.",
       "numpad": "Keypad digits and the decimal point trigger the shortcut only while Num Lock is on.",
       "printScreen": "{shortcut} may conflict with the Windows screenshot or a screenshot app."
     },
     "error": {
       "invalid": "{shortcut} can't be used as a shortcut: {reason}",
-      "taken": "{shortcut} is in use by Windows or another app (possibly another running Argus). Choose a different combination.",
+      "taken": "{shortcut} is in use by Windows or another app (possibly another running MoonTask). Choose a different combination.",
       "failed": "Couldn't register {shortcut} (error {code}).",
       "saveFailed": "Couldn't save the setting. The shortcut is unchanged."
     },
@@ -191,13 +191,13 @@
       "lockKey": "Caps Lock, Num Lock and Scroll Lock can't be part of a combination.",
       "needsModifier": "A combination needs Ctrl, Alt or Win (except F13–F24 and Shift+F1–F11). Other Shift-only combinations would interfere with typing in every app.",
       "reserved": "{shortcut} is used by Windows or by most apps.",
-      "taskManager": "Ctrl+Shift+Esc opens Task Manager. To have it open Argus, turn on “Replace Task Manager” in Settings → Permissions.",
+      "taskManager": "Ctrl+Shift+Esc opens Task Manager. To have it open MoonTask, turn on “Replace Task Manager” in Settings → Permissions.",
       "editing": "{shortcut} is used for copy, paste and other editing."
     }
   },
   "privilege": {
-    "desc": "Lets Argus running as a standard user manage system processes and services, and collect data that requires administrator permission.",
-    "statusDesc": "Argus connects to the service automatically while it runs.",
+    "desc": "Lets MoonTask running as a standard user manage system processes and services, and collect data that requires administrator permission.",
+    "statusDesc": "MoonTask connects to the service automatically while it runs.",
     "state": {
       "busy": "Waiting for administrator permission or working on the service…",
       "checking": "Checking service status…",
@@ -213,8 +213,8 @@
       "broken": "Damaged",
       "deletePending": "Being removed"
     },
-    "outdated": "Service version {service} doesn't match Argus {app}. Click Update service.",
-    "incompatible": "Click Update service to install the version that matches Argus; Argus then connects to it.",
+    "outdated": "Service version {service} doesn't match MoonTask {app}. Click Update service.",
+    "incompatible": "Click Update service to install the version that matches MoonTask; MoonTask then connects to it.",
     "install": {
       "title": "Enable the privileged service?",
       "body": "Once it's installed, the current Windows account can use the background service, without asking for permission again, to:\n· end, suspend or resume processes of any user (except critical system processes) and set their priority, I/O priority, memory priority and efficiency mode;\n· start, stop and delete any Windows service and change its startup type, including services of security software and Windows Update;\n· close any IPv4 TCP connection, and see every process's file locks, network traffic, and disk reads and writes;\n· query disk identity, SMART attributes, and health logs using fixed read-only commands;\n· read CPU sensor data and motherboard fan speeds through fixed modules when PawnIO is installed.\n\nOther programs running as a standard user under this account can use these operations too, which effectively gives the account some administrator rights. Install it only on an account that you use yourself. The service starts with Windows. Installing requires administrator permission; the service can be uninstalled in Settings later.",
@@ -222,10 +222,10 @@
     },
     "uninstall": {
       "title": "Uninstall the privileged service?",
-      "body": "Windows Task Manager is restored first, then the background service is stopped and removed. Actions on system processes and services are then limited by Argus's current permissions. Uninstalling requires administrator permission.",
-      "bodyNative": "The background service is stopped and removed. Actions on system processes and services are then limited by Argus's current permissions. Uninstalling requires administrator permission.",
-      "bodyOther": "The background service is stopped and removed. The configuration another program made for Task Manager entry points stays unchanged. Actions on system processes and services are then limited by Argus's current permissions. Uninstalling requires administrator permission.",
-      "bodyUnknown": "If Argus has replaced Task Manager, Windows Task Manager is restored first, then the background service is stopped and removed. Actions on system processes and services are then limited by Argus's current permissions. Uninstalling requires administrator permission.",
+      "body": "Windows Task Manager is restored first, then the background service is stopped and removed. Actions on system processes and services are then limited by MoonTask's current permissions. Uninstalling requires administrator permission.",
+      "bodyNative": "The background service is stopped and removed. Actions on system processes and services are then limited by MoonTask's current permissions. Uninstalling requires administrator permission.",
+      "bodyOther": "The background service is stopped and removed. The configuration another program made for Task Manager entry points stays unchanged. Actions on system processes and services are then limited by MoonTask's current permissions. Uninstalling requires administrator permission.",
+      "bodyUnknown": "If MoonTask has replaced Task Manager, Windows Task Manager is restored first, then the background service is stopped and removed. Actions on system processes and services are then limited by MoonTask's current permissions. Uninstalling requires administrator permission.",
       "confirm": "Uninstall service",
       "action": "Uninstall"
     },
@@ -250,10 +250,10 @@
   },
   "taskManager": {
     "title": "Replace Task Manager",
-    "desc": "Makes Ctrl+Shift+Esc and other Task Manager shortcuts open Argus.",
+    "desc": "Makes Ctrl+Shift+Esc and other Task Manager shortcuts open MoonTask.",
     "confirm": {
       "title": "Replace Task Manager?",
-      "body": "Ctrl+Shift+Esc and other ways of opening Task Manager will open Argus. The change applies to the whole PC; other accounts still open Windows Task Manager. Turning it on requires administrator permission. If Argus fails to start, it attempts to open the built-in Task Manager. Keep the standalone recovery tool so the change can be undone if the interface or the service can't run."
+      "body": "Ctrl+Shift+Esc and other ways of opening Task Manager will open MoonTask. The change applies to the whole PC; other accounts still open Windows Task Manager. Turning it on requires administrator permission. If MoonTask fails to start, it attempts to open the built-in Task Manager. Keep the standalone recovery tool so the change can be undone if the interface or the service can't run."
     },
     "enable": "Enable replacement",
     "restore": "Restore Windows Task Manager",
@@ -269,7 +269,7 @@
     "state": {
       "disabled": "Using Windows Task Manager",
       "revoked": "Replacement removed",
-      "enabled": "Replaced by Argus",
+      "enabled": "Replaced by MoonTask",
       "recoveryNeeded": "Needs restoring",
       "conflict": "Configured by something else"
     },
@@ -297,7 +297,7 @@
       "title": "Hardware acceleration",
       "desc": "When off, the CPU draws the interface instead of the GPU, and CPU usage rises.",
       "error": "Couldn't change hardware acceleration: {error}",
-      "recovery": "The previous startup stopped while drawing the interface. Argus is using the CPU for this session. If this recurs, turn off hardware acceleration."
+      "recovery": "The previous startup stopped while drawing the interface. MoonTask is using the CPU for this session. If this recurs, turn off hardware acceleration."
     },
     "gpu": {
       "title": "Rendering GPU",
@@ -309,7 +309,7 @@
     }
   },
   "data": {
-    "intervalDesc": "Shorter intervals give finer charts but make Argus itself use more resources.",
+    "intervalDesc": "Shorter intervals give finer charts but make MoonTask itself use more resources.",
     "minimized": {
       "title": "Refresh rate while minimized",
       "desc": "Longer intervals cost less in the background, but rules can take up to one interval to apply to newly started programs, and above 5 seconds history is recorded more sparsely. While the desktop or taskbar monitor is shown, sampling follows the refresh rate."
@@ -323,7 +323,7 @@
     },
     "releaseHidden": {
       "title": "Free memory when hidden",
-      "desc": "After the window has been minimized or in the tray for this long, Argus frees the memory its charts use. Reopening the window can then take a moment.",
+      "desc": "After the window has been minimized or in the tray for this long, MoonTask frees the memory its charts use. Reopening the window can then take a moment.",
       "option": "After {minutes} min",
       "never": "Never"
     },
@@ -503,23 +503,23 @@
       "disabled": "Not checking for updates",
       "idle": "Haven't checked for updates yet",
       "checking": "Checking for updates…",
-      "upToDate": "Argus is up to date",
+      "upToDate": "MoonTask is up to date",
       "available": "New version available: {version}",
       "downloading": "Downloading {version}",
       "downloadingPercent": "Downloading {version} · {percent}%",
-      "ready": "Argus {version} is ready",
+      "ready": "MoonTask {version} is ready",
       "installing": "Starting the installer for {version}…",
       "error": "Update failed"
     },
     "current": "Current version {version} · {build}",
     "detail": {
-      "ready": "Installing requires administrator permission. Argus exits during the installation and restarts when it's done.",
+      "ready": "Installing requires administrator permission. MoonTask exits during the installation and restarts when it's done.",
       "portable": "The portable version doesn't update automatically. Download the new version from the release page.",
       "downloaded": "Downloaded {received} from {source}.",
       "downloadedOf": "Downloaded {received} of {total} from {source}.",
       "checked": "Last checked: {time}.",
       "checkedFrom": "Last checked: {time}, from {source}.",
-      "source": "Updates come from GitHub Releases or the official Argus mirror. Argus verifies the installer signature before installation."
+      "source": "Updates come from GitHub Releases or the official MoonTask mirror. MoonTask verifies the installer signature before installation."
     },
     "restart": "Restart and update",
     "download": "Download",
@@ -530,12 +530,12 @@
     },
     "whatsNew": {
       "title": "Show what's new after updating",
-      "desc": "When off, only a notice in the bottom-right corner says that Argus was updated.",
+      "desc": "When off, only a notice in the bottom-right corner says that MoonTask was updated.",
       "view": "See this version's changes"
     },
     "channel": {
       "label": "Update channel",
-      "desc": "Beta gets new features earlier but may be less stable than Stable. After switching from Beta to Stable, Argus updates only once a stable version is newer than the current one.",
+      "desc": "Beta gets new features earlier but may be less stable than Stable. After switching from Beta to Stable, MoonTask updates only once a stable version is newer than the current one.",
       "stable": "Stable",
       "beta": "Beta"
     },
@@ -548,7 +548,7 @@
     },
     "proxy": {
       "label": "GitHub proxy",
-      "fallback": "If GitHub and the official mirror are unavailable, Argus tries this proxy, then the other built-in proxies.",
+      "fallback": "If GitHub and the official mirror are unavailable, MoonTask tries this proxy, then the other built-in proxies.",
       "only": "All update requests go through this proxy.",
       "custom": "Custom…"
     },
@@ -574,11 +574,11 @@
     "service": "Running as a standard user. The privileged service is connected and carries out actions that need administrator rights.",
     "standard": "Running as a standard user. Information and actions for some system processes are limited.",
     "whatsNew": "What's new",
-    "quit": "Exit Argus",
+    "quit": "Exit MoonTask",
     "support": "Project and support",
     "links": {
       "website": {
-        "title": "Argus website",
+        "title": "MoonTask website",
         "download": "Download",
         "guide": "User guide",
         "changelog": "Changelog"
@@ -611,12 +611,12 @@
     },
     "license": {
       "title": "License",
-      "desc": "Argus is free software, released under the GNU Affero General Public License, version 3 or any later version (AGPL-3.0-or-later). It can be redistributed and modified under the terms of that license. Argus comes with no warranty.",
+      "desc": "MoonTask is free software, released under the GNU Affero General Public License, version 3 or any later version (AGPL-3.0-or-later). It can be redistributed and modified under the terms of that license. MoonTask comes with no warranty.",
       "view": "View license"
     },
     "notices": {
       "title": "Third-party components",
-      "desc": "Open-source components included in Argus, with their licenses and copyright notices.",
+      "desc": "Open-source components included in MoonTask, with their licenses and copyright notices.",
       "view": "View notices",
       "dialog": "Third-party notices"
     },
@@ -630,7 +630,7 @@
       "desc": "Copy the current version, runtime state, hardware and display settings to paste into an issue report.",
       "copy": "Copy diagnostic information",
       "unknown": "Unknown",
-      "version": "Full Argus version",
+      "version": "Full MoonTask version",
       "windows": "Windows version",
       "build": "Build type",
       "installation": "Installation",
@@ -655,7 +655,7 @@
   },
   "sensors": {
     "title": "Kernel sensors",
-    "desc": "Reads the CPU temperature, per-core clocks and voltages, power limits and motherboard fan speeds. Enable the privileged service first. Installing, updating or starting the PawnIO driver requires administrator permission. Turning this off stops Argus's kernel sensor collection and leaves the driver installed.",
+    "desc": "Reads the CPU temperature, per-core clocks and voltages, power limits and motherboard fan speeds. Enable the privileged service first. Installing, updating or starting the PawnIO driver requires administrator permission. Turning this off stops MoonTask's kernel sensor collection and leaves the driver installed.",
     "off": "Off; Windows sensors remain available.",
     "resume": "PawnIO setup is incomplete. Other apps may also lose sensor readings. After restarting Windows, turn on kernel sensors again.",
     "driver": "PawnIO website",
@@ -666,15 +666,15 @@
     "development": "Persistent administrator authorization is unavailable with development hot reload. Use a release build.",
     "title": "Run as administrator",
     "allow": "Allow running as administrator",
-    "desc": "Authorize once to run Argus as administrator from sign-in, shortcuts, and Task Manager entry points.",
+    "desc": "Authorize once to run MoonTask as administrator from sign-in, shortcuts, and Task Manager entry points.",
     "authorized": "Authorized",
     "off": "Off",
     "busy": "Working",
     "repair": "Repair authorization",
     "currentAdmin": "Current process: administrator",
     "currentStandard": "Current process: standard permissions",
-    "restart": "Argus restarts after switching, keeping settings and history.",
-    "afterOnboarding": "Continue setup after authorizing. Argus restarts with the selected permissions when setup finishes.",
+    "restart": "MoonTask restarts after switching, keeping settings and history.",
+    "afterOnboarding": "Continue setup after authorizing. MoonTask restarts with the selected permissions when setup finishes.",
     "standardAccount": "This account has no administrator identity, so automatic administrator startup is unavailable. The privileged service can perform supported administrative actions."
   },
   "appearance": {
@@ -722,7 +722,7 @@
     },
     "client": {
       "title": "Client setup",
-      "desc": "Add this command to the AI client's MCP settings (stdio). Argus must be running while the client reads data.",
+      "desc": "Add this command to the AI client's MCP settings (stdio). MoonTask must be running while the client reads data.",
       "copyConfig": "Copy configuration",
       "copyCommand": "Copy command",
       "config": "MCP configuration",
@@ -730,10 +730,10 @@
     },
     "prompt": {
       "title": "Let the AI client set it up",
-      "desc": "Copy this instruction and send it to an AI client that can run commands or edit files; the client adds Argus to its own MCP configuration.",
+      "desc": "Copy this instruction and send it to an AI client that can run commands or edit files; the client adds MoonTask to its own MCP configuration.",
       "copy": "Copy instruction",
       "what": "instruction",
-      "text": "Add Argus as a local MCP server (name argus, transport stdio, command `{program}`, arguments `{args}`) to this AI client's MCP configuration, and explain how to reload it so the change takes effect."
+      "text": "Add MoonTask as a local MCP server (name argus, transport stdio, command `{program}`, arguments `{args}`) to this AI client's MCP configuration, and explain how to reload it so the change takes effect."
     }
   },
   "fonts": {
@@ -752,7 +752,7 @@
   },
   "unread": {
     "title": "Couldn't read the settings file",
-    "notice": "This session uses the default settings and won't save changes; history, the keyboard shortcut and update checks are paused. Close the program that is using the file and restart Argus to restore your settings."
+    "notice": "This session uses the default settings and won't save changes; history, the keyboard shortcut and update checks are paused. Close the program that is using the file and restart MoonTask to restore your settings."
   },
   "search": {
     "placeholder": "Search settings",
@@ -760,27 +760,27 @@
   },
   "transfer": {
     "title": "Configuration file",
-    "desc": "Export settings and interface preferences to a file to import on another computer or after reinstalling. Argus restarts after importing.",
+    "desc": "Export settings and interface preferences to a file to import on another computer or after reinstalling. MoonTask restarts after importing.",
     "excluded": "Excludes recorded history, startup at sign-in, running as administrator, kernel sensors, AI access, the history folder, hardware acceleration and graphics adapter selection, and the on-screen positions of the window and desktop monitor.",
     "export": "Export…",
     "import": "Import…",
-    "filter": "Argus configuration",
-    "fileStem": "Argus-config",
+    "filter": "MoonTask configuration",
+    "fileStem": "MoonTask-config",
     "exported": "Exported configuration file.",
     "confirm": {
       "title": "Import configuration",
-      "body": "This replaces the current settings and interface preferences, and restarts Argus.\n\nExported from Argus {version}, {time}",
+      "body": "This replaces the current settings and interface preferences, and restarts MoonTask.\n\nExported from MoonTask {version}, {time}",
       "action": "Import and restart"
     },
     "error": {
       "export": "Could not export configuration file: {error}",
       "read": "Could not read configuration file: {error}",
       "tooLarge": "The configuration file exceeds 4 MiB and cannot be imported.",
-      "notConfig": "The selected file is not an Argus configuration file.",
-      "newerVersion": "This configuration file was exported by a newer version of Argus. Update Argus first.",
+      "notConfig": "The selected file is not an MoonTask configuration file.",
+      "newerVersion": "This configuration file was exported by a newer version of MoonTask. Update MoonTask first.",
       "corrupt": "The configuration file is damaged and cannot be imported.",
       "apply": "Could not import configuration: {error}",
-      "restart": "Configuration imported, but Argus could not restart: {error}"
+      "restart": "Configuration imported, but MoonTask could not restart: {error}"
     }
   },
   "confirmEnd": {

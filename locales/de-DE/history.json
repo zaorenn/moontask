@@ -17,7 +17,7 @@
     "start": "Prozess beobachten",
     "stop": "Aufzeichnung stoppen",
     "delete": "Aufzeichnung löschen",
-    "note": "Jeder Start vom selben Pfad wird separat aufgezeichnet. Die Daten bleiben bis zu 7 Tage erhalten. Bei Erreichen des Speicherlimits werden die ältesten Daten früher gelöscht. Stoppen behält die Daten bei. Löschen beendet die Beobachtung und entfernt die Aufzeichnung. Nach einem Neustart von Argus die Beobachtung erneut starten.",
+    "note": "Jeder Start vom selben Pfad wird separat aufgezeichnet. Die Daten bleiben bis zu 7 Tage erhalten. Bei Erreichen des Speicherlimits werden die ältesten Daten früher gelöscht. Stoppen behält die Daten bei. Löschen beendet die Beobachtung und entfernt die Aufzeichnung. Nach einem Neustart von MoonTask die Beobachtung erneut starten.",
     "metric": {
       "memory": "Privater Arbeitssatz",
       "commit": "Privat zugesicherter Speicher"
@@ -168,7 +168,7 @@
   "gap": {
     "sleep": "Energiesparmodus",
     "shutdown": "Heruntergefahren oder neu gestartet",
-    "notRunning": "Argus lief nicht",
+    "notRunning": "MoonTask lief nicht",
     "off": "Aufzeichnung aus",
     "unknown": "Keine Aufzeichnungen",
     "tip": "Keine Aufzeichnungen: {reason}",
@@ -305,7 +305,7 @@
   },
   "error": {
     "directory": "Wählen Sie einen beschreibbaren Ordner mit vollständigem Pfad; neuer und aktueller Speicherort dürfen einander nicht enthalten.",
-    "standardRights": "Mit Standardrechten kann Argus nicht in diesen Ordner schreiben; nach einem Start mit Standardrechten würde der Verlauf nicht gespeichert. Wählen Sie einen anderen Ordner.",
+    "standardRights": "Mit Standardrechten kann MoonTask nicht in diesen Ordner schreiben; nach einem Start mit Standardrechten würde der Verlauf nicht gespeichert. Wählen Sie einen anderen Ordner.",
     "move": "Der Verlauf konnte nicht verschoben werden. Prüfen Sie, ob das Ziel Dateien mit gleichem Namen enthält, und die Zugriffsrechte beider Ordner.",
     "save": "Die Verlaufseinstellungen konnten nicht gespeichert werden.",
     "open": "Der Verlaufsordner konnte nicht im Datei-Explorer geöffnet werden.",
@@ -399,7 +399,7 @@
     "system": "Systemverlauf"
   },
   "notSaved": {
-    "denied": "Der Verlauf wird nicht gespeichert: Argus kann nicht in den Verlaufsordner schreiben.",
+    "denied": "Der Verlauf wird nicht gespeichert: MoonTask kann nicht in den Verlaufsordner schreiben.",
     "full": "Der Verlauf wird nicht gespeichert: Das Laufwerk des Verlaufsordners ist voll.",
     "other": "Der Verlauf wird nicht gespeichert: Das Schreiben in den Verlaufsordner ist fehlgeschlagen. Details stehen im Diagnoseprotokoll.",
     "locate": "Speicherort ändern"

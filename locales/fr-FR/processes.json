@@ -384,10 +384,10 @@
       "action": "Fermer la session",
       "title": "Fermer la session de {name} ?",
       "body": "Tous les programmes de cet utilisateur seront fermés. Les données non enregistrées peuvent être perdues.",
-      "bodyCurrent": "Tous les programmes du compte actuel seront fermés, y compris Argus. Les données non enregistrées peuvent être perdues.",
+      "bodyCurrent": "Tous les programmes du compte actuel seront fermés, y compris MoonTask. Les données non enregistrées peuvent être perdues.",
       "needsAdmin": "Droits d’administrateur requis",
       "done": "Session de {name} fermée",
-      "denied": "Impossible de fermer la session de {name} : accès refusé. Exécutez Argus en tant qu’administrateur, puis réessayez.",
+      "denied": "Impossible de fermer la session de {name} : accès refusé. Exécutez MoonTask en tant qu’administrateur, puis réessayez.",
       "gone": "{name} n’a plus de session ouverte.",
       "failed": "Impossible de fermer la session de {name} : {error}"
     }
@@ -476,7 +476,7 @@
     "hide": "Masquer la colonne {name}",
     "description": "Faites glisser les éléments de la liste de droite ou les en-têtes pour réorganiser les colonnes.",
     "networkUnavailable": "Les colonnes du réseau sélectionnées apparaissent lorsque les données de trafic sont disponibles.",
-    "networkSlotsFull": "Windows n’a plus de session de suivi d’événements disponible : le trafic réseau par processus ne peut pas être mesuré pour le moment. Argus réessaie automatiquement ; les sessions laissées par d’autres programmes occupent aussi des places, et redémarrer l’ordinateur les libère.",
+    "networkSlotsFull": "Windows n’a plus de session de suivi d’événements disponible : le trafic réseau par processus ne peut pas être mesuré pour le moment. MoonTask réessaie automatiquement ; les sessions laissées par d’autres programmes occupent aussi des places, et redémarrer l’ordinateur les libère.",
     "gpuUnavailable": "Aucun GPU détecté. Les colonnes GPU sélectionnées sont masquées.",
     "category": {
       "general": "Général",

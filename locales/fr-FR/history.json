@@ -17,7 +17,7 @@
     "start": "Observer le processus",
     "stop": "Arrêter l’enregistrement",
     "delete": "Supprimer l’enregistrement",
-    "note": "Chaque lancement depuis le même chemin est enregistré séparément. Les données sont conservées jusqu’à 7 jours. Les plus anciennes sont effacées plus tôt si le stockage est plein. L’arrêt conserve les données. La suppression met fin à l’observation et efface l’enregistrement. Après un redémarrage d’Argus, relancez l’observation.",
+    "note": "Chaque lancement depuis le même chemin est enregistré séparément. Les données sont conservées jusqu’à 7 jours. Les plus anciennes sont effacées plus tôt si le stockage est plein. L’arrêt conserve les données. La suppression met fin à l’observation et efface l’enregistrement. Après un redémarrage d’MoonTask, relancez l’observation.",
     "metric": {
       "memory": "Jeu de travail privé",
       "commit": "Mémoire privée engagée"
@@ -168,7 +168,7 @@
   "gap": {
     "sleep": "Veille",
     "shutdown": "Arrêt ou redémarrage",
-    "notRunning": "Argus ne s’exécutait pas",
+    "notRunning": "MoonTask ne s’exécutait pas",
     "off": "Enregistrement désactivé",
     "unknown": "Aucun enregistrement",
     "tip": "Aucun enregistrement : {reason}",
@@ -309,7 +309,7 @@
   },
   "error": {
     "directory": "Choisissez un dossier accessible en écriture indiqué par son chemin complet ; le nouvel emplacement et l’actuel ne peuvent pas se contenir l’un l’autre.",
-    "standardRights": "Avec des droits standard, Argus ne peut pas écrire dans ce dossier : l’historique ne serait pas enregistré après un démarrage avec des droits standard. Choisissez un autre dossier.",
+    "standardRights": "Avec des droits standard, MoonTask ne peut pas écrire dans ce dossier : l’historique ne serait pas enregistré après un démarrage avec des droits standard. Choisissez un autre dossier.",
     "move": "Impossible de déplacer l’historique. Vérifiez si la destination contient des fichiers du même nom, ainsi que les droits d’accès des deux dossiers.",
     "save": "Impossible d’enregistrer les paramètres de l’historique.",
     "open": "Impossible d’ouvrir le dossier de l’historique dans l’Explorateur de fichiers.",
@@ -405,7 +405,7 @@
     "system": "Historique système"
   },
   "notSaved": {
-    "denied": "L’historique n’est pas enregistré : Argus ne peut pas écrire dans le dossier de l’historique.",
+    "denied": "L’historique n’est pas enregistré : MoonTask ne peut pas écrire dans le dossier de l’historique.",
     "full": "L’historique n’est pas enregistré : le lecteur du dossier de l’historique est plein.",
     "other": "L’historique n’est pas enregistré : l’écriture dans le dossier de l’historique a échoué. Consultez le journal de diagnostic pour en savoir plus.",
     "locate": "Modifier l’emplacement"

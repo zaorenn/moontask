@@ -253,7 +253,7 @@
     "limitHistory": "Protokolliert",
     "limitLogged": "Aufgezeichnet",
     "limitNever": "Nicht aufgezeichnet",
-    "limitHistoryHint": "Die Ereignisse können vor diesem Start von Argus liegen.",
+    "limitHistoryHint": "Die Ereignisse können vor diesem Start von MoonTask liegen.",
     "columnCoreType": "Typ",
     "pCore": "P-Kern",
     "eCore": "E-Kern",
@@ -339,7 +339,7 @@
     "unavailable": "Keine Datenträgerdetails.",
     "held": {
       "title": "Automatisches Lesen angehalten",
-      "reason": "Argus wurde während oder kurz nach dem letzten Auslesen unerwartet beendet. Falls Windows dabei abgestürzt ist, kann ein neuer Versuch erneut einen Absturz auslösen. Das automatische Auslesen wird fortgesetzt, wenn Argus danach 2 Minuten lang normal läuft.",
+      "reason": "MoonTask wurde während oder kurz nach dem letzten Auslesen unerwartet beendet. Falls Windows dabei abgestürzt ist, kann ein neuer Versuch erneut einen Absturz auslösen. Das automatische Auslesen wird fortgesetzt, wenn MoonTask danach 2 Minuten lang normal läuft.",
       "read": "Trotzdem lesen"
     },
     "openFailed": "Dieser Datenträger konnte nicht geöffnet werden.",

@@ -41,14 +41,14 @@
   },
   "language": {
     "title": "Görüntüleme dili",
-    "notSaved": "Dil değiştirildi ancak kaydedilemedi; Argus bir sonraki başlangıçta önceki dile dönebilir. {error}"
+    "notSaved": "Dil değiştirildi ancak kaydedilemedi; MoonTask bir sonraki başlangıçta önceki dile dönebilir. {error}"
   },
   "theme": {
     "title": "Tema",
     "system": "Windows ile aynı",
     "light": "Açık",
     "dark": "Koyu",
-    "notSaved": "Tema değiştirildi ancak kaydedilemedi; Argus bir sonraki başlangıçta önceki temaya dönebilir. {error}"
+    "notSaved": "Tema değiştirildi ancak kaydedilemedi; MoonTask bir sonraki başlangıçta önceki temaya dönebilir. {error}"
   },
   "navigation": {
     "title": "Gezinme konumu",
@@ -64,7 +64,7 @@
     },
     "startPage": {
       "title": "Varsayılan sayfa",
-      "desc": "Argus başladıktan sonra pencere ilk açıldığında gösterilen sayfa."
+      "desc": "MoonTask başladıktan sonra pencere ilk açıldığında gösterilen sayfa."
     },
     "trayPage": {
       "title": "Sistem tepsisinden yeniden açma",
@@ -94,7 +94,7 @@
     "runTask": "Herhangi bir sayfadan bir program başlatın veya bir dosya ya da klasör açın. Yazı yazarken çalışmaz.",
     "pause": "İşlemler veya Performans'ta güncellemeleri duraklatmak için basılı tutun; önceki duruma dönmek için bırakın.",
     "end": "Seçili işlemi veya uygulama grubunu onayla sonlandırın.",
-    "taskManager": "Görev Yöneticisi değiştirmesi etkinken Argus'u açın.",
+    "taskManager": "Görev Yöneticisi değiştirmesi etkinken MoonTask'u açın.",
     "close": "Kılavuzu kapat",
     "table": "Bir liste odaktayken",
     "select": "Önceki / sonraki öğeyi seç",
@@ -151,7 +151,7 @@
     }
   },
   "hotkey": {
-    "title": "Argus'u göster veya gizle",
+    "title": "MoonTask'u göster veya gizle",
     "desc": "Çoğu programda çalışır.",
     "help": "Kaydetmek için bir tuş bileşimine basıp bırakın. Esc iptal eder; Backspace kısayolu kapatır.",
     "recording": "Yeni bir tuş bileşimine basın…",
@@ -173,14 +173,14 @@
     },
     "warning": {
       "common": "{shortcut} birçok uygulamada kendi işlevine sahiptir. Genel kısayol olarak ayarlanırsa oralarda çalışmayı bırakır.",
-      "inApp": "{shortcut}, Argus'ta sayfa değiştirir veya arama yapar. Genel kısayol olarak ayarlanırsa artık bunu yapmaz.",
+      "inApp": "{shortcut}, MoonTask'ta sayfa değiştirir veya arama yapar. Genel kısayol olarak ayarlanırsa artık bunu yapmaz.",
       "imeSwitch": "Ctrl+Space genellikle giriş yöntemini değiştirir. Genel kısayol olarak ayarlanırsa artık bunu yapmaz.",
       "numpad": "Sayısal tuş takımındaki rakamlar ve ondalık ayırıcı, kısayolu yalnızca Num Lock açıkken tetikler.",
       "printScreen": "{shortcut}, Windows ekran görüntüsü veya bir ekran görüntüsü uygulamasıyla çakışabilir."
     },
     "error": {
       "invalid": "{shortcut} kısayol olarak kullanılamaz: {reason}",
-      "taken": "{shortcut}, Windows veya başka bir uygulama (muhtemelen çalışan başka bir Argus) tarafından kullanılıyor. Farklı bir bileşim seçin.",
+      "taken": "{shortcut}, Windows veya başka bir uygulama (muhtemelen çalışan başka bir MoonTask) tarafından kullanılıyor. Farklı bir bileşim seçin.",
       "failed": "{shortcut} kaydedilemedi (hata {code}).",
       "saveFailed": "Ayar kaydedilemedi. Kısayol değişmedi."
     },
@@ -191,13 +191,13 @@
       "lockKey": "Caps Lock, Num Lock ve Scroll Lock bir bileşimin parçası olamaz.",
       "needsModifier": "Bir bileşim Ctrl, Alt veya Win içermelidir (F13–F24 ve Shift+F1–F11 hariç). Yalnızca Shift içeren diğer bileşimler her uygulamada yazmayı engeller.",
       "reserved": "{shortcut}, Windows veya çoğu uygulama tarafından kullanılıyor.",
-      "taskManager": "Ctrl+Shift+Esc, Görev Yöneticisi'ni açar. Argus'u açması için Ayarlar → İzinler'den “Görev Yöneticisi'ni değiştir”i açın.",
+      "taskManager": "Ctrl+Shift+Esc, Görev Yöneticisi'ni açar. MoonTask'u açması için Ayarlar → İzinler'den “Görev Yöneticisi'ni değiştir”i açın.",
       "editing": "{shortcut} kopyalama, yapıştırma ve diğer düzenleme işlemleri için kullanılıyor."
     }
   },
   "privilege": {
-    "desc": "Standart kullanıcı olarak çalışan Argus'un sistem işlemlerini ve hizmetlerini yönetmesini ve yönetici izni gerektiren verileri toplamasını sağlar.",
-    "statusDesc": "Argus çalışırken hizmete otomatik olarak bağlanır.",
+    "desc": "Standart kullanıcı olarak çalışan MoonTask'un sistem işlemlerini ve hizmetlerini yönetmesini ve yönetici izni gerektiren verileri toplamasını sağlar.",
+    "statusDesc": "MoonTask çalışırken hizmete otomatik olarak bağlanır.",
     "state": {
       "busy": "Yönetici izni bekleniyor veya hizmet üzerinde çalışılıyor…",
       "checking": "Hizmet durumu denetleniyor…",
@@ -213,8 +213,8 @@
       "broken": "Hasarlı",
       "deletePending": "Kaldırılıyor"
     },
-    "outdated": "{service} hizmet sürümü Argus {app} ile eşleşmiyor. Hizmeti güncelle'ye tıklayın.",
-    "incompatible": "Argus ile eşleşen sürümü yüklemek için Hizmeti güncelle'ye tıklayın; Argus ardından ona bağlanır.",
+    "outdated": "{service} hizmet sürümü MoonTask {app} ile eşleşmiyor. Hizmeti güncelle'ye tıklayın.",
+    "incompatible": "MoonTask ile eşleşen sürümü yüklemek için Hizmeti güncelle'ye tıklayın; MoonTask ardından ona bağlanır.",
     "install": {
       "title": "Ayrıcalıklı hizmet etkinleştirilsin mi?",
       "body": "Yüklendikten sonra geçerli Windows hesabı, yeniden izin istemeden arka plan hizmetini şunlar için kullanabilir:\n· herhangi bir kullanıcının işlemlerini (kritik sistem işlemleri hariç) sonlandırma, askıya alma veya sürdürme ve önceliklerini, I/O önceliklerini, bellek önceliklerini ve verimlilik modlarını ayarlama;\n· güvenlik yazılımlarına ve Windows Update'e ait olanlar dahil herhangi bir Windows hizmetini başlatma, durdurma ve silme ve başlangıç türünü değiştirme;\n· herhangi bir IPv4 TCP bağlantısını kapatma ve her işlemin dosya kilitlerini, ağ trafiğini, disk okuma ve yazmalarını görme;\n· sabit salt okunur komutlarla disk kimliğini, SMART özniteliklerini ve sağlık günlüklerini sorgulama;\n· PawnIO yüklüyse sabit modüller aracılığıyla CPU sensör verilerini ve anakart fan hızlarını okuma.\n\nBu hesap altında standart kullanıcı olarak çalışan diğer programlar da bu işlemleri kullanabilir; bu da hesaba fiilen bazı yönetici hakları verir. Yalnızca kendi kullandığınız bir hesaba yükleyin. Hizmet Windows ile başlar. Yükleme için yönetici izni gerekir; hizmet daha sonra Ayarlar'dan kaldırılabilir.",
@@ -222,10 +222,10 @@
     },
     "uninstall": {
       "title": "Ayrıcalıklı hizmet kaldırılsın mı?",
-      "body": "Önce Windows Görev Yöneticisi geri yüklenir, ardından arka plan hizmeti durdurulup kaldırılır. Bundan sonra sistem işlemleri ve hizmetleri üzerindeki eylemler Argus'un geçerli izinleriyle sınırlı olur. Kaldırma için yönetici izni gerekir.",
-      "bodyNative": "Arka plan hizmeti durdurulup kaldırılır. Bundan sonra sistem işlemleri ve hizmetleri üzerindeki eylemler Argus'un geçerli izinleriyle sınırlı olur. Kaldırma için yönetici izni gerekir.",
-      "bodyOther": "Arka plan hizmeti durdurulup kaldırılır. Başka bir programın Görev Yöneticisi giriş noktaları için yaptığı yapılandırma değişmeden kalır. Bundan sonra sistem işlemleri ve hizmetleri üzerindeki eylemler Argus'un geçerli izinleriyle sınırlı olur. Kaldırma için yönetici izni gerekir.",
-      "bodyUnknown": "Argus, Görev Yöneticisi'nin yerine geçtiyse önce Windows Görev Yöneticisi geri yüklenir, ardından arka plan hizmeti durdurulup kaldırılır. Bundan sonra sistem işlemleri ve hizmetleri üzerindeki eylemler Argus'un geçerli izinleriyle sınırlı olur. Kaldırma için yönetici izni gerekir.",
+      "body": "Önce Windows Görev Yöneticisi geri yüklenir, ardından arka plan hizmeti durdurulup kaldırılır. Bundan sonra sistem işlemleri ve hizmetleri üzerindeki eylemler MoonTask'un geçerli izinleriyle sınırlı olur. Kaldırma için yönetici izni gerekir.",
+      "bodyNative": "Arka plan hizmeti durdurulup kaldırılır. Bundan sonra sistem işlemleri ve hizmetleri üzerindeki eylemler MoonTask'un geçerli izinleriyle sınırlı olur. Kaldırma için yönetici izni gerekir.",
+      "bodyOther": "Arka plan hizmeti durdurulup kaldırılır. Başka bir programın Görev Yöneticisi giriş noktaları için yaptığı yapılandırma değişmeden kalır. Bundan sonra sistem işlemleri ve hizmetleri üzerindeki eylemler MoonTask'un geçerli izinleriyle sınırlı olur. Kaldırma için yönetici izni gerekir.",
+      "bodyUnknown": "MoonTask, Görev Yöneticisi'nin yerine geçtiyse önce Windows Görev Yöneticisi geri yüklenir, ardından arka plan hizmeti durdurulup kaldırılır. Bundan sonra sistem işlemleri ve hizmetleri üzerindeki eylemler MoonTask'un geçerli izinleriyle sınırlı olur. Kaldırma için yönetici izni gerekir.",
       "confirm": "Hizmeti kaldır",
       "action": "Kaldır"
     },
@@ -250,10 +250,10 @@
   },
   "taskManager": {
     "title": "Görev Yöneticisi'ni değiştir",
-    "desc": "Ctrl+Shift+Esc ve diğer Görev Yöneticisi kısayollarının Argus'u açmasını sağlar.",
+    "desc": "Ctrl+Shift+Esc ve diğer Görev Yöneticisi kısayollarının MoonTask'u açmasını sağlar.",
     "confirm": {
       "title": "Görev Yöneticisi değiştirilsin mi?",
-      "body": "Ctrl+Shift+Esc ve Görev Yöneticisi'ni açmanın diğer yolları Argus'u açacak. Değişiklik tüm bilgisayara uygulanır; diğer hesaplar yine Windows Görev Yöneticisi'ni açar. Açmak için yönetici izni gerekir. Argus başlatılamazsa yerleşik Görev Yöneticisi açılmaya çalışılır. Arayüz veya hizmet çalışamazsa değişikliğin geri alınabilmesi için bağımsız kurtarma aracını saklayın."
+      "body": "Ctrl+Shift+Esc ve Görev Yöneticisi'ni açmanın diğer yolları MoonTask'u açacak. Değişiklik tüm bilgisayara uygulanır; diğer hesaplar yine Windows Görev Yöneticisi'ni açar. Açmak için yönetici izni gerekir. MoonTask başlatılamazsa yerleşik Görev Yöneticisi açılmaya çalışılır. Arayüz veya hizmet çalışamazsa değişikliğin geri alınabilmesi için bağımsız kurtarma aracını saklayın."
     },
     "enable": "Değiştirmeyi etkinleştir",
     "restore": "Windows Görev Yöneticisi'ni geri yükle",
@@ -269,7 +269,7 @@
     "state": {
       "disabled": "Windows Görev Yöneticisi kullanılıyor",
       "revoked": "Değiştirme kaldırıldı",
-      "enabled": "Argus ile değiştirildi",
+      "enabled": "MoonTask ile değiştirildi",
       "recoveryNeeded": "Geri yüklenmesi gerekiyor",
       "conflict": "Başka bir şey tarafından yapılandırıldı"
     },
@@ -309,7 +309,7 @@
     }
   },
   "data": {
-    "intervalDesc": "Kısa aralıklar daha ayrıntılı grafikler verir ancak Argus'un kendisinin daha fazla kaynak kullanmasına neden olur.",
+    "intervalDesc": "Kısa aralıklar daha ayrıntılı grafikler verir ancak MoonTask'un kendisinin daha fazla kaynak kullanmasına neden olur.",
     "minimized": {
       "title": "Simge durumundayken yenileme hızı",
       "desc": "Uzun aralıklar arka planda daha az maliyetlidir; ancak kuralların yeni başlatılan programlara uygulanması bir aralık kadar sürebilir ve 5 saniyenin üzerinde geçmiş daha seyrek kaydedilir. Masaüstü veya görev çubuğu izleyicisi gösterilirken örnekleme yenileme hızını izler."
@@ -323,7 +323,7 @@
     },
     "releaseHidden": {
       "title": "Gizliyken belleği boşalt",
-      "desc": "Pencere bu süre boyunca simge durumunda veya sistem tepsisinde kaldıktan sonra Argus, grafiklerinin kullandığı belleği boşaltır. Pencereyi yeniden açmak bu durumda biraz zaman alabilir.",
+      "desc": "Pencere bu süre boyunca simge durumunda veya sistem tepsisinde kaldıktan sonra MoonTask, grafiklerinin kullandığı belleği boşaltır. Pencereyi yeniden açmak bu durumda biraz zaman alabilir.",
       "option": "{minutes} dk sonra",
       "never": "Hiçbir zaman"
     },
@@ -503,23 +503,23 @@
       "disabled": "Güncellemeler denetlenmiyor",
       "idle": "Güncellemeler henüz denetlenmedi",
       "checking": "Güncellemeler denetleniyor…",
-      "upToDate": "Argus güncel",
+      "upToDate": "MoonTask güncel",
       "available": "Yeni sürüm kullanılabilir: {version}",
       "downloading": "{version} indiriliyor",
       "downloadingPercent": "{version} indiriliyor · %{percent}",
-      "ready": "Argus {version} hazır",
+      "ready": "MoonTask {version} hazır",
       "installing": "{version} yükleyicisi başlatılıyor…",
       "error": "Güncelleme başarısız"
     },
     "current": "Geçerli sürüm {version} · {build}",
     "detail": {
-      "ready": "Yükleme için yönetici izni gerekir. Argus yükleme sırasında kapanır ve bittiğinde yeniden başlar.",
+      "ready": "Yükleme için yönetici izni gerekir. MoonTask yükleme sırasında kapanır ve bittiğinde yeniden başlar.",
       "portable": "Taşınabilir sürüm otomatik olarak güncellenmez. Yeni sürümü sürüm sayfasından indirin.",
       "downloaded": "{source} kaynağından {received} indirildi.",
       "downloadedOf": "{source} kaynağından {total} içinden {received} indirildi.",
       "checked": "Son denetim: {time}.",
       "checkedFrom": "Son denetim: {time}, {source} kaynağından.",
-      "source": "Güncellemeler GitHub Releases'ten veya resmi Argus yansısından gelir. Argus, yüklemeden önce yükleyici imzasını doğrular."
+      "source": "Güncellemeler GitHub Releases'ten veya resmi MoonTask yansısından gelir. MoonTask, yüklemeden önce yükleyici imzasını doğrular."
     },
     "restart": "Yeniden başlat ve güncelle",
     "download": "İndir",
@@ -530,12 +530,12 @@
     },
     "whatsNew": {
       "title": "Güncellemeden sonra yenilikleri göster",
-      "desc": "Kapalıyken yalnızca sağ alt köşedeki bir bildirim Argus'un güncellendiğini söyler.",
+      "desc": "Kapalıyken yalnızca sağ alt köşedeki bir bildirim MoonTask'un güncellendiğini söyler.",
       "view": "Bu sürümün değişikliklerini gör"
     },
     "channel": {
       "label": "Güncelleme kanalı",
-      "desc": "Beta yeni özellikleri daha erken alır ancak Kararlı'dan daha az kararlı olabilir. Beta'dan Kararlı'ya geçtikten sonra Argus, yalnızca geçerli sürümden daha yeni bir kararlı sürüm çıktığında güncellenir.",
+      "desc": "Beta yeni özellikleri daha erken alır ancak Kararlı'dan daha az kararlı olabilir. Beta'dan Kararlı'ya geçtikten sonra MoonTask, yalnızca geçerli sürümden daha yeni bir kararlı sürüm çıktığında güncellenir.",
       "stable": "Kararlı",
       "beta": "Beta"
     },
@@ -548,7 +548,7 @@
     },
     "proxy": {
       "label": "GitHub proxy'si",
-      "fallback": "GitHub ve resmi yansı kullanılamıyorsa Argus önce bu proxy'yi, ardından diğer yerleşik proxy'leri dener.",
+      "fallback": "GitHub ve resmi yansı kullanılamıyorsa MoonTask önce bu proxy'yi, ardından diğer yerleşik proxy'leri dener.",
       "only": "Tüm güncelleme istekleri bu proxy üzerinden geçer.",
       "custom": "Özel…"
     },
@@ -574,11 +574,11 @@
     "service": "Standart kullanıcı olarak çalışıyor. Ayrıcalıklı hizmet bağlı ve yönetici hakları gerektiren eylemleri yürütüyor.",
     "standard": "Standart kullanıcı olarak çalışıyor. Bazı sistem işlemlerine ait bilgiler ve eylemler sınırlı.",
     "whatsNew": "Yenilikler",
-    "quit": "Argus'tan çık",
+    "quit": "MoonTask'tan çık",
     "support": "Proje ve destek",
     "links": {
       "website": {
-        "title": "Argus web sitesi",
+        "title": "MoonTask web sitesi",
         "download": "İndir",
         "guide": "Kullanım kılavuzu",
         "changelog": "Değişiklik günlüğü"
@@ -611,12 +611,12 @@
     },
     "license": {
       "title": "Lisans",
-      "desc": "Argus, GNU Affero Genel Kamu Lisansı sürüm 3 veya daha sonraki bir sürüm (AGPL-3.0-or-later) altında yayımlanan özgür bir yazılımdır. Bu lisansın koşulları altında yeniden dağıtılabilir ve değiştirilebilir. Argus hiçbir garanti olmadan sunulur.",
+      "desc": "MoonTask, GNU Affero Genel Kamu Lisansı sürüm 3 veya daha sonraki bir sürüm (AGPL-3.0-or-later) altında yayımlanan özgür bir yazılımdır. Bu lisansın koşulları altında yeniden dağıtılabilir ve değiştirilebilir. MoonTask hiçbir garanti olmadan sunulur.",
       "view": "Lisansı görüntüle"
     },
     "notices": {
       "title": "Üçüncü taraf bileşenleri",
-      "desc": "Argus'a dahil açık kaynak bileşenleri, lisansları ve telif hakkı bildirimleriyle birlikte.",
+      "desc": "MoonTask'a dahil açık kaynak bileşenleri, lisansları ve telif hakkı bildirimleriyle birlikte.",
       "view": "Bildirimleri görüntüle",
       "dialog": "Üçüncü taraf bildirimleri"
     },
@@ -630,7 +630,7 @@
       "desc": "Bir sorun bildirimine yapıştırmak için geçerli sürümü, çalışma durumunu, donanımı ve ekran ayarlarını kopyalayın.",
       "copy": "Tanılama bilgilerini kopyala",
       "unknown": "Bilinmiyor",
-      "version": "Tam Argus sürümü",
+      "version": "Tam MoonTask sürümü",
       "windows": "Windows sürümü",
       "build": "Derleme türü",
       "installation": "Kurulum",
@@ -655,7 +655,7 @@
   },
   "sensors": {
     "title": "Çekirdek sensörleri",
-    "desc": "CPU sıcaklığını, çekirdek başına frekans ve voltajları, güç sınırlarını ve anakart fan hızlarını okur. Önce ayrıcalıklı hizmeti etkinleştirin. PawnIO sürücüsünü yüklemek, güncellemek veya başlatmak için yönetici izni gerekir. Bunu kapatmak, Argus'un çekirdek sensörü toplamasını durdurur ve sürücüyü yüklü bırakır.",
+    "desc": "CPU sıcaklığını, çekirdek başına frekans ve voltajları, güç sınırlarını ve anakart fan hızlarını okur. Önce ayrıcalıklı hizmeti etkinleştirin. PawnIO sürücüsünü yüklemek, güncellemek veya başlatmak için yönetici izni gerekir. Bunu kapatmak, MoonTask'un çekirdek sensörü toplamasını durdurur ve sürücüyü yüklü bırakır.",
     "off": "Kapalı; Windows sensörleri kullanılabilir olmaya devam eder.",
     "resume": "PawnIO kurulumu tamamlanmadı. Diğer uygulamalar da sensör verilerini alamayabilir. Windows yeniden başladıktan sonra çekirdek sensörlerini tekrar açın.",
     "driver": "PawnIO web sitesi",
@@ -666,15 +666,15 @@
     "development": "Kalıcı yönetici yetkilendirmesi, geliştirme anında yeniden yüklemesiyle kullanılamaz. Bir sürüm derlemesi kullanın.",
     "title": "Yönetici olarak çalıştır",
     "allow": "Yönetici olarak çalışmaya izin ver",
-    "desc": "Argus'un oturum açıldığında, kısayollardan ve Görev Yöneticisi giriş noktalarından yönetici olarak çalışması için bir kez yetkilendirin.",
+    "desc": "MoonTask'un oturum açıldığında, kısayollardan ve Görev Yöneticisi giriş noktalarından yönetici olarak çalışması için bir kez yetkilendirin.",
     "authorized": "Yetkilendirildi",
     "off": "Kapalı",
     "busy": "Çalışıyor",
     "repair": "Yetkilendirmeyi onar",
     "currentAdmin": "Geçerli işlem: yönetici",
     "currentStandard": "Geçerli işlem: standart izinler",
-    "restart": "Argus geçişten sonra ayarları ve geçmişi koruyarak yeniden başlar.",
-    "afterOnboarding": "Yetkilendirdikten sonra kuruluma devam edin. Kurulum bittiğinde Argus seçilen izinlerle yeniden başlar.",
+    "restart": "MoonTask geçişten sonra ayarları ve geçmişi koruyarak yeniden başlar.",
+    "afterOnboarding": "Yetkilendirdikten sonra kuruluma devam edin. Kurulum bittiğinde MoonTask seçilen izinlerle yeniden başlar.",
     "standardAccount": "Bu hesabın yönetici kimliği olmadığından otomatik yönetici başlatması kullanılamıyor. Ayrıcalıklı hizmet desteklenen yönetim eylemlerini gerçekleştirebilir."
   },
   "appearance": {
@@ -722,7 +722,7 @@
     },
     "client": {
       "title": "İstemci kurulumu",
-      "desc": "Bu komutu yapay zekâ istemcisinin MCP ayarlarına (stdio) ekleyin. İstemci verileri okurken Argus'un çalışıyor olması gerekir.",
+      "desc": "Bu komutu yapay zekâ istemcisinin MCP ayarlarına (stdio) ekleyin. İstemci verileri okurken MoonTask'un çalışıyor olması gerekir.",
       "copyConfig": "Yapılandırmayı kopyala",
       "copyCommand": "Komutu kopyala",
       "config": "MCP yapılandırması",
@@ -730,10 +730,10 @@
     },
     "prompt": {
       "title": "Yapay zekâ istemcisinin kurmasına izin verin",
-      "desc": "Bu talimatı kopyalayıp komut çalıştırabilen veya dosya düzenleyebilen bir yapay zekâ istemcisine gönderin; istemci Argus'u kendi MCP yapılandırmasına ekler.",
+      "desc": "Bu talimatı kopyalayıp komut çalıştırabilen veya dosya düzenleyebilen bir yapay zekâ istemcisine gönderin; istemci MoonTask'u kendi MCP yapılandırmasına ekler.",
       "copy": "Talimatı kopyala",
       "what": "Talimat",
-      "text": "Argus'u yerel bir MCP sunucusu olarak (ad argus, aktarım stdio, komut `{program}`, bağımsız değişkenler `{args}`) bu yapay zekâ istemcisinin MCP yapılandırmasına ekle ve değişikliğin geçerli olması için nasıl yeniden yükleneceğini açıkla."
+      "text": "MoonTask'u yerel bir MCP sunucusu olarak (ad argus, aktarım stdio, komut `{program}`, bağımsız değişkenler `{args}`) bu yapay zekâ istemcisinin MCP yapılandırmasına ekle ve değişikliğin geçerli olması için nasıl yeniden yükleneceğini açıkla."
     }
   },
   "fonts": {
@@ -752,7 +752,7 @@
   },
   "unread": {
     "title": "Ayarlar dosyası okunamadı",
-    "notice": "Bu oturumda varsayılan ayarlar kullanılıyor ve değişiklikler kaydedilmiyor; geçmiş, klavye kısayolu ve güncelleme denetimi duraklatıldı. Ayarlarınızı geri yüklemek için dosyayı kullanan programı kapatıp Argus'u yeniden başlatın."
+    "notice": "Bu oturumda varsayılan ayarlar kullanılıyor ve değişiklikler kaydedilmiyor; geçmiş, klavye kısayolu ve güncelleme denetimi duraklatıldı. Ayarlarınızı geri yüklemek için dosyayı kullanan programı kapatıp MoonTask'u yeniden başlatın."
   },
   "search": {
     "placeholder": "Ayarlarda ara",
@@ -760,27 +760,27 @@
   },
   "transfer": {
     "title": "Yapılandırma dosyası",
-    "desc": "Başka bir bilgisayarda veya yeniden kurulum sonrasında içe aktarmak üzere ayarları ve arayüz tercihlerini bir dosyaya dışa aktarır. İçe aktarma sonrasında Argus yeniden başlatılır.",
+    "desc": "Başka bir bilgisayarda veya yeniden kurulum sonrasında içe aktarmak üzere ayarları ve arayüz tercihlerini bir dosyaya dışa aktarır. İçe aktarma sonrasında MoonTask yeniden başlatılır.",
     "excluded": "Kaydedilen geçmiş, oturum açıldığında başlatma, yönetici olarak çalıştırma, çekirdek sensörleri, yapay zekâ erişimi, geçmiş klasörü, donanım hızlandırma ve ekran kartı seçimi ile pencere ve masaüstü izleyicisinin ekrandaki konumları dahil edilmez.",
     "export": "Dışa aktar…",
     "import": "İçe aktar…",
-    "filter": "Argus yapılandırması",
-    "fileStem": "Argus yapilandirmasi",
+    "filter": "MoonTask yapılandırması",
+    "fileStem": "MoonTask yapilandirmasi",
     "exported": "Yapılandırma dosyası dışa aktarıldı.",
     "confirm": {
       "title": "Yapılandırmayı içe aktar",
-      "body": "Mevcut ayarlar ve arayüz tercihleri değiştirilecek, ardından Argus yeniden başlatılacaktır.\n\nArgus {version} sürümünden dışa aktarıldı, {time}",
+      "body": "Mevcut ayarlar ve arayüz tercihleri değiştirilecek, ardından MoonTask yeniden başlatılacaktır.\n\nArgus {version} sürümünden dışa aktarıldı, {time}",
       "action": "İçe aktar ve yeniden başlat"
     },
     "error": {
       "export": "Yapılandırma dosyası dışa aktarılamadı: {error}",
       "read": "Yapılandırma dosyası okunamadı: {error}",
       "tooLarge": "Yapılandırma dosyası 4 MiB sınırını aştığından içe aktarılamıyor.",
-      "notConfig": "Seçilen dosya bir Argus yapılandırma dosyası değil.",
-      "newerVersion": "Bu yapılandırma dosyası daha yeni bir Argus sürümü tarafından dışa aktarılmış. Lütfen önce Argus uygulamasını güncelleyin.",
+      "notConfig": "Seçilen dosya bir MoonTask yapılandırma dosyası değil.",
+      "newerVersion": "Bu yapılandırma dosyası daha yeni bir MoonTask sürümü tarafından dışa aktarılmış. Lütfen önce MoonTask uygulamasını güncelleyin.",
       "corrupt": "Yapılandırma dosyasının içeriği bozuk olduğundan içe aktarılamıyor.",
       "apply": "Yapılandırma içe aktarılamadı: {error}",
-      "restart": "Yapılandırma içe aktarıldı ancak Argus yeniden başlatılamadı: {error}"
+      "restart": "Yapılandırma içe aktarıldı ancak MoonTask yeniden başlatılamadı: {error}"
     }
   },
   "confirmEnd": {

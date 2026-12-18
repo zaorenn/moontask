@@ -17,7 +17,7 @@
     "start": "Watch process",
     "stop": "Stop recording",
     "delete": "Delete recording",
-    "note": "Each launch from the same path is recorded separately. Data is kept for up to 7 days. Older data is cleared sooner if storage fills up. Stopping keeps the data. Deleting ends observation and erases the recording. Start observation again after restarting Argus.",
+    "note": "Each launch from the same path is recorded separately. Data is kept for up to 7 days. Older data is cleared sooner if storage fills up. Stopping keeps the data. Deleting ends observation and erases the recording. Start observation again after restarting MoonTask.",
     "metric": {
       "memory": "Private working set",
       "commit": "Private commit"
@@ -168,7 +168,7 @@
   "gap": {
     "sleep": "Sleep",
     "shutdown": "Shut down or restarted",
-    "notRunning": "Argus not running",
+    "notRunning": "MoonTask not running",
     "off": "Recording off",
     "unknown": "No records",
     "tip": "No records: {reason}",
@@ -305,7 +305,7 @@
   },
   "error": {
     "directory": "Choose a writable folder given by its full path; the new and the current location cannot contain each other.",
-    "standardRights": "Argus running with standard permissions cannot write to this folder, so history would not be saved after a start with standard permissions. Choose another folder.",
+    "standardRights": "MoonTask running with standard permissions cannot write to this folder, so history would not be saved after a start with standard permissions. Choose another folder.",
     "move": "Could not move the history. Check whether the destination has files with the same names, and the access rights of both folders.",
     "save": "Could not save the history settings.",
     "open": "Could not open the history folder in File Explorer.",
@@ -399,7 +399,7 @@
     "system": "System history"
   },
   "notSaved": {
-    "denied": "History is not being saved: Argus cannot write to the history folder.",
+    "denied": "History is not being saved: MoonTask cannot write to the history folder.",
     "full": "History is not being saved: the drive of the history folder is full.",
     "other": "History is not being saved: writing to the history folder failed. See the diagnostic log for details.",
     "locate": "Change location"

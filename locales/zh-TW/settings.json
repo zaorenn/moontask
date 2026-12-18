@@ -19,14 +19,14 @@
   "errorHelp": "查看解決方法",
   "language": {
     "title": "介面語言",
-    "notSaved": "已切換語言，但無法儲存此設定，下次啟動 Argus 時可能恢復原本的語言。{error}"
+    "notSaved": "已切換語言，但無法儲存此設定，下次啟動 MoonTask 時可能恢復原本的語言。{error}"
   },
   "theme": {
     "title": "佈景主題",
     "system": "跟隨系統",
     "light": "淺色",
     "dark": "深色",
-    "notSaved": "已切換佈景主題，但無法儲存此設定，下次啟動 Argus 時可能恢復原本的佈景主題。{error}"
+    "notSaved": "已切換佈景主題，但無法儲存此設定，下次啟動 MoonTask 時可能恢復原本的佈景主題。{error}"
   },
   "navigation": {
     "title": "導覽列位置",
@@ -42,7 +42,7 @@
     },
     "startPage": {
       "title": "預設頁面",
-      "desc": "啟動 Argus 後首次顯示視窗時開啟的頁面。"
+      "desc": "啟動 MoonTask 後首次顯示視窗時開啟的頁面。"
     },
     "closeToTray": {
       "title": "關閉視窗時保留在系統匣",
@@ -72,7 +72,7 @@
     "runTask": "在任何頁面啟動程式，或開啟檔案、資料夾；輸入文字時不會生效。",
     "pause": "在處理程序頁或效能頁按住時暫停重新整理，放開後恢復原先的狀態。",
     "end": "結束選取的處理程序或應用程式群組，操作前確認。",
-    "taskManager": "啟用「取代系統工作管理員」後開啟 Argus。",
+    "taskManager": "啟用「取代系統工作管理員」後開啟 MoonTask。",
     "close": "關閉說明",
     "table": "清單取得焦點時",
     "select": "選取上一項 / 下一項",
@@ -129,7 +129,7 @@
     }
   },
   "hotkey": {
-    "title": "顯示或隱藏 Argus",
+    "title": "顯示或隱藏 MoonTask",
     "desc": "在大多數程式中可用。",
     "help": "按住組合鍵再放開即可儲存；按 Esc 取消，按 Backspace 停用快速鍵。",
     "recording": "按下新的組合鍵…",
@@ -151,14 +151,14 @@
     },
     "warning": {
       "common": "{shortcut} 在許多程式中有各自的用途，設為全域快速鍵後，這些程式中的該組合將失效。",
-      "inApp": "{shortcut} 為 Argus 中切換頁面或搜尋的快速鍵，設為全域快速鍵後將不再可用。",
+      "inApp": "{shortcut} 為 MoonTask 中切換頁面或搜尋的快速鍵，設為全域快速鍵後將不再可用。",
       "imeSwitch": "Ctrl+空格 通常用於切換輸入法，設為全域快速鍵後將無法再用它切換。",
       "numpad": "數字鍵盤的數字鍵和小數點鍵僅在 NumLock 開啟時可觸發該快速鍵。",
       "printScreen": "{shortcut} 可能與系統截圖或截圖軟體衝突。"
     },
     "error": {
       "invalid": "{shortcut} 不能用作快速鍵：{reason}",
-      "taken": "{shortcut} 已被 Windows 或其他程式（包括另一個執行中的 Argus）佔用，請選擇其他組合鍵。",
+      "taken": "{shortcut} 已被 Windows 或其他程式（包括另一個執行中的 MoonTask）佔用，請選擇其他組合鍵。",
       "failed": "無法註冊 {shortcut}（錯誤碼 {code}）。",
       "saveFailed": "無法儲存設定，快速鍵保持不變。"
     },
@@ -169,13 +169,13 @@
       "lockKey": "CapsLock、NumLock 和 ScrollLock 不能用於組合鍵。",
       "needsModifier": "組合須包含 Ctrl、Alt 或 Win（F13–F24 及 Shift+F1–F11 除外）；其他僅含 Shift 的組合會影響所有程式中的正常輸入。",
       "reserved": "{shortcut} 用於 Windows 或大多數程式的常用操作。",
-      "taskManager": "Ctrl+Shift+Esc 用於開啟工作管理員。如需用它開啟 Argus，可在「設定 → 權限」中開啟「取代系統工作管理員」。",
+      "taskManager": "Ctrl+Shift+Esc 用於開啟工作管理員。如需用它開啟 MoonTask，可在「設定 → 權限」中開啟「取代系統工作管理員」。",
       "editing": "{shortcut} 用於複製、貼上等編輯操作。"
     }
   },
   "privilege": {
-    "desc": "使以標準權限執行的 Argus 能夠管理系統處理程序與服務，並擷取需要系統管理員權限的資料。",
-    "statusDesc": "Argus 執行時自動連線服務。",
+    "desc": "使以標準權限執行的 MoonTask 能夠管理系統處理程序與服務，並擷取需要系統管理員權限的資料。",
+    "statusDesc": "MoonTask 執行時自動連線服務。",
     "state": {
       "busy": "正在等待系統管理員授權或處理服務…",
       "checking": "正在檢查服務狀態…",
@@ -191,8 +191,8 @@
       "broken": "已損毀",
       "deletePending": "正在移除"
     },
-    "outdated": "服務版本 {service} 與 Argus {app} 不一致，請按一下「更新服務」。",
-    "incompatible": "按一下「更新服務」安裝與 Argus 一致的版本後即可連線。",
+    "outdated": "服務版本 {service} 與 MoonTask {app} 不一致，請按一下「更新服務」。",
+    "incompatible": "按一下「更新服務」安裝與 MoonTask 一致的版本後即可連線。",
     "install": {
       "title": "啟用特殊權限服務？",
       "body": "安裝後，目前 Windows 帳戶無需再次授權即可透過背景服務：\n· 結束、暫停或繼續任意使用者的處理程序（系統關鍵處理程序除外），設定優先順序、I/O 優先順序、記憶體優先順序與效率模式；\n· 啟動、停止、刪除任意 Windows 服務並修改啟動類型，包括安全性軟體和 Windows Update 相關的服務；\n· 中斷任意 IPv4 TCP 連線，查詢所有處理程序的檔案使用狀況、網路流量與磁碟讀寫；\n· 透過固定唯讀命令查詢磁碟識別、SMART 屬性與健康記錄；\n· 在 PawnIO 已安裝時，透過固定模組讀取 CPU 感測器資料與主機板風扇轉速。\n\n此帳戶下以標準權限執行的其他程式同樣可以呼叫這些操作，相當於該帳戶獲得了部分系統管理員權限。請僅在自己使用的帳戶上安裝。服務隨 Windows 啟動；安裝需要系統管理員授權，之後可在設定中解除安裝。",
@@ -203,7 +203,7 @@
       "body": "將先還原 Windows 工作管理員，再停止並移除背景服務。之後系統處理程序和服務的操作受目前權限限制。解除安裝需要系統管理員授權。",
       "bodyNative": "將停止並移除背景服務。之後系統處理程序和服務的操作受目前權限限制。解除安裝需要系統管理員授權。",
       "bodyOther": "將停止並移除背景服務，其他程式對工作管理員入口的設定保持不變。之後系統處理程序和服務的操作受目前權限限制。解除安裝需要系統管理員授權。",
-      "bodyUnknown": "如工作管理員入口已取代為 Argus，將先還原 Windows 工作管理員，再停止並移除背景服務。之後系統處理程序和服務的操作受目前權限限制。解除安裝需要系統管理員授權。",
+      "bodyUnknown": "如工作管理員入口已取代為 MoonTask，將先還原 Windows 工作管理員，再停止並移除背景服務。之後系統處理程序和服務的操作受目前權限限制。解除安裝需要系統管理員授權。",
       "confirm": "解除安裝服務",
       "action": "解除安裝"
     },
@@ -228,10 +228,10 @@
   },
   "taskManager": {
     "title": "取代系統工作管理員",
-    "desc": "使 Ctrl+Shift+Esc 等入口開啟 Argus。",
+    "desc": "使 Ctrl+Shift+Esc 等入口開啟 MoonTask。",
     "confirm": {
       "title": "取代系統工作管理員？",
-      "body": "Ctrl+Shift+Esc 等工作管理員入口將開啟 Argus。此變更作用於整部電腦，其他帳戶仍開啟 Windows 工作管理員。開啟需要系統管理員授權；程式啟動失敗時嘗試開啟原生工作管理員。請保留獨立還原程式，以便介面或服務無法執行時還原。"
+      "body": "Ctrl+Shift+Esc 等工作管理員入口將開啟 MoonTask。此變更作用於整部電腦，其他帳戶仍開啟 Windows 工作管理員。開啟需要系統管理員授權；程式啟動失敗時嘗試開啟原生工作管理員。請保留獨立還原程式，以便介面或服務無法執行時還原。"
     },
     "enable": "啟用取代",
     "restore": "還原 Windows 工作管理員",
@@ -247,7 +247,7 @@
     "state": {
       "disabled": "使用 Windows 工作管理員",
       "revoked": "取代已被撤銷",
-      "enabled": "已取代為 Argus",
+      "enabled": "已取代為 MoonTask",
       "recoveryNeeded": "需要還原",
       "conflict": "已有其他設定"
     },
@@ -287,7 +287,7 @@
     }
   },
   "data": {
-    "intervalDesc": "間隔越短，折線越精細，Argus 本身的資源負擔也越高。",
+    "intervalDesc": "間隔越短，折線越精細，MoonTask 本身的資源負擔也越高。",
     "minimized": {
       "title": "最小化時的重新整理間隔",
       "desc": "間隔越長，背景負擔越低，但規則對新啟動程式的生效最多延後一個間隔；長於 5 秒時，歷程記錄也隨之變稀疏。桌面監控或工作列監控顯示期間按重新整理頻率取樣。"
@@ -464,19 +464,19 @@
       "available": "發現新版本 {version}",
       "downloading": "正在下載 {version}",
       "downloadingPercent": "正在下載 {version} · {percent}%",
-      "ready": "Argus {version} 已準備就緒",
+      "ready": "MoonTask {version} 已準備就緒",
       "installing": "正在啟動 {version} 的安裝程式…",
       "error": "更新失敗"
     },
     "current": "目前版本 {version} · {build}",
     "detail": {
-      "ready": "安裝需要系統管理員授權；安裝期間 Argus 將結束，完成後自動重新啟動。",
+      "ready": "安裝需要系統管理員授權；安裝期間 MoonTask 將結束，完成後自動重新啟動。",
       "portable": "免安裝版不支援自動更新，請從發行頁下載新版本。",
       "downloaded": "已下載 {received}，來自 {source}。",
       "downloadedOf": "已下載 {received} / {total}，來自 {source}。",
       "checked": "上次檢查：{time}。",
       "checkedFrom": "上次檢查：{time}，來自 {source}。",
-      "source": "更新來自 GitHub Releases 或 Argus 官方鏡像，安裝前驗證安裝套件簽章。"
+      "source": "更新來自 GitHub Releases 或 MoonTask 官方鏡像，安裝前驗證安裝套件簽章。"
     },
     "restart": "重新啟動並更新",
     "download": "前往下載",
@@ -517,7 +517,7 @@
     },
     "star": {
       "title": "Star 提醒",
-      "desc": "每天在視窗右下角提醒一次，邀請在 GitHub 上為 Argus 點亮 Star。"
+      "desc": "每天在視窗右下角提醒一次，邀請在 GitHub 上為 MoonTask 點亮 Star。"
     },
     "notify": {
       "title": "有新版本時傳送通知",
@@ -531,11 +531,11 @@
     "service": "正在以標準權限執行；特殊權限服務已連線，可代為執行需要系統管理員權限的操作。",
     "standard": "正在以標準權限執行，部分系統處理程序的資訊與操作受限。",
     "whatsNew": "更新內容",
-    "quit": "結束 Argus",
+    "quit": "結束 MoonTask",
     "support": "專案與支援",
     "links": {
       "website": {
-        "title": "Argus 官網",
+        "title": "MoonTask 官網",
         "download": "下載",
         "guide": "使用指南",
         "changelog": "更新記錄"
@@ -568,12 +568,12 @@
     },
     "license": {
       "title": "授權條款",
-      "desc": "Argus 為自由軟體，依據 GNU Affero General Public License 第 3 版或任何更新版本（AGPL-3.0-or-later）發布，可依該授權條款再散布與修改。Argus 不提供任何擔保。",
+      "desc": "MoonTask 為自由軟體，依據 GNU Affero General Public License 第 3 版或任何更新版本（AGPL-3.0-or-later）發布，可依該授權條款再散布與修改。MoonTask 不提供任何擔保。",
       "view": "檢視授權條款"
     },
     "notices": {
       "title": "第三方元件",
-      "desc": "Argus 包含的開放原始碼元件及其授權條款與版權聲明。",
+      "desc": "MoonTask 包含的開放原始碼元件及其授權條款與版權聲明。",
       "view": "檢視授權聲明",
       "dialog": "第三方元件授權聲明"
     },
@@ -587,7 +587,7 @@
       "desc": "複製目前版本、執行狀態、硬體與顯示設定，方便貼入問題回報。",
       "copy": "複製診斷資訊",
       "unknown": "未知",
-      "version": "Argus 完整版本",
+      "version": "MoonTask 完整版本",
       "windows": "Windows 版本",
       "build": "組建類型",
       "installation": "安裝方式",
@@ -612,7 +612,7 @@
   },
   "sensors": {
     "title": "核心感測器",
-    "desc": "讀取 CPU 溫度、每核心頻率與電壓、功耗限制和主機板風扇轉速。需先啟用特殊權限服務；安裝、更新或啟動 PawnIO 驅動程式需要系統管理員授權。關閉後停止 Argus 的核心擷取，保留驅動程式。",
+    "desc": "讀取 CPU 溫度、每核心頻率與電壓、功耗限制和主機板風扇轉速。需先啟用特殊權限服務；安裝、更新或啟動 PawnIO 驅動程式需要系統管理員授權。關閉後停止 MoonTask 的核心擷取，保留驅動程式。",
     "off": "已關閉；繼續使用 Windows 提供的感測器。",
     "resume": "PawnIO 安裝尚未完成，其他軟體也可能缺少感測器讀數。重新啟動 Windows 後請再次開啟核心感測器。",
     "driver": "PawnIO 官網",
@@ -630,7 +630,7 @@
     "repair": "修復授權",
     "currentAdmin": "目前處理程序：系統管理員權限",
     "currentStandard": "目前處理程序：一般權限",
-    "restart": "切換後將重新啟動 Argus，並保留設定與歷程記錄。",
+    "restart": "切換後將重新啟動 MoonTask，並保留設定與歷程記錄。",
     "afterOnboarding": "授權後可繼續完成導覽，結束導覽時重新啟動並套用權限。",
     "standardAccount": "目前帳戶沒有系統管理員身分，無法開啟自動以系統管理員身分執行的功能。可使用特殊權限服務執行受支援的管理操作。"
   },
@@ -698,7 +698,7 @@
     },
     "client": {
       "title": "用戶端設定",
-      "desc": "在 AI 用戶端的 MCP 設定中新增以下命令（stdio）。用戶端讀取資料時 Argus 需保持執行。",
+      "desc": "在 AI 用戶端的 MCP 設定中新增以下命令（stdio）。用戶端讀取資料時 MoonTask 需保持執行。",
       "copyConfig": "複製設定",
       "copyCommand": "複製命令",
       "config": "MCP 設定",
@@ -706,10 +706,10 @@
     },
     "prompt": {
       "title": "交給 AI 設定",
-      "desc": "複製以下指令，傳送給可執行命令或編輯檔案的 AI 用戶端，由其將 Argus 寫入自身的 MCP 設定。",
+      "desc": "複製以下指令，傳送給可執行命令或編輯檔案的 AI 用戶端，由其將 MoonTask 寫入自身的 MCP 設定。",
       "copy": "複製指令",
       "what": "AI 指令",
-      "text": "請將 Argus 新增為本機的 MCP 伺服器（名稱 argus，傳輸方式 stdio，命令 `{program}`，參數 `{args}`），寫入目前 AI 用戶端的 MCP 設定，並說明如何重新載入使其生效。"
+      "text": "請將 MoonTask 新增為本機的 MCP 伺服器（名稱 argus，傳輸方式 stdio，命令 `{program}`，參數 `{args}`），寫入目前 AI 用戶端的 MCP 設定，並說明如何重新載入使其生效。"
     }
   },
   "fonts": {
@@ -728,7 +728,7 @@
   },
   "unread": {
     "title": "無法讀取設定檔",
-    "notice": "本次執行使用預設設定，所做的變更不會儲存；歷程記錄、快速鍵與更新檢查暫停。關閉佔用該檔案的程式後重新啟動 Argus，即可恢復原有設定。"
+    "notice": "本次執行使用預設設定，所做的變更不會儲存；歷程記錄、快速鍵與更新檢查暫停。關閉佔用該檔案的程式後重新啟動 MoonTask，即可恢復原有設定。"
   },
   "search": {
     "placeholder": "搜尋設定",
@@ -736,27 +736,27 @@
   },
   "transfer": {
     "title": "設定檔",
-    "desc": "將設定與介面偏好匯出為檔案，可在其他電腦或重新安裝後匯入。匯入後 Argus 將重新啟動。",
+    "desc": "將設定與介面偏好匯出為檔案，可在其他電腦或重新安裝後匯入。匯入後 MoonTask 將重新啟動。",
     "excluded": "不包含歷程記錄、登入啟動、系統管理員執行、核心感測器、AI 存取、歷程記錄資料夾、硬體加速與顯示卡選擇，以及視窗與桌面監控在螢幕上的位置。",
     "export": "匯出…",
     "import": "匯入…",
-    "filter": "Argus 設定",
-    "fileStem": "Argus 設定",
+    "filter": "MoonTask 設定",
+    "fileStem": "MoonTask 設定",
     "exported": "已匯出設定檔。",
     "confirm": {
       "title": "匯入設定",
-      "body": "將取代目前的設定與介面偏好，匯入後 Argus 將重新啟動。\n\n匯出自 Argus {version}，{time}",
+      "body": "將取代目前的設定與介面偏好，匯入後 MoonTask 將重新啟動。\n\n匯出自 MoonTask {version}，{time}",
       "action": "匯入並重新啟動"
     },
     "error": {
       "export": "無法匯出設定檔：{error}",
       "read": "無法讀取設定檔：{error}",
       "tooLarge": "設定檔超過 4 MiB，無法匯入。",
-      "notConfig": "所選檔案不是 Argus 設定檔。",
-      "newerVersion": "此設定檔由較新版本的 Argus 匯出，請先更新 Argus。",
+      "notConfig": "所選檔案不是 MoonTask 設定檔。",
+      "newerVersion": "此設定檔由較新版本的 MoonTask 匯出，請先更新 MoonTask。",
       "corrupt": "設定檔內容已損毀，無法匯入。",
       "apply": "無法匯入設定：{error}",
-      "restart": "設定已匯入，但無法重新啟動 Argus：{error}"
+      "restart": "設定已匯入，但無法重新啟動 MoonTask：{error}"
     }
   },
   "confirmEnd": {

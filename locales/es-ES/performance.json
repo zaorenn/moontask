@@ -257,7 +257,7 @@
     "limitHistory": "Registro",
     "limitLogged": "Activado anteriormente",
     "limitNever": "Sin registro",
-    "limitHistoryHint": "Los eventos pueden ser anteriores al inicio de Argus.",
+    "limitHistoryHint": "Los eventos pueden ser anteriores al inicio de MoonTask.",
     "columnCoreType": "Tipo",
     "pCore": "Núcleo P",
     "eCore": "Núcleo E",
@@ -343,7 +343,7 @@
     "unavailable": "No hay detalles del disco.",
     "held": {
       "title": "Lectura automática en pausa",
-      "reason": "Argus se cerró de forma inesperada durante la última lectura o poco después. Si Windows sufrió un bloqueo, podría volver a ocurrir al reintentar. La lectura automática se reanuda si Argus funciona con normalidad durante 2 minutos tras la lectura.",
+      "reason": "MoonTask se cerró de forma inesperada durante la última lectura o poco después. Si Windows sufrió un bloqueo, podría volver a ocurrir al reintentar. La lectura automática se reanuda si MoonTask funciona con normalidad durante 2 minutos tras la lectura.",
       "read": "Leer de todos modos"
     },
     "openFailed": "Este disco no se pudo abrir.",

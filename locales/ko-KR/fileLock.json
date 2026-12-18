@@ -25,7 +25,7 @@
   "checked": "파일 {count}개를 확인했습니다. {handles}",
   "handles": {
     "service": "특권 서비스에서 핸들 {count}개를 확인했습니다.",
-    "local": "Argus에서 직접 핸들 {count}개를 확인했습니다.",
+    "local": "MoonTask에서 직접 핸들 {count}개를 확인했습니다.",
     "unfinished": "핸들 조회가 완료되지 않았습니다."
   },
   "incomplete": "일부 항목을 확인하지 못했습니다. 접근할 수 없는 프로세스 {denied}개, 읽을 수 없는 핸들 {skipped}개, 시간이 초과된 조회 {timeouts}건. {limit}",

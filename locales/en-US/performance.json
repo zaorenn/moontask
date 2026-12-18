@@ -253,7 +253,7 @@
     "limitHistory": "Logged",
     "limitLogged": "Recorded",
     "limitNever": "Not recorded",
-    "limitHistoryHint": "Events may predate this Argus session.",
+    "limitHistoryHint": "Events may predate this MoonTask session.",
     "columnCoreType": "Type",
     "pCore": "P-core",
     "eCore": "E-core",
@@ -336,7 +336,7 @@
     "unavailable": "No disk details.",
     "held": {
       "title": "Automatic reading paused",
-      "reason": "Argus closed unexpectedly during or shortly after the last read. If Windows crashed, trying again could trigger another crash. Automatic reads resume after Argus runs normally for 2 minutes following the read.",
+      "reason": "MoonTask closed unexpectedly during or shortly after the last read. If Windows crashed, trying again could trigger another crash. Automatic reads resume after MoonTask runs normally for 2 minutes following the read.",
       "read": "Read anyway"
     },
     "performanceUnavailable": "Disk performance counters are temporarily unavailable.",

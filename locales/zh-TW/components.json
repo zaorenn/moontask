@@ -33,16 +33,16 @@
     },
     "show": {
       "title": "顯示系統匣圖示",
-      "desc": "關閉後 Argus 仍在背景執行，取樣、歷程記錄與規則不受影響。",
-      "onlyRelaunch": "全域快速鍵、工作列監控與桌面監控均未啟用，關閉視窗後僅能再次啟動 Argus 開啟視窗。"
+      "desc": "關閉後 MoonTask 仍在背景執行，取樣、歷程記錄與規則不受影響。",
+      "onlyRelaunch": "全域快速鍵、工作列監控與桌面監控均未啟用，關閉視窗後僅能再次啟動 MoonTask 開啟視窗。"
     },
     "hide": {
       "title": "隱藏系統匣圖示？",
-      "intro": "Argus 將繼續在背景執行，取樣、歷程記錄與規則照常進行。",
+      "intro": "MoonTask 將繼續在背景執行，取樣、歷程記錄與規則照常進行。",
       "lost": "隱藏期間無法使用",
       "icon": {
         "title": "系統匣圖示",
-        "desc": "通知區域不再顯示 Argus，也無法按一下圖示顯示或隱藏視窗。"
+        "desc": "通知區域不再顯示 MoonTask，也無法按一下圖示顯示或隱藏視窗。"
       },
       "card": {
         "title": "暫留卡片",
@@ -64,7 +64,7 @@
       "way": {
         "taskbar": "按一下工作列監控",
         "desktop": "按兩下桌面監控",
-        "relaunch": "再次啟動 Argus"
+        "relaunch": "再次啟動 MoonTask"
       },
       "later": "可隨時在元件頁面重新顯示系統匣圖示。",
       "confirm": "隱藏圖示"
@@ -205,7 +205,7 @@
   },
   "desktop": {
     "title": "桌面監控",
-    "desc": "在桌面上以小視窗顯示所選讀數。按兩下開啟 Argus，按滑鼠右鍵開啟功能表。",
+    "desc": "在桌面上以小視窗顯示所選讀數。按兩下開啟 MoonTask，按滑鼠右鍵開啟功能表。",
     "layout": {
       "title": "顯示方式",
       "desc": "面板依裝置分組直向排列；橫條橫向排列，寬度不足時在組之間換行。",
@@ -239,7 +239,7 @@
       "title": "不透明度"
     },
     "menu": {
-      "open": "開啟 Argus",
+      "open": "開啟 MoonTask",
       "topmost": "置頂顯示",
       "locked": "鎖定位置",
       "settings": "元件設定…",
@@ -442,14 +442,14 @@
     }
   },
   "panel": {
-    "label": "Argus 快速面板",
-    "open": "開啟 Argus",
+    "label": "MoonTask 快速面板",
+    "open": "開啟 MoonTask",
     "busiest": "使用率最高",
     "update": "新版本 {version} 已就緒",
     "updateHint": "檢視更新說明並安裝",
     "install": "更新",
     "settings": "系統匣設定",
-    "quit": "結束 Argus"
+    "quit": "結束 MoonTask"
   },
   "card": {
     "click": "按一下：顯示或隱藏視窗",

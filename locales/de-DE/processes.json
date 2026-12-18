@@ -381,10 +381,10 @@
       "action": "Abmelden",
       "title": "{name} abmelden?",
       "body": "Alle Programme dieses Benutzers werden geschlossen. Nicht gespeicherte Daten können verloren gehen.",
-      "bodyCurrent": "Alle Programme des aktuellen Kontos werden geschlossen, auch Argus. Nicht gespeicherte Daten können verloren gehen.",
+      "bodyCurrent": "Alle Programme des aktuellen Kontos werden geschlossen, auch MoonTask. Nicht gespeicherte Daten können verloren gehen.",
       "needsAdmin": "Administratorrechte erforderlich",
       "done": "{name} wurde abgemeldet",
-      "denied": "{name} konnte nicht abgemeldet werden: Zugriff verweigert. Argus als Administrator ausführen und erneut versuchen.",
+      "denied": "{name} konnte nicht abgemeldet werden: Zugriff verweigert. MoonTask als Administrator ausführen und erneut versuchen.",
       "gone": "{name} ist nicht mehr angemeldet.",
       "failed": "{name} konnte nicht abgemeldet werden: {error}"
     }
@@ -472,7 +472,7 @@
     "hide": "{name}-Spalte ausblenden",
     "description": "Zum Ändern der Spaltenreihenfolge Einträge in der rechten Liste oder die Spaltenköpfe ziehen.",
     "networkUnavailable": "Ausgewählte Netzwerkspalten werden angezeigt, wenn Verkehrsdaten verfügbar sind.",
-    "networkSlotsFull": "Windows hat keine freien Ereignisablaufverfolgungssitzungen mehr, daher kann der Netzwerkverkehr pro Prozess vorerst nicht gemessen werden. Argus versucht es automatisch erneut; von anderen Programmen zurückgelassene Sitzungen belegen ebenfalls Plätze, ein Neustart des Computers gibt sie frei.",
+    "networkSlotsFull": "Windows hat keine freien Ereignisablaufverfolgungssitzungen mehr, daher kann der Netzwerkverkehr pro Prozess vorerst nicht gemessen werden. MoonTask versucht es automatisch erneut; von anderen Programmen zurückgelassene Sitzungen belegen ebenfalls Plätze, ein Neustart des Computers gibt sie frei.",
     "gpuUnavailable": "Keine GPU erkannt. Ausgewählte GPU-Spalten sind ausgeblendet.",
     "category": {
       "general": "Allgemein",

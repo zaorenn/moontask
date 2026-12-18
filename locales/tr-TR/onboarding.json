@@ -5,8 +5,8 @@
   "finish": "Başlayın",
   "saveFailed": "Ayar kaydedilemedi: {error}",
   "welcome": {
-    "title": "Argus'a hoş geldiniz",
-    "body": "Argus, Windows için modern bir görev yöneticisidir. İşlemleri, performansı, hizmetleri, başlangıç uygulamalarını ve ağ bağlantılarını gösterir; kaynak kullanımının geçmişini de tutar. Sonraki birkaç adımda temel ayarlar yapılır. Her adım atlanabilir ve her şey daha sonra Ayarlar'dan değiştirilebilir.",
+    "title": "MoonTask'a hoş geldiniz",
+    "body": "MoonTask, Windows için modern bir görev yöneticisidir. İşlemleri, performansı, hizmetleri, başlangıç uygulamalarını ve ağ bağlantılarını gösterir; kaynak kullanımının geçmişini de tutar. Sonraki birkaç adımda temel ayarlar yapılır. Her adım atlanabilir ve her şey daha sonra Ayarlar'dan değiştirilebilir.",
     "language": "Görüntüleme dili"
   },
   "portable": {
@@ -28,18 +28,18 @@
     "chart": "Grafik animasyonları",
     "chartHint": "Yüksek kare hızları daha akıcıdır ancak daha fazla kaynak kullanır.",
     "interval": "Yenileme hızı",
-    "intervalHint": "Kısa aralıklar verileri daha güncel tutar ancak Argus'un kendisinin daha fazla kaynak kullanmasına neden olur."
+    "intervalHint": "Kısa aralıklar verileri daha güncel tutar ancak MoonTask'un kendisinin daha fazla kaynak kullanmasına neden olur."
   },
   "background": {
     "title": "Arka planda kalın",
-    "body": "Argus sistem tepsisinde kalıp geçmişi kaydedebilir ve kuralları uygulayabilir; gerektiğinde hazırdır.",
+    "body": "MoonTask sistem tepsisinde kalıp geçmişi kaydedebilir ve kuralları uygulayabilir; gerektiğinde hazırdır.",
     "autostart": "Windows'ta oturum açılınca başlat",
     "autostartHint": "Pencere açmadan, sistem tepsisinde sessizce başlar.",
     "closeToTray": "Kapatıldığında sistem tepsisinde tut",
-    "closeToTrayHint": "Bu kapalıyken pencereyi kapatmak Argus'tan çıkar.",
-    "hotkey": "Argus'u göstermek veya gizlemek için istediğiniz zaman {hotkey} tuşlarına basın; bu, Ayarlar'dan değiştirilebilir.",
-    "hotkeyOff": "Argus'u gösterme veya gizleme kısayolu kapalı. Ayarlar'dan yeniden açılabilir.",
-    "hotkeyTaken": "{shortcut}, Windows veya başka bir uygulama (muhtemelen çalışan başka bir Argus) tarafından kullanılıyor. Ayarlar'dan farklı bir tuş bileşimi seçin.",
+    "closeToTrayHint": "Bu kapalıyken pencereyi kapatmak MoonTask'tan çıkar.",
+    "hotkey": "MoonTask'u göstermek veya gizlemek için istediğiniz zaman {hotkey} tuşlarına basın; bu, Ayarlar'dan değiştirilebilir.",
+    "hotkeyOff": "MoonTask'u gösterme veya gizleme kısayolu kapalı. Ayarlar'dan yeniden açılabilir.",
+    "hotkeyTaken": "{shortcut}, Windows veya başka bir uygulama (muhtemelen çalışan başka bir MoonTask) tarafından kullanılıyor. Ayarlar'dan farklı bir tuş bileşimi seçin.",
     "hotkeyProblem": "{problem} Kısayol Ayarlar'dan değiştirilebilir."
   },
   "components": {
@@ -52,10 +52,10 @@
   },
   "update": {
     "title": "Güncel kalın",
-    "body": "Argus yeni sürümleri GitHub Releases'ten alır. Yükleyiciler imza denetiminden geçmek zorundadır ve onay olmadan hiçbir şey yüklenmez.",
+    "body": "MoonTask yeni sürümleri GitHub Releases'ten alır. Yükleyiciler imza denetiminden geçmek zorundadır ve onay olmadan hiçbir şey yüklenmez.",
     "check": "Güncellemeleri otomatik denetle",
     "checkHint": "Başlangıçtan yaklaşık bir dakika sonra, ardından günde bir kez.",
-    "notifyHint": "Argus gizli veya etkin değilken Windows bildirimlerini kullanır.",
+    "notifyHint": "MoonTask gizli veya etkin değilken Windows bildirimlerini kullanır.",
     "channel": "Güncelleme kanalı",
     "stable": "Kararlı",
     "beta": "Beta",
@@ -69,8 +69,8 @@
   },
   "privilege": {
     "title": "Ayrıcalıklı hizmet (isteğe bağlı)",
-    "body": "Argus varsayılan olarak standart kullanıcı olarak çalışır; bu yüzden bazı sistem işlemlerinin bilgilerini okuyamaz, onları sonlandıramaz veya ayarlayamaz. İsteğe bağlı ayrıcalıklı hizmet arka planda SYSTEM olarak çalışır. Bu hizmetle Argus şunları yapabilir:",
-    "bodyElevated": "Argus yönetici olarak çalışıyor; bu yüzden işlem yönetimi için ayrıcalıklı hizmet gerekmez, ancak çekirdek sensörleri ve Görev Yöneticisi değiştirmesi için yine gerekir. İsteğe bağlı ayrıcalıklı hizmet arka planda SYSTEM olarak çalışır. Bu hizmetle Argus şunları yapabilir:",
+    "body": "MoonTask varsayılan olarak standart kullanıcı olarak çalışır; bu yüzden bazı sistem işlemlerinin bilgilerini okuyamaz, onları sonlandıramaz veya ayarlayamaz. İsteğe bağlı ayrıcalıklı hizmet arka planda SYSTEM olarak çalışır. Bu hizmetle MoonTask şunları yapabilir:",
+    "bodyElevated": "MoonTask yönetici olarak çalışıyor; bu yüzden işlem yönetimi için ayrıcalıklı hizmet gerekmez, ancak çekirdek sensörleri ve Görev Yöneticisi değiştirmesi için yine gerekir. İsteğe bağlı ayrıcalıklı hizmet arka planda SYSTEM olarak çalışır. Bu hizmetle MoonTask şunları yapabilir:",
     "features": {
       "end": "Diğer kullanıcıların işlemlerini sonlandırma, askıya alma veya sürdürme (kritik sistem işlemleri hariç)",
       "tune": "Öncelik ve verimlilik modunu (kurallarla da), I/O ve bellek önceliğini ayarlama",
@@ -98,8 +98,8 @@
   },
   "taskManager": {
     "title": "Görev Yöneticisi'ni değiştir (isteğe bağlı)",
-    "body": "Açıkken Ctrl+Shift+Esc, görev çubuğunun bağlam menüsündeki Görev Yöneticisi ve Görev Yöneticisi'ni açmanın diğer yolları Argus'u açar.",
-    "scope": "Bu, tüm bilgisayara uygulanır; diğer hesaplar yine Windows Görev Yöneticisi'ni açar. Argus başlayamazsa bunun yerine Windows Görev Yöneticisi açılır.",
+    "body": "Açıkken Ctrl+Shift+Esc, görev çubuğunun bağlam menüsündeki Görev Yöneticisi ve Görev Yöneticisi'ni açmanın diğer yolları MoonTask'u açar.",
+    "scope": "Bu, tüm bilgisayara uygulanır; diğer hesaplar yine Windows Görev Yöneticisi'ni açar. MoonTask başlayamazsa bunun yerine Windows Görev Yöneticisi açılır.",
     "undo": "İstediğiniz zaman Ayarlar → İzinler'den kapatılabilir; arayüz veya hizmet çalışamadığında bile bağımsız bir kurtarma aracı çalışır.",
     "later": "Açmak için yönetici izni gerekir. Bu adım atlanıp daha sonra Ayarlar → İzinler'den de açılabilir.",
     "needsService": "Değiştirme özelliği ayrıcalıklı hizmete dayanır; önce Ayrıcalıklı hizmet adımında hizmeti yükleyip başlatın."
@@ -115,5 +115,5 @@
     "ai": "Bu bilgisayardaki yapay zekâ istemcilerinin MCP üzerinden işlemleri, performansı ve geçmişi okumasına izin vermek için Ayarlar → Yapay zekâ erişimi'ni açın",
     "reopen": "Bu rehber, Hakkında sayfasından istediğiniz zaman yeniden açılabilir."
   },
-  "administrator": "Diğer kullanıcıların işlemlerini ve başlangıç öğelerini yönetmek için Argus'un otomatik olarak yönetici olarak çalışmasına izin verin. Varsayılan olarak kapalı; ilk etkinleştirildiğinde Windows yetki ister."
+  "administrator": "Diğer kullanıcıların işlemlerini ve başlangıç öğelerini yönetmek için MoonTask'un otomatik olarak yönetici olarak çalışmasına izin verin. Varsayılan olarak kapalı; ilk etkinleştirildiğinde Windows yetki ister."
 }

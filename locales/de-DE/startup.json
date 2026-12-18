@@ -22,9 +22,9 @@
     "task": "Die geplante Aufgabe „{entry}“ wird aus der Aufgabenplanung entfernt. Dies kann nicht rückgängig gemacht werden; das Programm selbst bleibt erhalten.",
     "done": "Autostart-App {name} wurde gelöscht.",
     "error": {
-      "accessDenied": "Zugriff verweigert: Autostart-App {name} konnte nicht gelöscht werden. Elemente für alle Benutzer erfordern, dass Argus als Administrator ausgeführt wird; andere Elemente sind möglicherweise durch Datei- oder Registry-Berechtigungen geschützt.",
-      "taskAccessDenied": "Zugriff verweigert: Geplante Aufgabe {name} konnte nicht gelöscht werden. Führen Sie Argus als Administrator aus und versuchen Sie es erneut.",
-      "taskAccessDeniedElevated": "Zugriff verweigert: Geplante Aufgabe {name} konnte auch mit Argus als Administrator nicht gelöscht werden.",
+      "accessDenied": "Zugriff verweigert: Autostart-App {name} konnte nicht gelöscht werden. Elemente für alle Benutzer erfordern, dass MoonTask als Administrator ausgeführt wird; andere Elemente sind möglicherweise durch Datei- oder Registry-Berechtigungen geschützt.",
+      "taskAccessDenied": "Zugriff verweigert: Geplante Aufgabe {name} konnte nicht gelöscht werden. Führen Sie MoonTask als Administrator aus und versuchen Sie es erneut.",
+      "taskAccessDeniedElevated": "Zugriff verweigert: Geplante Aufgabe {name} konnte auch mit MoonTask als Administrator nicht gelöscht werden.",
       "notFound": "Autostarteintrag {name} wurde nicht gefunden.",
       "refused": "Autostart-App {name} kann nicht gelöscht werden. Starttasks von App-Paketen können nur deaktiviert werden.",
       "generic": "Autostart-App {name} konnte nicht gelöscht werden: {error}"
@@ -47,9 +47,9 @@
     "enable": "{name} aktivieren",
     "disable": "{name} deaktivieren",
     "error": {
-      "accessDenied": "Zugriff verweigert: Autostarteintrag {name} konnte nicht geändert werden. Einträge und geplante Aufgaben für alle Benutzer, andere Konten oder SYSTEM erfordern das Ausführen von Argus als Administrator.",
-      "taskAccessDenied": "Zugriff verweigert: Geplante Aufgabe {name} konnte nicht geändert werden. Führen Sie Argus als Administrator aus und versuchen Sie es erneut.",
-      "taskAccessDeniedElevated": "Zugriff verweigert: Geplante Aufgabe {name} konnte auch mit Argus als Administrator nicht geändert werden.",
+      "accessDenied": "Zugriff verweigert: Autostarteintrag {name} konnte nicht geändert werden. Einträge und geplante Aufgaben für alle Benutzer, andere Konten oder SYSTEM erfordern das Ausführen von MoonTask als Administrator.",
+      "taskAccessDenied": "Zugriff verweigert: Geplante Aufgabe {name} konnte nicht geändert werden. Führen Sie MoonTask als Administrator aus und versuchen Sie es erneut.",
+      "taskAccessDeniedElevated": "Zugriff verweigert: Geplante Aufgabe {name} konnte auch mit MoonTask als Administrator nicht geändert werden.",
       "notFound": "Autostarteintrag {name} wurde nicht gefunden.",
       "refused": "Autostarteintrag {name} kann nicht geändert werden."
     }

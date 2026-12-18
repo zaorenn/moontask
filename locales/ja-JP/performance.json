@@ -249,7 +249,7 @@
     "limitHistory": "記録",
     "limitLogged": "発生履歴あり",
     "limitNever": "記録なし",
-    "limitHistoryHint": "今回の Argus の起動前の記録も含まれる場合があります。",
+    "limitHistoryHint": "今回の MoonTask の起動前の記録も含まれる場合があります。",
     "columnCoreType": "種類",
     "pCore": "P-コア",
     "eCore": "E-コア",
@@ -335,7 +335,7 @@
     "unavailable": "ディスクの詳細がありません。",
     "held": {
       "title": "自動読み取りを停止中",
-      "reason": "前回の読み取り中または直後に Argus が異常終了しました。その際 Windows がクラッシュした場合、再度読み取ると再発する可能性があります。読み取り完了後、Argus が 2 分間正常に動作すると自動読み取りが再開します。",
+      "reason": "前回の読み取り中または直後に MoonTask が異常終了しました。その際 Windows がクラッシュした場合、再度読み取ると再発する可能性があります。読み取り完了後、MoonTask が 2 分間正常に動作すると自動読み取りが再開します。",
       "read": "それでも読み取る"
     },
     "openFailed": "このディスクを開けませんでした。",

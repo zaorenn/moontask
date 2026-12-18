@@ -384,10 +384,10 @@
       "action": "Cerrar sesión",
       "title": "¿Cerrar la sesión de {name}?",
       "body": "Se cerrarán todos los programas de este usuario. Los datos no guardados pueden perderse.",
-      "bodyCurrent": "Se cerrarán todos los programas de la cuenta actual, incluido Argus. Los datos no guardados pueden perderse.",
+      "bodyCurrent": "Se cerrarán todos los programas de la cuenta actual, incluido MoonTask. Los datos no guardados pueden perderse.",
       "needsAdmin": "Se requieren derechos de administrador",
       "done": "Sesión de {name} cerrada",
-      "denied": "No se pudo cerrar la sesión de {name}: acceso denegado. Ejecute Argus como administrador y vuelva a intentarlo.",
+      "denied": "No se pudo cerrar la sesión de {name}: acceso denegado. Ejecute MoonTask como administrador y vuelva a intentarlo.",
       "gone": "{name} ya no tiene la sesión iniciada.",
       "failed": "No se pudo cerrar la sesión de {name}: {error}"
     }
@@ -476,7 +476,7 @@
     "hide": "Ocultar columna {name}",
     "description": "Arrastre los elementos de la lista de la derecha o los encabezados para reordenar las columnas.",
     "networkUnavailable": "Las columnas de red seleccionadas aparecen cuando los datos de tráfico están disponibles.",
-    "networkSlotsFull": "Windows no tiene sesiones de seguimiento de eventos disponibles, por lo que no se puede medir el tráfico de red por proceso por ahora. Argus vuelve a intentarlo automáticamente; las sesiones que dejan otros programas también ocupan espacios, y reiniciar el equipo los libera.",
+    "networkSlotsFull": "Windows no tiene sesiones de seguimiento de eventos disponibles, por lo que no se puede medir el tráfico de red por proceso por ahora. MoonTask vuelve a intentarlo automáticamente; las sesiones que dejan otros programas también ocupan espacios, y reiniciar el equipo los libera.",
     "gpuUnavailable": "No se detectó ninguna GPU. Las columnas de GPU seleccionadas están ocultas.",
     "category": {
       "general": "General",

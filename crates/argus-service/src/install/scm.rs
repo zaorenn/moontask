@@ -103,6 +103,7 @@ pub(super) fn binary(service: &Service, dir: &Path) -> Result<PathBuf> {
         .and_then(|s| s.to_str())
         .ok_or(FOREIGN_SERVICE)?;
     let named = filename.eq_ignore_ascii_case(IMAGE)
+        || filename.eq_ignore_ascii_case(super::tx::ARGUS_IMAGE)
         || (filename.starts_with("argus-service-") && filename.ends_with(".exe"));
     if path.parent() != Some(dir) || !named {
         return Err(FOREIGN_SERVICE);

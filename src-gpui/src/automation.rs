@@ -369,7 +369,7 @@ impl mcp::Backend for Bridge {
             Ok(Reply::Answer(answer)) => Ok(answer),
             Ok(Reply::Refused { message, .. }) => Err(message),
             Err(_) => Err(
-                "Argus answered in a form this program cannot read: the two are different versions. Restart Argus."
+                "MoonTask answered in a form this program cannot read: the two are different versions. Restart MoonTask."
                     .to_owned(),
             ),
         }
@@ -388,12 +388,12 @@ impl mcp::Backend for Bridge {
 fn unreachable_reason(identifier: &str, code: u32) -> String {
     match code {
         2 if crate::instance::running(identifier) => {
-            "AI access is turned off in Argus. Turn it on in Argus under Settings > AI access, then try again.".to_owned()
+            "AI access is turned off in MoonTask. Turn it on in MoonTask under Settings > AI access, then try again.".to_owned()
         }
-        2 => "Argus is not running. Start Argus, then try again.".to_owned(),
-        121 | 231 | 1460 => "Argus is busy answering another request. Try again.".to_owned(),
-        5 | 109 | 232 | 233 => "Argus did not answer: it answers only programs of the same Windows user that are not sandboxed. Start the AI client as that user, outside any sandbox.".to_owned(),
-        code => format!("Argus could not be reached (system error {code})."),
+        2 => "MoonTask is not running. Start MoonTask, then try again.".to_owned(),
+        121 | 231 | 1460 => "MoonTask is busy answering another request. Try again.".to_owned(),
+        5 | 109 | 232 | 233 => "MoonTask did not answer: it answers only programs of the same Windows user that are not sandboxed. Start the AI client as that user, outside any sandbox.".to_owned(),
+        code => format!("MoonTask could not be reached (system error {code})."),
     }
 }
 

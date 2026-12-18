@@ -253,7 +253,7 @@
     "limitHistory": "Günlüğe alınan",
     "limitLogged": "Kaydedildi",
     "limitNever": "Kaydedilmedi",
-    "limitHistoryHint": "Olaylar bu Argus oturumundan önceye ait olabilir.",
+    "limitHistoryHint": "Olaylar bu MoonTask oturumundan önceye ait olabilir.",
     "columnCoreType": "Tür",
     "pCore": "P çekirdeği",
     "eCore": "E çekirdeği",
@@ -336,7 +336,7 @@
     "unavailable": "Disk ayrıntısı yok.",
     "held": {
       "title": "Otomatik okuma duraklatıldı",
-      "reason": "Argus son okuma sırasında veya hemen sonrasında beklenmedik şekilde kapandı. Windows çöktüyse yeniden denemek başka bir çökmeyi tetikleyebilir. Otomatik okumalar, okumanın ardından Argus 2 dakika normal çalıştıktan sonra sürer.",
+      "reason": "MoonTask son okuma sırasında veya hemen sonrasında beklenmedik şekilde kapandı. Windows çöktüyse yeniden denemek başka bir çökmeyi tetikleyebilir. Otomatik okumalar, okumanın ardından MoonTask 2 dakika normal çalıştıktan sonra sürer.",
       "read": "Yine de oku"
     },
     "performanceUnavailable": "Disk performans sayaçları geçici olarak kullanılamıyor.",

@@ -257,7 +257,7 @@
     "limitHistory": "Enregistré",
     "limitLogged": "Enregistré",
     "limitNever": "Non enregistré",
-    "limitHistoryHint": "Les événements peuvent être antérieurs au démarrage d’Argus.",
+    "limitHistoryHint": "Les événements peuvent être antérieurs au démarrage d’MoonTask.",
     "columnCoreType": "Type",
     "pCore": "Cœur P",
     "eCore": "Cœur E",
@@ -343,7 +343,7 @@
     "unavailable": "Aucun détail sur le disque.",
     "held": {
       "title": "Lecture automatique suspendue",
-      "reason": "Argus s’est fermé de façon inattendue pendant ou peu après la dernière lecture. Si Windows a planté à ce moment-là, un nouvel essai pourrait provoquer le même problème. La lecture automatique reprend si Argus fonctionne normalement pendant 2 minutes après la lecture.",
+      "reason": "MoonTask s’est fermé de façon inattendue pendant ou peu après la dernière lecture. Si Windows a planté à ce moment-là, un nouvel essai pourrait provoquer le même problème. La lecture automatique reprend si MoonTask fonctionne normalement pendant 2 minutes après la lecture.",
       "read": "Lire quand même"
     },
     "openFailed": "Ce disque n’a pas pu être ouvert.",

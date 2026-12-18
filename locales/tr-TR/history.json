@@ -17,7 +17,7 @@
     "start": "İşlemi izle",
     "stop": "Kaydı durdur",
     "delete": "Kaydı sil",
-    "note": "Aynı yoldan yapılan her başlatma ayrı kaydedilir. Veriler en fazla 7 gün tutulur. Depolama dolarsa eski veriler daha erken temizlenir. Durdurmak verileri korur. Silmek gözlemi sonlandırır ve kaydı siler. Argus'u yeniden başlattıktan sonra gözlemi yeniden başlatın.",
+    "note": "Aynı yoldan yapılan her başlatma ayrı kaydedilir. Veriler en fazla 7 gün tutulur. Depolama dolarsa eski veriler daha erken temizlenir. Durdurmak verileri korur. Silmek gözlemi sonlandırır ve kaydı siler. MoonTask'u yeniden başlattıktan sonra gözlemi yeniden başlatın.",
     "metric": {
       "memory": "Özel çalışma kümesi",
       "commit": "Özel kaydetme"
@@ -168,7 +168,7 @@
   "gap": {
     "sleep": "Uyku",
     "shutdown": "Kapatıldı veya yeniden başlatıldı",
-    "notRunning": "Argus çalışmıyordu",
+    "notRunning": "MoonTask çalışmıyordu",
     "off": "Kayıt kapalı",
     "unknown": "Kayıt yok",
     "tip": "Kayıt yok: {reason}",
@@ -305,7 +305,7 @@
   },
   "error": {
     "directory": "Tam yoluyla belirtilen yazılabilir bir klasör seçin; yeni ve geçerli konum birbirini içeremez.",
-    "standardRights": "Standart izinlerle çalışan Argus bu klasöre yazamaz; standart izinlerle başlatıldığında geçmiş kaydedilemez. Başka bir klasör seçin.",
+    "standardRights": "Standart izinlerle çalışan MoonTask bu klasöre yazamaz; standart izinlerle başlatıldığında geçmiş kaydedilemez. Başka bir klasör seçin.",
     "move": "Geçmiş taşınamadı. Hedefte aynı adlı dosyalar olup olmadığını ve iki klasörün erişim haklarını denetleyin.",
     "save": "Geçmiş ayarları kaydedilemedi.",
     "open": "Geçmiş klasörü Dosya Gezgini'nde açılamadı.",
@@ -399,7 +399,7 @@
     "system": "Sistem geçmişi"
   },
   "notSaved": {
-    "denied": "Geçmiş kaydedilmiyor: Argus geçmiş klasörüne yazamıyor.",
+    "denied": "Geçmiş kaydedilmiyor: MoonTask geçmiş klasörüne yazamıyor.",
     "full": "Geçmiş kaydedilmiyor: geçmiş klasörünün bulunduğu sürücü dolu.",
     "other": "Geçmiş kaydedilmiyor: geçmiş klasörüne yazılamadı. Ayrıntılar için tanılama günlüğüne bakın.",
     "locate": "Konumu değiştir"

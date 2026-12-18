@@ -19,9 +19,9 @@
   "pageTitle": "{page}（Ctrl+{key}）",
   "elevation": {
     "admin": "系統管理員",
-    "adminHint": "Argus 正以系統管理員身分執行，可檢視和結束絕大多數處理程序",
+    "adminHint": "MoonTask 正以系統管理員身分執行，可檢視和結束絕大多數處理程序",
     "service": "特殊權限服務",
-    "serviceHint": "Argus 以標準權限執行，需要系統管理員權限的操作由特殊權限服務代為執行",
+    "serviceHint": "MoonTask 以標準權限執行，需要系統管理員權限的操作由特殊權限服務代為執行",
     "standard": "標準權限",
     "standardHint": "部分系統處理程序的資訊需要系統管理員權限才能讀取或結束"
   },
@@ -33,11 +33,11 @@
     "confirm": {
       "minimized": {
         "title": "縮短最小化時的重新整理間隔？",
-        "body": "視窗最小化後，Argus 將每 {seconds} 秒取樣一次全部處理程序與硬體資料。短於 5 秒的間隔會明顯增加 CPU 佔用與耗電，使用電池時更為明顯。歷程記錄與規則在預設的 5 秒下即可正常執行。"
+        "body": "視窗最小化後，MoonTask 將每 {seconds} 秒取樣一次全部處理程序與硬體資料。短於 5 秒的間隔會明顯增加 CPU 佔用與耗電，使用電池時更為明顯。歷程記錄與規則在預設的 5 秒下即可正常執行。"
       },
       "tray": {
         "title": "縮短背景常駐時的重新整理間隔？",
-        "body": "隱藏至系統匣後，Argus 將每 {seconds} 秒取樣一次全部處理程序與硬體資料。短於 5 秒的間隔會明顯增加 CPU 佔用與耗電，使用電池時更為明顯。歷程記錄與規則在預設的 5 秒下即可正常執行。"
+        "body": "隱藏至系統匣後，MoonTask 將每 {seconds} 秒取樣一次全部處理程序與硬體資料。短於 5 秒的間隔會明顯增加 CPU 佔用與耗電，使用電池時更為明顯。歷程記錄與規則在預設的 5 秒下即可正常執行。"
       },
       "accept": "仍然改為 {seconds} 秒"
     },
@@ -103,11 +103,11 @@
     "holdHint": "在處理程序頁和效能頁按住 Ctrl 可暫時暫停",
     "interval": "每 {seconds} 秒重新整理",
     "version": "v{version}",
-    "versionHint": "Argus {version} · {build}\n按一下檢視本版本的更新內容，按一下滑鼠右鍵複製版本號"
+    "versionHint": "MoonTask {version} · {build}\n按一下檢視本版本的更新內容，按一下滑鼠右鍵複製版本號"
   },
   "star": {
-    "title": "為 Argus 點亮 Star",
-    "body": "Argus 免費且開源。GitHub 上的 Star 能讓更多人發現它，也是持續開發的動力。",
+    "title": "為 MoonTask 點亮 Star",
+    "body": "MoonTask 免費且開源。GitHub 上的 Star 能讓更多人發現它，也是持續開發的動力。",
     "open": "前往 GitHub",
     "quiet": "不再提醒",
     "off": "已關閉 Star 提醒，可在設定中重新開啟。",

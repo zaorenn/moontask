@@ -19,9 +19,9 @@
   "pageTitle": "{page} (Ctrl+{key})",
   "elevation": {
     "admin": "Yönetici",
-    "adminHint": "Argus yönetici olarak çalışıyor; neredeyse tüm işlemleri görüntüleyip sonlandırabilir",
+    "adminHint": "MoonTask yönetici olarak çalışıyor; neredeyse tüm işlemleri görüntüleyip sonlandırabilir",
     "service": "Ayrıcalıklı hizmet",
-    "serviceHint": "Argus standart kullanıcı olarak çalışıyor; yönetici hakları gerektiren işleri ayrıcalıklı hizmet yürütüyor",
+    "serviceHint": "MoonTask standart kullanıcı olarak çalışıyor; yönetici hakları gerektiren işleri ayrıcalıklı hizmet yürütüyor",
     "standard": "Standart kullanıcı",
     "standardHint": "Bazı sistem işlemlerini okumak veya sonlandırmak için yönetici hakları gerekir"
   },
@@ -33,17 +33,17 @@
     "confirm": {
       "minimized": {
         "title": "Simge durumundayken daha sık yenilensin mi?",
-        "body": "Penceresi simge durumundayken Argus, tüm işlemlerden ve sensörlerden her {seconds} saniyede bir örnek alacak. 5 saniyenin altındaki aralıklar, özellikle pille çalışırken CPU kullanımını ve güç tüketimini belirgin şekilde artırır. Geçmiş ve kurallar varsayılan 5 saniyede sorunsuz çalışır."
+        "body": "Penceresi simge durumundayken MoonTask, tüm işlemlerden ve sensörlerden her {seconds} saniyede bir örnek alacak. 5 saniyenin altındaki aralıklar, özellikle pille çalışırken CPU kullanımını ve güç tüketimini belirgin şekilde artırır. Geçmiş ve kurallar varsayılan 5 saniyede sorunsuz çalışır."
       },
       "tray": {
         "title": "Sistem tepsisindeyken daha sık yenilensin mi?",
-        "body": "Sistem tepsisinde gizliyken Argus, tüm işlemlerden ve sensörlerden her {seconds} saniyede bir örnek alacak. 5 saniyenin altındaki aralıklar, özellikle pille çalışırken CPU kullanımını ve güç tüketimini belirgin şekilde artırır. Geçmiş ve kurallar varsayılan 5 saniyede sorunsuz çalışır."
+        "body": "Sistem tepsisinde gizliyken MoonTask, tüm işlemlerden ve sensörlerden her {seconds} saniyede bir örnek alacak. 5 saniyenin altındaki aralıklar, özellikle pille çalışırken CPU kullanımını ve güç tüketimini belirgin şekilde artırır. Geçmiş ve kurallar varsayılan 5 saniyede sorunsuz çalışır."
       },
       "accept": "Yine de {seconds} sn kullan"
     },
     "notice": {
-      "minimized": "Pencere simge durumundayken Argus, kaynak tasarrufu için her {from} sn yerine her {to} sn'de bir yenilendi.",
-      "tray": "Argus sistem tepsisindeyken, kaynak tasarrufu için her {from} sn yerine her {to} sn'de bir yenilendi.",
+      "minimized": "Pencere simge durumundayken MoonTask, kaynak tasarrufu için her {from} sn yerine her {to} sn'de bir yenilendi.",
+      "tray": "MoonTask sistem tepsisindeyken, kaynak tasarrufu için her {from} sn yerine her {to} sn'de bir yenilendi.",
       "adjust": "Ayarla",
       "quiet": "Bana hatırlatma"
     }
@@ -106,11 +106,11 @@
     "holdHint": "Kısa süreliğine duraklatmak için İşlemler veya Performans sayfasında Ctrl tuşunu basılı tutun",
     "interval": "Her {seconds} sn'de güncellenir",
     "version": "v{version}",
-    "versionHint": "Argus {version} · {build}\nBu sürümdeki yenilikleri görmek için tıklayın; sürüm numarasını kopyalamak için sağ tıklayın"
+    "versionHint": "MoonTask {version} · {build}\nBu sürümdeki yenilikleri görmek için tıklayın; sürüm numarasını kopyalamak için sağ tıklayın"
   },
   "star": {
-    "title": "Argus'a GitHub'da yıldız verin",
-    "body": "Argus ücretsiz ve açık kaynaklıdır. GitHub'da verilen bir yıldız, daha fazla kişinin onu bulmasına ve geliştirmenin sürmesine yardımcı olur.",
+    "title": "MoonTask'a GitHub'da yıldız verin",
+    "body": "MoonTask ücretsiz ve açık kaynaklıdır. GitHub'da verilen bir yıldız, daha fazla kişinin onu bulmasına ve geliştirmenin sürmesine yardımcı olur.",
     "open": "GitHub'da yıldız ver",
     "quiet": "Bana hatırlatma",
     "off": "Yıldız hatırlatıcısı kapatıldı. Ayarlar'dan yeniden açılabilir.",
@@ -118,7 +118,7 @@
   },
   "portable": {
     "title": "Bu, taşınabilir sürüm",
-    "body": "Uygulama içi güncellemesi, Başlat menüsü kısayolu veya kaldırma girdisi yoktur ve ayrıcalıklı hizmeti ya da Görev Yöneticisi değiştirmesini Argus ile birlikte güncellemez. Günlük kullanım için yüklü sürüm önerilir; mevcut ayarlar ve geçmiş korunur.",
+    "body": "Uygulama içi güncellemesi, Başlat menüsü kısayolu veya kaldırma girdisi yoktur ve ayrıcalıklı hizmeti ya da Görev Yöneticisi değiştirmesini MoonTask ile birlikte güncellemez. Günlük kullanım için yüklü sürüm önerilir; mevcut ayarlar ve geçmiş korunur.",
     "website": "Web sitesinden indir",
     "github": "GitHub'dan indir"
   },

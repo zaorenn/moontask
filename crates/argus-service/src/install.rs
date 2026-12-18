@@ -558,9 +558,9 @@ mod tests {
     #[test]
     fn only_copies_of_the_service_executable_are_swept() {
         for name in [
-            "argus-service.exe",
+            "moontask-service.exe",
             "Argus-Service.EXE",
-            "argus-service.new.exe",
+            "moontask-service.new.exe",
             "argus-service.old.exe",
             "argus-service.old-2.exe",
             "argus-service-4242-1.exe",
@@ -719,7 +719,7 @@ mod tests {
 
     const REFUSED: u32 = 0x00c0_ffee;
     /// Where `swap` keeps the image it replaces, unless something holds it.
-    const BACKUP: &str = "argus-service.old.exe";
+    const BACKUP: &str = "moontask-service.old.exe";
 
     impl World {
         /// A service registered with `image`, for `ACCOUNT`.
@@ -973,9 +973,9 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
-                "rename argus-service.new.exe argus-service.exe",
-                "point argus-service.exe",
+                "write moontask-service.new.exe",
+                "rename moontask-service.new.exe moontask-service.exe",
+                "point moontask-service.exe",
                 "stop",
                 "start",
                 "registered",
@@ -1013,15 +1013,15 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
+                "write moontask-service.new.exe",
                 "stop",
-                "link argus-service.exe argus-service.old.exe",
-                "rename argus-service.new.exe argus-service.exe",
+                "link moontask-service.exe moontask-service.old.exe",
+                "rename moontask-service.new.exe moontask-service.exe",
                 "stop",
                 "start",
                 "registered",
                 "flush",
-                "remove argus-service.old.exe",
+                "remove moontask-service.old.exe",
             ]
         );
         assert_eq!(world.files(), [IMAGE]);
@@ -1064,14 +1064,14 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
+                "write moontask-service.new.exe",
                 "stop",
-                "link argus-service.exe argus-service.old.exe",
-                "rename argus-service.new.exe argus-service.exe",
+                "link moontask-service.exe moontask-service.old.exe",
+                "rename moontask-service.new.exe moontask-service.exe",
                 "stop",
                 "start",
                 "stop",
-                "rename argus-service.old.exe argus-service.exe",
+                "rename moontask-service.old.exe moontask-service.exe",
                 "start",
                 "registered",
                 "flush",
@@ -1217,9 +1217,9 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
-                "rename argus-service.new.exe argus-service.exe",
-                "point argus-service.exe",
+                "write moontask-service.new.exe",
+                "rename moontask-service.new.exe moontask-service.exe",
+                "point moontask-service.exe",
                 "stop",
                 "start",
                 "point old.exe",
@@ -1227,7 +1227,7 @@ mod tests {
                 "start",
                 "registered",
                 "flush",
-                "remove argus-service.exe",
+                "remove moontask-service.exe",
             ]
         );
         assert_eq!(world.files(), ["old.exe"]);
@@ -1251,7 +1251,7 @@ mod tests {
         // Nothing could be copied: nothing changed.
         let mut world = World::installed("old.exe", true).refusing("write", 1);
         assert_eq!(install_or_update(&mut world, ACCOUNT), Err(REFUSED));
-        assert_eq!(world.steps(), ["registered", "write argus-service.new.exe"]);
+        assert_eq!(world.steps(), ["registered", "write moontask-service.new.exe"]);
     }
 
     #[test]
@@ -1307,10 +1307,10 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
-                "rename argus-service.new.exe argus-service.exe",
+                "write moontask-service.new.exe",
+                "rename moontask-service.new.exe moontask-service.exe",
                 "authorize",
-                "create argus-service.exe",
+                "create moontask-service.exe",
                 "start",
                 "registered",
                 "flush",
@@ -1345,16 +1345,16 @@ mod tests {
             world.steps(),
             [
                 "registered",
-                "write argus-service.new.exe",
-                "rename argus-service.new.exe argus-service.exe",
+                "write moontask-service.new.exe",
+                "rename moontask-service.new.exe moontask-service.exe",
                 "authorize",
-                "create argus-service.exe",
+                "create moontask-service.exe",
                 "start",
                 "stop",
                 "delete",
                 "registered",
                 "flush",
-                "remove argus-service.exe",
+                "remove moontask-service.exe",
                 "forget",
             ]
         );

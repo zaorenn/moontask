@@ -96,10 +96,10 @@
   "gpuDedicated": "Ayrılmış GPU belleği",
   "gpuShared": "Paylaşılan GPU belleği",
   "powerTrend": "{level} · eğilim: {trend}",
-  "netNeedsAdmin": "Görüntülemek için Argus'u yönetici olarak çalıştırın",
+  "netNeedsAdmin": "Görüntülemek için MoonTask'u yönetici olarak çalıştırın",
   "threads": "İş parçacıkları",
   "handles": "Tanıtıcılar",
-  "noAccess": "Geçerli izinlerle komut satırı ve kullanıcı bilgileri kullanılamıyor. Argus'u yönetici olarak çalıştırmayı deneyin.",
+  "noAccess": "Geçerli izinlerle komut satırı ve kullanıcı bilgileri kullanılamıyor. MoonTask'u yönetici olarak çalıştırmayı deneyin.",
   "product": "Ürün",
   "version": "Sürüm",
   "copy": {

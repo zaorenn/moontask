@@ -7,10 +7,14 @@ use crate::util::{DAMAGED, OTHER_OWNER, Result, TASK_MANAGER_CONFLICT, io};
 
 /// The service's executable, which the registration names. Argus 0.5 and
 /// earlier gave every copy a name of its own (`legacy_image_name`).
-pub(crate) const IMAGE: &str = "argus-service.exe";
-pub(super) const STEM: &str = "argus-service";
+pub(crate) const IMAGE: &str = "moontask-service.exe";
+pub(super) const STEM: &str = "moontask-service";
 /// A new executable, written in full before it takes `IMAGE`'s place.
-pub(super) const STAGED: &str = "argus-service.new.exe";
+pub(super) const STAGED: &str = "moontask-service.new.exe";
+/// What the service's executable was called while MoonTask was still Argus. A registration that names it is brought to `IMAGE`
+/// once, like the copies of Argus 0.5 (`change`), and the old file goes when nothing names it any more (`settle`).
+pub(super) const ARGUS_IMAGE: &str = "argus-service.exe";
+const ARGUS_STEM: &str = "argus-service";
 
 /// Image-store operations required by service installation, update, and removal.
 pub(super) trait ImageStore {
@@ -109,6 +113,9 @@ pub(super) fn image_name(name: &str) -> bool {
     name.eq_ignore_ascii_case(IMAGE)
         || name.eq_ignore_ascii_case(STAGED)
         || crate::layout::is_aside(STEM, name)
+        || name.eq_ignore_ascii_case(ARGUS_IMAGE)
+        || name.eq_ignore_ascii_case("argus-service.new.exe")
+        || crate::layout::is_aside(ARGUS_STEM, name)
         || legacy_image_name(name)
 }
 

@@ -96,10 +96,10 @@
   "gpuDedicated": "Dedizierter GPU-Speicher",
   "gpuShared": "Gemeinsamer GPU-Speicher",
   "powerTrend": "{level} · Trend: {trend}",
-  "netNeedsAdmin": "Führen Sie Argus als Administrator aus, um es anzuzeigen",
+  "netNeedsAdmin": "Führen Sie MoonTask als Administrator aus, um es anzuzeigen",
   "threads": "Threads",
   "handles": "Handles",
-  "noAccess": "Die aktuellen Rechte reichen zum Lesen von Befehlszeile und Benutzerinformationen nicht aus. Argus als Administrator starten und erneut versuchen.",
+  "noAccess": "Die aktuellen Rechte reichen zum Lesen von Befehlszeile und Benutzerinformationen nicht aus. MoonTask als Administrator starten und erneut versuchen.",
   "product": "Produkt",
   "version": "Version",
   "copy": {

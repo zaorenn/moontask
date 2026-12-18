@@ -33,16 +33,16 @@
     },
     "show": {
       "title": "显示托盘图标",
-      "desc": "关闭后 Argus 仍在后台运行，采样、历史记录与规则不受影响。",
-      "onlyRelaunch": "全局快捷键、任务栏监控与桌面监控均未启用，关闭窗口后仅能再次启动 Argus 打开窗口。"
+      "desc": "关闭后 MoonTask 仍在后台运行，采样、历史记录与规则不受影响。",
+      "onlyRelaunch": "全局快捷键、任务栏监控与桌面监控均未启用，关闭窗口后仅能再次启动 MoonTask 打开窗口。"
     },
     "hide": {
       "title": "隐藏托盘图标？",
-      "intro": "Argus 将继续在后台运行，采样、历史记录与规则照常进行。",
+      "intro": "MoonTask 将继续在后台运行，采样、历史记录与规则照常进行。",
       "lost": "隐藏期间不可用",
       "icon": {
         "title": "托盘图标",
-        "desc": "通知区域不再显示 Argus，也无法单击图标显示或隐藏窗口。"
+        "desc": "通知区域不再显示 MoonTask，也无法单击图标显示或隐藏窗口。"
       },
       "card": {
         "title": "悬停卡片",
@@ -64,7 +64,7 @@
       "way": {
         "taskbar": "单击任务栏监控",
         "desktop": "双击桌面监控",
-        "relaunch": "再次启动 Argus"
+        "relaunch": "再次启动 MoonTask"
       },
       "later": "可随时在组件页重新显示托盘图标。",
       "confirm": "隐藏图标"
@@ -205,7 +205,7 @@
   },
   "desktop": {
     "title": "桌面监控",
-    "desc": "在桌面上以小窗口显示所选读数。双击打开 Argus，右键单击打开菜单。",
+    "desc": "在桌面上以小窗口显示所选读数。双击打开 MoonTask，右键单击打开菜单。",
     "layout": {
       "title": "显示方式",
       "desc": "面板按设备分组竖排；横条横向排列，宽度不足时在组之间换行。",
@@ -239,7 +239,7 @@
       "title": "不透明度"
     },
     "menu": {
-      "open": "打开 Argus",
+      "open": "打开 MoonTask",
       "topmost": "置顶显示",
       "locked": "锁定位置",
       "settings": "组件设置…",
@@ -442,14 +442,14 @@
     }
   },
   "panel": {
-    "label": "Argus 快捷面板",
-    "open": "打开 Argus",
+    "label": "MoonTask 快捷面板",
+    "open": "打开 MoonTask",
     "busiest": "占用最高",
     "update": "新版本 {version} 已就绪",
     "updateHint": "查看更新说明并安装",
     "install": "更新",
     "settings": "托盘设置",
-    "quit": "退出 Argus"
+    "quit": "退出 MoonTask"
   },
   "card": {
     "click": "单击：显示或隐藏窗口",

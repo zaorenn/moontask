@@ -99,10 +99,10 @@
   "gpuDedicated": "Memoria dedicada de GPU",
   "gpuShared": "Memoria compartida de GPU",
   "powerTrend": "{level} · tendencia: {trend}",
-  "netNeedsAdmin": "Ejecute Argus como administrador para ver",
+  "netNeedsAdmin": "Ejecute MoonTask como administrador para ver",
   "threads": "Subprocesos",
   "handles": "Identificadores",
-  "noAccess": "Los permisos actuales no permiten leer la línea de comandos ni los datos del usuario. Pruebe a ejecutar Argus como administrador.",
+  "noAccess": "Los permisos actuales no permiten leer la línea de comandos ni los datos del usuario. Pruebe a ejecutar MoonTask como administrador.",
   "product": "Producto",
   "version": "Versión",
   "copy": {

@@ -36,8 +36,10 @@ pub use ticket::{Prepared, acknowledge, handoff_args, prepare, trusted_handoff};
 /// The administrator copy of Argus the task starts. Argus 0.5 and earlier gave
 /// each copy a name of its own, `argus-admin-<GUID>.exe`, which a record may
 /// still name.
-const IMAGE: &str = "argus-admin.exe";
-const STEM: &str = "argus-admin";
+const IMAGE: &str = "moontask-admin.exe";
+const STEM: &str = "moontask-admin";
+/// The administrator copy's name while MoonTask was still Argus: a record may still name it until the next copy replaces it.
+const ARGUS_IMAGE: &str = "argus-admin.exe";
 const LAUNCHER: &str = "argus-launcher.exe";
 const LAUNCHER_STEM: &str = "argus-launcher";
 const ICON: &str = "argus.ico";
@@ -228,7 +230,7 @@ fn staged_file(name: &str) -> bool {
 }
 /// What a record may name: `IMAGE`, or a copy of Argus 0.5 or earlier.
 fn image_name(name: &str) -> bool {
-    name.eq_ignore_ascii_case(IMAGE) || legacy_image_name(name)
+    name.eq_ignore_ascii_case(IMAGE) || name.eq_ignore_ascii_case(ARGUS_IMAGE) || legacy_image_name(name)
 }
 fn legacy_image_name(name: &str) -> bool {
     guid_name(name, "argus-admin-", ".exe")
@@ -236,7 +238,7 @@ fn legacy_image_name(name: &str) -> bool {
 /// An administrator copy's file: one a record may name, or the name a
 /// replaced copy keeps while it still runs.
 fn copy_name(name: &str) -> bool {
-    image_name(name) || crate::layout::is_aside(STEM, name)
+    image_name(name) || crate::layout::is_aside(STEM, name) || crate::layout::is_aside("argus-admin", name)
 }
 /// Whether `path` is an administrator copy of this account's, in its folder
 /// or the one Argus 0.5 or earlier kept.

@@ -371,6 +371,7 @@ const SETTLE: Duration = Duration::from_millis(250);
 pub(crate) fn essential_image(name: &str) -> bool {
     let name = name.to_lowercase();
     name == "dwm.exe"
+        || name == "moontask-service.exe"
         || name == "argus-service.exe"
         || (name.starts_with("argus-service-") && name.ends_with(".exe"))
 }
@@ -947,6 +948,7 @@ mod tests {
         for name in [
             "dwm.exe",
             "DWM.EXE",
+            "moontask-service.exe",
             "argus-service.exe",
             "argus-service-123-456.exe",
         ] {

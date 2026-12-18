@@ -33,16 +33,16 @@
     },
     "show": {
       "title": "Show tray icon",
-      "desc": "When off, Argus keeps running in the background; sampling, history and rules carry on.",
-      "onlyRelaunch": "The global shortcut, the taskbar monitor and the desktop monitor are all off: once the window is closed, only starting Argus again opens it."
+      "desc": "When off, MoonTask keeps running in the background; sampling, history and rules carry on.",
+      "onlyRelaunch": "The global shortcut, the taskbar monitor and the desktop monitor are all off: once the window is closed, only starting MoonTask again opens it."
     },
     "hide": {
       "title": "Hide the tray icon?",
-      "intro": "Argus keeps running in the background; sampling, history and rules carry on as usual.",
+      "intro": "MoonTask keeps running in the background; sampling, history and rules carry on as usual.",
       "lost": "Unavailable while hidden",
       "icon": {
         "title": "Tray icon",
-        "desc": "Argus no longer appears in the notification area, so the window cannot be shown or hidden by clicking the icon."
+        "desc": "MoonTask no longer appears in the notification area, so the window cannot be shown or hidden by clicking the icon."
       },
       "card": {
         "title": "Hover card",
@@ -64,7 +64,7 @@
       "way": {
         "taskbar": "Clicking the taskbar monitor",
         "desktop": "Double-clicking the desktop monitor",
-        "relaunch": "Starting Argus again"
+        "relaunch": "Starting MoonTask again"
       },
       "later": "The tray icon can be shown again on the Components page at any time.",
       "confirm": "Hide icon"
@@ -205,7 +205,7 @@
   },
   "desktop": {
     "title": "Desktop monitor",
-    "desc": "Shows the chosen readings in a small window on the desktop. Double-click it to open Argus, or right-click it to open the menu.",
+    "desc": "Shows the chosen readings in a small window on the desktop. Double-click it to open MoonTask, or right-click it to open the menu.",
     "layout": {
       "title": "Layout",
       "desc": "A panel stacks the device groups vertically; a strip lines them up horizontally and wraps between groups when space runs out.",
@@ -239,7 +239,7 @@
       "title": "Opacity"
     },
     "menu": {
-      "open": "Open Argus",
+      "open": "Open MoonTask",
       "topmost": "Always on top",
       "locked": "Lock position",
       "settings": "Component settings…",
@@ -454,14 +454,14 @@
     }
   },
   "panel": {
-    "label": "Argus quick panel",
-    "open": "Open Argus",
+    "label": "MoonTask quick panel",
+    "open": "Open MoonTask",
     "busiest": "Busiest",
     "update": "Version {version} is ready",
     "updateHint": "See what changed and install",
     "install": "Update",
     "settings": "Tray settings",
-    "quit": "Exit Argus"
+    "quit": "Exit MoonTask"
   },
   "card": {
     "click": "Click: show or hide the window",

@@ -5,8 +5,8 @@
   "finish": "Commencer",
   "saveFailed": "Impossible d’enregistrer le paramètre : {error}",
   "welcome": {
-    "title": "Bienvenue dans Argus",
-    "body": "Argus est un gestionnaire de tâches moderne pour Windows. Il affiche les processus, les performances, les services, les applications au démarrage et les connexions réseau, et conserve l’historique d’utilisation des ressources. Les étapes suivantes configurent les options essentielles. Chaque étape peut être ignorée et chaque réglage modifié ensuite dans les paramètres.",
+    "title": "Bienvenue dans MoonTask",
+    "body": "MoonTask est un gestionnaire de tâches moderne pour Windows. Il affiche les processus, les performances, les services, les applications au démarrage et les connexions réseau, et conserve l’historique d’utilisation des ressources. Les étapes suivantes configurent les options essentielles. Chaque étape peut être ignorée et chaque réglage modifié ensuite dans les paramètres.",
     "language": "Langue d’affichage"
   },
   "portable": {
@@ -28,18 +28,18 @@
     "chart": "Animations des graphiques",
     "chartHint": "Une fréquence d’images plus élevée rend l’affichage plus fluide et utilise davantage de ressources.",
     "interval": "Fréquence d’actualisation",
-    "intervalHint": "Des intervalles plus courts affichent des données plus récentes et augmentent les ressources utilisées par Argus."
+    "intervalHint": "Des intervalles plus courts affichent des données plus récentes et augmentent les ressources utilisées par MoonTask."
   },
   "background": {
     "title": "Fonctionnement en arrière-plan",
-    "body": "Argus peut rester dans la zone de notification, enregistrer l’historique et appliquer les règles, tout en restant disponible.",
+    "body": "MoonTask peut rester dans la zone de notification, enregistrer l’historique et appliquer les règles, tout en restant disponible.",
     "autostart": "Lancer à l’ouverture de session Windows",
     "autostartHint": "Démarre dans la zone de notification sans ouvrir de fenêtre.",
     "closeToTray": "Conserver dans la zone de notification à la fermeture",
-    "closeToTrayHint": "Si cette option est désactivée, fermer la fenêtre quitte Argus.",
-    "hotkey": "Appuyez sur {hotkey} pour afficher ou masquer Argus. Ce raccourci peut être modifié dans les paramètres.",
-    "hotkeyOff": "Le raccourci permettant d’afficher ou de masquer Argus est désactivé. Vous pouvez le réactiver dans les paramètres.",
-    "hotkeyTaken": "{shortcut} est utilisé par Windows ou une autre application, éventuellement une autre instance d’Argus. Choisissez une autre combinaison dans les paramètres.",
+    "closeToTrayHint": "Si cette option est désactivée, fermer la fenêtre quitte MoonTask.",
+    "hotkey": "Appuyez sur {hotkey} pour afficher ou masquer MoonTask. Ce raccourci peut être modifié dans les paramètres.",
+    "hotkeyOff": "Le raccourci permettant d’afficher ou de masquer MoonTask est désactivé. Vous pouvez le réactiver dans les paramètres.",
+    "hotkeyTaken": "{shortcut} est utilisé par Windows ou une autre application, éventuellement une autre instance d’MoonTask. Choisissez une autre combinaison dans les paramètres.",
     "hotkeyProblem": "{problem} Le raccourci peut être modifié dans Paramètres."
   },
   "components": {
@@ -52,10 +52,10 @@
   },
   "update": {
     "title": "Rester à jour",
-    "body": "Argus récupère les nouvelles versions sur GitHub Releases. Leur signature est vérifiée et rien n’est installé sans confirmation.",
+    "body": "MoonTask récupère les nouvelles versions sur GitHub Releases. Leur signature est vérifiée et rien n’est installé sans confirmation.",
     "check": "Rechercher automatiquement les mises à jour",
     "checkHint": "Environ une minute après le démarrage, puis une fois par jour.",
-    "notifyHint": "Par notification Windows quand Argus est en arrière-plan.",
+    "notifyHint": "Par notification Windows quand MoonTask est en arrière-plan.",
     "channel": "Canal de mise à jour",
     "stable": "Stable",
     "beta": "Bêta",
@@ -69,8 +69,8 @@
   },
   "privilege": {
     "title": "Service privilégié (facultatif)",
-    "body": "Argus fonctionne avec des droits standard, qui limitent la lecture, l’arrêt ou le réglage de certains processus système. Le service privilégié facultatif s’exécute en arrière-plan sous SYSTEM et permet de :",
-    "bodyElevated": "Lancé en tant qu’administrateur, Argus gère les processus sans le service privilégié ; seuls les capteurs du noyau et le remplacement du Gestionnaire des tâches l’exigent. Ce service s’exécute sous SYSTEM et permet de :",
+    "body": "MoonTask fonctionne avec des droits standard, qui limitent la lecture, l’arrêt ou le réglage de certains processus système. Le service privilégié facultatif s’exécute en arrière-plan sous SYSTEM et permet de :",
+    "bodyElevated": "Lancé en tant qu’administrateur, MoonTask gère les processus sans le service privilégié ; seuls les capteurs du noyau et le remplacement du Gestionnaire des tâches l’exigent. Ce service s’exécute sous SYSTEM et permet de :",
     "features": {
       "end": "Terminer, suspendre ou reprendre les processus d’autres utilisateurs, sauf les processus système critiques",
       "tune": "Régler la priorité et le mode d’efficacité (y compris par des règles), ainsi que les priorités d’I/O et mémoire",
@@ -98,8 +98,8 @@
   },
   "taskManager": {
     "title": "Remplacer le Gestionnaire des tâches (facultatif)",
-    "body": "Une fois activé, Ctrl+Shift+Esc, l’entrée Gestionnaire des tâches du menu de la barre des tâches et les autres moyens d’ouvrir le Gestionnaire des tâches ouvrent Argus.",
-    "scope": "Ce réglage s’applique à tout le PC ; les autres comptes ouvrent toujours le Gestionnaire des tâches Windows. Si Argus ne peut pas démarrer, celui de Windows s’ouvre.",
+    "body": "Une fois activé, Ctrl+Shift+Esc, l’entrée Gestionnaire des tâches du menu de la barre des tâches et les autres moyens d’ouvrir le Gestionnaire des tâches ouvrent MoonTask.",
+    "scope": "Ce réglage s’applique à tout le PC ; les autres comptes ouvrent toujours le Gestionnaire des tâches Windows. Si MoonTask ne peut pas démarrer, celui de Windows s’ouvre.",
     "undo": "Le remplacement peut être désactivé dans Paramètres → Autorisations. Un outil de récupération autonome fonctionne même si l’interface ou le service ne démarre pas.",
     "later": "L’activation nécessite une autorisation d’administrateur. Vous pouvez passer cette étape et l’activer plus tard dans Paramètres → Autorisations.",
     "needsService": "Le remplacement nécessite le service privilégié. Installez et démarrez celui-ci à l’étape Service privilégié."
@@ -115,5 +115,5 @@
     "ai": "Une fois Paramètres → Accès IA activé, les clients IA de cet ordinateur peuvent lire les processus, les performances et l’historique via MCP",
     "reopen": "Ce guide peut être rouvert à tout moment depuis la page À propos."
   },
-  "administrator": "Autoriser l’exécution automatique d’Argus en tant qu’administrateur pour gérer les processus et éléments de démarrage d’autres utilisateurs. Désactivé par défaut ; Windows demande une autorisation lors de la première activation."
+  "administrator": "Autoriser l’exécution automatique d’MoonTask en tant qu’administrateur pour gérer les processus et éléments de démarrage d’autres utilisateurs. Désactivé par défaut ; Windows demande une autorisation lors de la première activation."
 }

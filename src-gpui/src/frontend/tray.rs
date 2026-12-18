@@ -978,7 +978,7 @@ impl Flyout {
                     .gap(px(8.))
                     .mb(px(12.))
                     .child(widgets::logo(16.))
-                    .child(div().font_weight(FontWeight::SEMIBOLD).child("Argus"))
+                    .child(div().font_weight(FontWeight::SEMIBOLD).child("MoonTask"))
                     .when_some(r.update.clone(), |d, version| {
                         d.child(
                             div()
@@ -1215,7 +1215,7 @@ impl Flyout {
                         div()
                             .text_size(theme::font(14.))
                             .font_weight(FontWeight::SEMIBOLD)
-                            .child("Argus"),
+                            .child("MoonTask"),
                     )
                     .child(
                         div()
