@@ -5,6 +5,7 @@ pub mod commands;
 pub mod config;
 pub mod desktop_identity;
 pub mod explorer;
+pub mod hog;
 pub mod installer;
 pub mod ports;
 pub mod preferences;

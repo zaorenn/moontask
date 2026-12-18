@@ -354,6 +354,7 @@ dependencies = [
  "anyhow",
  "argus-core",
  "argus-service",
+ "foolmoon-core",
  "log",
  "serde",
  "serde_json",

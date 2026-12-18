@@ -3,8 +3,11 @@
 //! 2. Watches `%APPDATA%\FoolMoon\shared\theme.json` and applies FoolMoon's full live Palette
 //!    (Editorial Cream Matte Paper, Blood Moon Matte Velvet, Nebula Matte Indigo) to every MoonTask
 //!    window without restarting.
-//! 3. Trims cold startup working-set pages back to Windows once startup settles and periodically
-//!    while idle so MoonTask stays feather-light in RAM.
+//! 3. Trims cold startup working-set pages back to Windows once startup settles (once: trimming again
+//!    and again only made Windows read the same pages back in).
+//! 4. Ctrl+Shift+Esc, when chosen, opens MoonTask: the launcher's keyboard hook answers it while the
+//!    launcher runs (`launcherTaskKey`), and only without it does MoonTask keep a hook of its own. The
+//!    switch is read when `system.json` changes, not on a timer.
 
 use foolmoon_core::{Color, Look, Theme};
 use gpui_kit::{App, Hsla, rgb};
@@ -284,28 +287,23 @@ pub fn init(cx: &mut App) {
     })
     .detach();
 
-    // Smart working-set trimmer & optional Ctrl+Shift+Esc replacement watcher.
+    // Ctrl+Shift+Esc: read now and again when system.json changes; nothing wakes in between.
     #[cfg(windows)]
-    std::thread::Builder::new()
-        .name("moontask-ram-trim".into())
-        .spawn(|| {
-            refresh_system_flags();
-            std::thread::sleep(Duration::from_secs(6));
-            trim_working_set();
-            let mut ticks = 0u32;
-            loop {
-                std::thread::sleep(Duration::from_secs(2));
-                refresh_system_flags();
-                ticks = ticks.wrapping_add(1);
-                if ticks % 45 == 0 {
-                    trim_working_set();
-                }
-            }
-        })
-        .ok();
-
-    #[cfg(windows)]
-    spawn_taskmgr_hotkey_hook();
+    {
+        refresh_system_flags();
+        match foolmoon_core::shared::watch(&["system.json"], |_| refresh_system_flags()) {
+            Ok(w) => std::mem::forget(w), // for as long as MoonTask runs
+            Err(e) => log::warn!("system.json is not watched: {e}"),
+        }
+        // once start-up has settled, what only the start used goes back to Windows
+        std::thread::Builder::new()
+            .name("moontask-ram-trim".into())
+            .spawn(|| {
+                std::thread::sleep(Duration::from_secs(6));
+                trim_working_set();
+            })
+            .ok();
+    }
 }
 
 static TASKMGR_REPLACE: AtomicBool = AtomicBool::new(false);
@@ -313,15 +311,43 @@ static ESC_SWALLOWED: AtomicBool = AtomicBool::new(false);
 
 fn refresh_system_flags() {
     let p = shared_dir().join("system.json");
-    let on = std::fs::read(&p)
-        .ok()
-        .and_then(|b| {
-            let s = b.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(&b);
-            serde_json::from_slice::<serde_json::Value>(s).ok()
-        })
-        .and_then(|v| v.get("taskMgrReplace").and_then(serde_json::Value::as_bool))
-        .unwrap_or(false);
+    let v = std::fs::read(&p).ok().and_then(|b| {
+        let s = b.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(&b);
+        serde_json::from_slice::<serde_json::Value>(s).ok()
+    });
+    let flag = |k: &str| v.as_ref().and_then(|v| v.get(k)).and_then(serde_json::Value::as_bool).unwrap_or(false);
+    let on = own_task_key(flag("taskMgrReplace"), flag("launcherTaskKey"));
     TASKMGR_REPLACE.store(on, Ordering::Relaxed);
+    #[cfg(windows)]
+    keep_hook(on);
+}
+
+/// Whether MoonTask answers Ctrl+Shift+Esc itself: chosen, and the launcher is not answering it. Pure.
+pub(crate) fn own_task_key(chosen: bool, launcher_answers: bool) -> bool {
+    chosen && !launcher_answers
+}
+
+/// The hook's thread while it runs (0: none; `u32::MAX`: being started).
+#[cfg(windows)]
+static HOOK_THREAD: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+/// Starts the hook when wanted and none runs; ends it when not wanted.
+#[cfg(windows)]
+fn keep_hook(want: bool) {
+    use windows::Win32::Foundation::{LPARAM, WPARAM};
+    use windows::Win32::UI::WindowsAndMessaging::{PostThreadMessageW, WM_QUIT};
+    if want {
+        if HOOK_THREAD.compare_exchange(0, u32::MAX, Ordering::SeqCst, Ordering::SeqCst).is_ok() {
+            spawn_taskmgr_hotkey_hook();
+        }
+        return;
+    }
+    let tid = HOOK_THREAD.load(Ordering::SeqCst);
+    if tid != 0 && tid != u32::MAX {
+        unsafe {
+            let _ = PostThreadMessageW(tid, WM_QUIT, WPARAM(0), LPARAM(0));
+        }
+    }
 }
 
 /// Matches strictly `Ctrl+Shift+Esc` with no Alt or Win modifiers so every other shortcut
@@ -372,13 +398,26 @@ fn spawn_taskmgr_hotkey_hook() {
         }
 
         unsafe {
+            HOOK_THREAD.store(windows::Win32::System::Threading::GetCurrentThreadId(), Ordering::SeqCst);
+            // not wanted any more while this thread was starting
+            if !TASKMGR_REPLACE.load(Ordering::Relaxed) {
+                HOOK_THREAD.store(0, Ordering::SeqCst);
+                return;
+            }
             let module = GetModuleHandleW(None).ok();
-            if SetWindowsHookExW(WH_KEYBOARD_LL, Some(proc), module.map(Into::into), 0).is_ok() {
+            if let Ok(hook) = SetWindowsHookExW(WH_KEYBOARD_LL, Some(proc), module.map(Into::into), 0) {
+                // until keep_hook says WM_QUIT: the launcher took the key, or the switch went off
                 let mut msg = MSG::default();
                 while GetMessageW(&mut msg, None, 0, 0).into() {
                     let _ = TranslateMessage(&msg);
                     DispatchMessageW(&msg);
                 }
+                let _ = windows::Win32::UI::WindowsAndMessaging::UnhookWindowsHookEx(hook);
+            }
+            HOOK_THREAD.store(0, Ordering::SeqCst);
+            // the switch may have come on again meanwhile
+            if TASKMGR_REPLACE.load(Ordering::Relaxed) {
+                keep_hook(true);
             }
         }
     });
@@ -395,7 +434,14 @@ fn trim_working_set() {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_exact_ctrl_shift_esc, paint, register_app_in};
+    use super::{is_exact_ctrl_shift_esc, own_task_key, paint, register_app_in};
+
+    #[test]
+    fn ctrl_shift_esc_is_hooked_here_only_when_the_launcher_does_not_answer_it() {
+        assert!(own_task_key(true, false));
+        assert!(!own_task_key(true, true), "the launcher's hook answers it: no second hook");
+        assert!(!own_task_key(false, false), "not chosen: no hook at all");
+    }
     use foolmoon_core::{Choice, Material};
 
     #[test]

@@ -479,6 +479,8 @@ impl Sampler {
                 let mut maintenance = Maintenance::start();
                 let mut history_options = history::HistoryOptions::default();
                 let mut interval = DEFAULT_INTERVAL;
+                // the family's quiet watch (hog.rs): a pass over the samples taken anyway
+                let mut hogs = crate::hog::HogWatch::default();
                 let mut minimized = BACKGROUND_INTERVAL;
                 let mut tray = BACKGROUND_INTERVAL;
                 let mut paused = false;
@@ -632,6 +634,14 @@ impl Sampler {
                     power.apply(&mut snapshot.processes, logical_cpus, Instant::now());
                     let snapshot = builder.seal();
                     rules.observe(&snapshot.processes);
+                    let seen: Vec<crate::hog::Seen> = snapshot
+                        .processes
+                        .iter()
+                        .map(|p| crate::hog::Seen { pid: p.pid, birth: p.create_time.0, name: &p.name, cpu: p.cpu })
+                        .collect();
+                    if let Some(hog) = hogs.look(&seen, now, crate::hog::quieted) {
+                        crate::hog::say(&hog);
+                    }
                     if let Some(recorder) = &mut history {
                         recorder.record(&snapshot);
                     }
