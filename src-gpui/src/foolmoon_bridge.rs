@@ -23,6 +23,62 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 static ACTIVE_LOOK: OnceLock<RwLock<Option<Look>>> = OnceLock::new();
 static THEME_GEN: AtomicU64 = AtomicU64::new(0);
 static INITIALIZED: AtomicBool = AtomicBool::new(false);
+static FOLLOW_LOOK: AtomicBool = AtomicBool::new(true);
+static LAUNCHER_TASK_KEY: AtomicBool = AtomicBool::new(false);
+
+fn follow_file() -> PathBuf {
+    shared_dir().join("moontask-look.json")
+}
+
+fn load_follow_look() -> bool {
+    let Ok(bytes) = std::fs::read(follow_file()) else { return true };
+    serde_json::from_slice::<Value>(&bytes)
+        .ok()
+        .and_then(|v| v.get("follow").and_then(Value::as_bool))
+        .unwrap_or(true)
+}
+
+pub fn follow_look() -> bool {
+    FOLLOW_LOOK.load(Ordering::Relaxed)
+}
+
+pub fn set_follow_look(on: bool, cx: &mut App) {
+    FOLLOW_LOOK.store(on, Ordering::Relaxed);
+    let bytes = serde_json::to_vec_pretty(&serde_json::json!({ "follow": on })).unwrap_or_default();
+    let _ = write_atomic(&follow_file(), &bytes);
+    if on {
+        reload_shared_theme();
+    }
+    THEME_GEN.fetch_add(1, Ordering::Relaxed);
+    cx.refresh_windows();
+}
+
+pub fn launcher_answers_task_key() -> bool {
+    LAUNCHER_TASK_KEY.load(Ordering::Relaxed)
+}
+
+pub fn launcher_exe() -> Option<PathBuf> {
+    let p = shared_dir().join("apps.json");
+    let v = std::fs::read(&p).ok().and_then(|b| {
+        let s = b.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(&b);
+        serde_json::from_slice::<Value>(s).ok()
+    });
+    let from_apps = v
+        .as_ref()
+        .and_then(|m| m.get("launcher"))
+        .and_then(|x| x.get("exe"))
+        .and_then(Value::as_str)
+        .map(PathBuf::from);
+    let local = std::env::var_os("LOCALAPPDATA")
+        .map(|d| PathBuf::from(d).join("FoolMoon").join("FoolMoon").join("foolmoon.exe"));
+    from_apps.into_iter().chain(local).find(|x| x.is_file())
+}
+
+pub fn open_launcher_updates() {
+    std::thread::spawn(|| {
+        let _ = foolmoon_core::call::tell(foolmoon_core::apps::LAUNCHER, "settings:about");
+    });
+}
 
 fn active_look() -> &'static RwLock<Option<Look>> {
     ACTIVE_LOOK.get_or_init(|| RwLock::new(None))
@@ -67,8 +123,11 @@ fn reload_shared_theme() -> bool {
     true
 }
 
-/// Applies the live FoolMoon look onto MoonTask's GPUI palette.
+/// Applies the live FoolMoon look onto MoonTask's GPUI palette when following FoolMoon.
 pub fn apply_palette(p: &mut crate::frontend::theme::Palette) {
+    if !follow_look() {
+        return;
+    }
     let guard = active_look().read().unwrap_or_else(|e| e.into_inner());
     if let Some(look) = guard.as_ref() {
         paint(p, look);
@@ -271,6 +330,7 @@ pub fn init(cx: &mut App) {
         return;
     }
     std::thread::spawn(register_app);
+    FOLLOW_LOOK.store(load_follow_look(), Ordering::Relaxed);
     reload_shared_theme();
 
     // The look changes when the launcher writes it (the shared one, or MoonTask's own): Windows says so, and nothing is read
@@ -316,7 +376,9 @@ fn refresh_system_flags() {
         serde_json::from_slice::<serde_json::Value>(s).ok()
     });
     let flag = |k: &str| v.as_ref().and_then(|v| v.get(k)).and_then(serde_json::Value::as_bool).unwrap_or(false);
-    let on = own_task_key(flag("taskMgrReplace"), flag("launcherTaskKey"));
+    let launcher_answers = flag("launcherTaskKey");
+    LAUNCHER_TASK_KEY.store(launcher_answers, Ordering::Relaxed);
+    let on = own_task_key(flag("taskMgrReplace"), launcher_answers);
     TASKMGR_REPLACE.store(on, Ordering::Relaxed);
     #[cfg(windows)]
     keep_hook(on);

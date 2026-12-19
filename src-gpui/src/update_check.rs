@@ -129,7 +129,7 @@ mod tests {
         let entry = |arch: &str| {
             let mut fields = json!({
                 "signature": DATA_SIG,
-                "url": format!("https://example.invalid/v1.2.3/Argus_1.2.3_{arch}-setup.exe"),
+                "url": format!("https://example.invalid/v1.2.3/MoonTask_1.2.3_{arch}-setup.exe"),
             });
             if let Some(pq) = pq {
                 fields["pqSignature"] = json!(pq);
@@ -149,7 +149,7 @@ mod tests {
     }
 
     fn read(name: &str) -> Result<Vec<u8>, String> {
-        assert!(name.starts_with("Argus_1.2.3_"), "{name}");
+        assert!(name.starts_with("MoonTask_1.2.3_"), "{name}");
         Ok(DATA.to_vec())
     }
 
@@ -171,7 +171,7 @@ mod tests {
     fn entries_must_name_their_own_installer() {
         let mut raw = manifest(None);
         let [platform, _] = crate::platform::update_targets();
-        raw["platforms"][&platform]["url"] = json!("https://example.invalid/Argus_1.2.3_x64.exe");
+        raw["platforms"][&platform]["url"] = json!("https://example.invalid/MoonTask_1.2.3_x64.exe");
         assert!(check_manifest(&raw, read, &keys(None, false)).is_err());
         let mut other = manifest(None);
         other["platforms"]

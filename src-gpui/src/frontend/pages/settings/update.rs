@@ -209,6 +209,20 @@ impl Desktop {
                 .into_any_element(),
             );
         }
+        if crate::foolmoon_bridge::launcher_exe().is_some() {
+            controls.push(
+                self.btn(
+                    "launcher-updates",
+                    label("settings.launcherUpdates"),
+                    Some("ExternalIcon"),
+                    Tone::Plain,
+                )
+                .on_click(cx.listener(|_, _, _, _| {
+                    crate::foolmoon_bridge::open_launcher_updates();
+                }))
+                .into_any_element(),
+            );
+        }
         let progress = (state == Some(UpdatePhase::Downloading)).then(|| {
             div()
                 .mt(px(8.))

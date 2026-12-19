@@ -81,7 +81,7 @@ fn client(timeout: Duration) -> Result<reqwest::Client, Error> {
     Ok(reqwest::Client::builder()
         .https_only(true)
         .timeout(timeout)
-        .user_agent(concat!("Argus/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("MoonTask/", env!("CARGO_PKG_VERSION")))
         .build()?)
 }
 /// The release `endpoint`'s manifest offers, if newer than this copy.

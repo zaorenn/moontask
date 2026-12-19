@@ -309,7 +309,7 @@ mod tests {
 
     #[test]
     fn errors_reach_the_model_as_results_and_mistakes_as_protocol_errors() {
-        let mut backend = fake(Err("Argus is not running.".into()));
+        let mut backend = fake(Err("MoonTask is not running.".into()));
         let replies = exchange(
             &mut backend,
             &[
@@ -323,7 +323,7 @@ mod tests {
         assert_eq!(replies[0]["result"]["isError"], true);
         assert_eq!(
             replies[0]["result"]["content"][0]["text"],
-            "Argus is not running."
+            "MoonTask is not running."
         );
         // Wrong arguments: told to the model, never asked of Argus.
         assert_eq!(replies[1]["result"]["isError"], true);

@@ -241,31 +241,55 @@ impl Desktop {
                     ),
                     [lang_title],
                 ));
-                let themes = ["system", "light", "dark"]
-                    .map(|value| (value, label(&format!("settings.theme.{value}"))));
-                let theme = String::from(self.held.settings.theme);
-                let theme_title = label("settings.theme.title");
-                let mut theme_terms = vec![theme_title.clone()];
-                theme_terms.extend(themes.iter().map(|(_, text)| text.clone()));
+                let follow = crate::foolmoon_bridge::follow_look();
+                let follow_title = label("settings.theme.followFoolmoon");
+                let follow_desc = label("settings.theme.followFoolmoonDesc");
                 cards.push(SectionCard::new(
                     self.setting(
-                        "theme",
+                        "follow-foolmoon",
                         self.glyph("ThemeIcon"),
-                        theme_title,
+                        follow_title.clone(),
+                        Some(follow_desc.into_any_element()),
                         None,
-                        None,
-                        vec![self.setting_choices(
-                            "theme",
-                            &theme,
-                            &themes,
-                            Some(|theme| crate::app_command::UiCommand::SetTheme {
-                                theme: serde_json::from_value(json!(theme)).unwrap_or_default(),
-                            }),
+                        vec![self.toggle(
+                            "follow-foolmoon",
+                            follow_title.clone(),
+                            follow,
+                            false,
+                            |_, on, _, cx| crate::foolmoon_bridge::set_follow_look(on, cx),
+                            window,
                             cx,
                         )],
                     ),
-                    theme_terms,
+                    [follow_title],
                 ));
+                if !follow {
+                    let themes = ["system", "light", "dark"]
+                        .map(|value| (value, label(&format!("settings.theme.{value}"))));
+                    let theme = String::from(self.held.settings.theme);
+                    let theme_title = label("settings.theme.title");
+                    let mut theme_terms = vec![theme_title.clone()];
+                    theme_terms.extend(themes.iter().map(|(_, text)| text.clone()));
+                    cards.push(SectionCard::new(
+                        self.setting(
+                            "theme",
+                            self.glyph("ThemeIcon"),
+                            theme_title,
+                            None,
+                            None,
+                            vec![self.setting_choices(
+                                "theme",
+                                &theme,
+                                &themes,
+                                Some(|theme| crate::app_command::UiCommand::SetTheme {
+                                    theme: serde_json::from_value(json!(theme)).unwrap_or_default(),
+                                }),
+                                cx,
+                            )],
+                        ),
+                        theme_terms,
+                    ));
+                }
                 let positions = [("side", "NavSideIcon"), ("top", "NavTopIcon")];
                 cards.push(self.setting_text(
                     "navigation",

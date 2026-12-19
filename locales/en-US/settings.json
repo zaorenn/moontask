@@ -48,8 +48,12 @@
     "system": "Same as Windows",
     "light": "Light",
     "dark": "Dark",
+    "followFoolmoon": "Follow FoolMoon appearance",
+    "followFoolmoonDesc": "When on, MoonTask follows the color and material picked in FoolMoon Launcher live. Turn off to pick your own theme.",
     "notSaved": "The theme was changed but couldn't be saved; MoonTask may return to the previous theme the next time it starts. {error}"
   },
+  "launcherUpdates": "Open Launcher updates",
+  "launcherOwnsTaskKey": "Ctrl+Shift+Esc is currently handled by FoolMoon Launcher.",
   "navigation": {
     "title": "Navigation position",
     "desc": "The side pane shows only icons by default; the ☰ button in its top-left corner expands it.",

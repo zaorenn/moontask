@@ -131,7 +131,7 @@ pub fn read_request(bytes: &[u8]) -> Result<Request, Reply> {
             return Err(Reply::refused(
                 Refusal::Protocol,
                 format!(
-                    "This Argus speaks protocol {PROTOCOL}; the program the AI client started is another version. Restart Argus, or point the client at the Argus that is running."
+                    "This MoonTask speaks protocol {PROTOCOL}; the program the AI client started is another version. Restart MoonTask, or point the client at the MoonTask that is running."
                 ),
             ));
         }

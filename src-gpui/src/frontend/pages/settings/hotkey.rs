@@ -121,7 +121,11 @@ impl Desktop {
                             .mt(px(2.))
                             .text_size(theme::font(12.))
                             .text_color(p.muted)
-                            .child(label("settings.hotkey.desc")),
+                            .child(if crate::foolmoon_bridge::launcher_answers_task_key() {
+                                label("settings.launcherOwnsTaskKey")
+                            } else {
+                                label("settings.hotkey.desc")
+                            }),
                     ),
             )
             .child(

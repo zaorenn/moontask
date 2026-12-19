@@ -48,8 +48,12 @@
     "system": "Windows ile aynı",
     "light": "Açık",
     "dark": "Koyu",
+    "followFoolmoon": "FoolMoon'un görünümünü izle",
+    "followFoolmoonDesc": "Açıkken MoonTask, Launcher'da seçtiğin renk ve malzemeyi anında kullanır. Kendi temanı seçmek için kapat.",
     "notSaved": "Tema değiştirildi ancak kaydedilemedi; MoonTask bir sonraki başlangıçta önceki temaya dönebilir. {error}"
   },
+  "launcherUpdates": "Launcher güncellemelerini aç",
+  "launcherOwnsTaskKey": "Ctrl+Shift+Esc şu an FoolMoon Launcher tarafından yönetiliyor.",
   "navigation": {
     "title": "Gezinme konumu",
     "desc": "Yan bölme varsayılan olarak yalnızca simgeleri gösterir; sol üst köşesindeki ☰ düğmesi onu genişletir.",

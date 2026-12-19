@@ -35,7 +35,7 @@ use serde::{Deserialize, Serialize};
 use crate::settings::{UpdateChannel, UpdateRoute};
 
 /// The upstream repository and its official release distribution hosts.
-pub(crate) const REPO: &str = "https://github.com/Ray-lea/Argus";
+pub(crate) const REPO: &str = "https://github.com/zaorenn/moontask";
 const OFFICIAL_FEEDS: &str = "https://update.argustask.com";
 const OFFICIAL_DOWNLOADS: &str = "https://dl.argustask.com";
 /// Public GitHub proxies that served release downloads byte for byte when
@@ -961,7 +961,7 @@ fn file_name_for(version: &str, arch: &str) -> Option<String> {
         && version
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+')))
-    .then(|| format!("Argus_{version}_{arch}-setup.exe"))
+    .then(|| format!("MoonTask_{version}_{arch}-setup.exe"))
 }
 
 /// Saves a verified installer for later. An older one stays until the new one
@@ -1637,7 +1637,7 @@ mod tests {
         let version = "1.2.3-beta.1";
         for arch in ["x64", "arm64"] {
             let upstream = Url::parse(&format!(
-                "{REPO}/releases/download/v{version}/Argus_{version}_{arch}-setup.exe"
+                "{REPO}/releases/download/v{version}/MoonTask_{version}_{arch}-setup.exe"
             ))
             .unwrap();
             let mirror = ReleaseSource::Official
@@ -1684,7 +1684,7 @@ mod tests {
     #[test]
     fn a_direct_download_goes_to_github_only() {
         let (version, arch) = ("1.2.3", "x64");
-        let file = format!("Argus_{version}_{arch}-setup.exe");
+        let file = format!("MoonTask_{version}_{arch}-setup.exe");
         let upstream = Url::parse(&format!("{REPO}/releases/download/v{version}/{file}")).unwrap();
         let mirror = Url::parse(&format!("{OFFICIAL_DOWNLOADS}/v{version}/{file}")).unwrap();
         for original in [&upstream, &mirror] {
@@ -1739,11 +1739,11 @@ mod tests {
     fn kept_installers_have_plain_names() {
         assert_eq!(
             file_name_for("0.2.0-beta.1", "x64").as_deref(),
-            Some("Argus_0.2.0-beta.1_x64-setup.exe")
+            Some("MoonTask_0.2.0-beta.1_x64-setup.exe")
         );
         assert_eq!(
             file_name_for("0.2.0-beta.1", "arm64").as_deref(),
-            Some("Argus_0.2.0-beta.1_arm64-setup.exe")
+            Some("MoonTask_0.2.0-beta.1_arm64-setup.exe")
         );
         assert_eq!(file_name("../x"), None);
         assert_eq!(file_name("1.0\\x"), None);
@@ -1863,7 +1863,7 @@ mod tests {
     fn kept_installer_records_keep_their_signatures() {
         // Written by a release before post-quantum signatures: still read.
         let old: Pending = serde_json::from_str(
-            r#"{"version":"1.2.3","channel":"stable","file":"Argus_1.2.3_x64-setup.exe","signature":"s","date":null,"signedNotes":null,"source":null}"#,
+            r#"{"version":"1.2.3","channel":"stable","file":"MoonTask_1.2.3_x64-setup.exe","signature":"s","date":null,"signedNotes":null,"source":null}"#,
         )
         .unwrap();
         assert_eq!(old.pq_signature, None);
@@ -2227,7 +2227,7 @@ mod tests {
     #[test]
     fn the_installer_that_starts_is_the_one_checked() {
         let scratch = Scratch::new("update-launch");
-        let name = "Argus_1.2.3_x64-setup.exe";
+        let name = "MoonTask_1.2.3_x64-setup.exe";
         scratch.installer("real", name, b"checked");
         scratch.installer("other", name, b"swapped");
         let link = scratch.0.join("link");
@@ -2254,7 +2254,7 @@ mod tests {
     #[test]
     fn folders_that_are_links_are_refused() {
         let scratch = Scratch::new("update-folders");
-        let name = "Argus_1.2.3_x64-setup.exe";
+        let name = "MoonTask_1.2.3_x64-setup.exe";
         let real = fs::canonicalize(scratch.installer("real", name, b"checked")).unwrap();
         no_links_on(&real).unwrap();
         junction(&scratch.0.join("link"), &scratch.0.join("real"));
@@ -2273,37 +2273,37 @@ mod tests {
     /// leads to the same place and still names the installer.
     #[test]
     fn the_shell_gets_the_real_path_in_its_usual_form() {
-        let name = std::ffi::OsStr::new("Argus_1.2.3_x64-setup.exe");
+        let name = std::ffi::OsStr::new("MoonTask_1.2.3_x64-setup.exe");
         let usual = |real: &str| launch_path(Path::new(real), name);
         for (real, expected) in [
             (
-                r"\\?\C:\Users\a\AppData\Local\dev.argus.taskmanager\updates\Argus_1.2.3_x64-setup.exe",
-                r"C:\Users\a\AppData\Local\dev.argus.taskmanager\updates\Argus_1.2.3_x64-setup.exe",
+                r"\\?\C:\Users\a\AppData\Local\dev.argus.taskmanager\updates\MoonTask_1.2.3_x64-setup.exe",
+                r"C:\Users\a\AppData\Local\dev.argus.taskmanager\updates\MoonTask_1.2.3_x64-setup.exe",
             ),
             // AppData moved to another drive, or kept on a network share.
             (
-                r"\\?\D:\Local\updates\Argus_1.2.3_x64-setup.exe",
-                r"D:\Local\updates\Argus_1.2.3_x64-setup.exe",
+                r"\\?\D:\Local\updates\MoonTask_1.2.3_x64-setup.exe",
+                r"D:\Local\updates\MoonTask_1.2.3_x64-setup.exe",
             ),
             (
-                r"\\?\UNC\server\share\Local\updates\Argus_1.2.3_x64-setup.exe",
-                r"\\server\share\Local\updates\Argus_1.2.3_x64-setup.exe",
+                r"\\?\UNC\server\share\Local\updates\MoonTask_1.2.3_x64-setup.exe",
+                r"\\server\share\Local\updates\MoonTask_1.2.3_x64-setup.exe",
             ),
             (
-                r"\\?\C:\updates\argus_1.2.3_X64-SETUP.EXE",
-                r"C:\updates\argus_1.2.3_X64-SETUP.EXE",
+                r"\\?\C:\updates\moontask_1.2.3_X64-SETUP.EXE",
+                r"C:\updates\moontask_1.2.3_X64-SETUP.EXE",
             ),
         ] {
             assert_eq!(usual(real).as_deref(), Some(Path::new(expected)), "{real}");
         }
         for real in [
             // Another name: the shell would take it for another type of file.
-            r"\\?\C:\updates\Argus_1.2.3_x64-setup.scr",
+            r"\\?\C:\updates\MoonTask_1.2.3_x64-setup.scr",
             // In the usual form the folder "a." is "a", another folder.
-            r"\\?\C:\a.\updates\Argus_1.2.3_x64-setup.exe",
+            r"\\?\C:\a.\updates\MoonTask_1.2.3_x64-setup.exe",
             // No usual form.
-            r"\\?\Volume{6ec3ebe2-0000-0000-0000-100000000000}\updates\Argus_1.2.3_x64-setup.exe",
-            r"C:\updates\Argus_1.2.3_x64-setup.exe",
+            r"\\?\Volume{6ec3ebe2-0000-0000-0000-100000000000}\updates\MoonTask_1.2.3_x64-setup.exe",
+            r"C:\updates\MoonTask_1.2.3_x64-setup.exe",
         ] {
             assert_eq!(usual(real), None, "{real}");
         }
@@ -2314,7 +2314,7 @@ mod tests {
     #[test]
     fn an_installer_turned_into_a_link_is_not_started() {
         let scratch = Scratch::new("update-tagged");
-        let path = scratch.installer("real", "Argus_1.2.3_x64-setup.exe", b"checked");
+        let path = scratch.installer("real", "MoonTask_1.2.3_x64-setup.exe", b"checked");
         let file = open_installer(&path);
         // A third-party tag no filter handles, set through a handle that
         // only writes attributes: share modes do not keep that out.
