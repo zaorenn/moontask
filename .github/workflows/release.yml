@@ -22,6 +22,11 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
+      - name: The tag is the version
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: test "v$(grep -m1 '^version' Cargo.toml | sed 's/[^"]*"\([^"]*\)".*/\1/')" = "$GITHUB_REF_NAME"
+
       - name: Test view logic
         run: cargo test -p argus-view-logic -- --nocapture
 
