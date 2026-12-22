@@ -546,15 +546,8 @@
     "route": {
       "label": "İndirme kaynağı",
       "desc": "GitHub proxy'leri üçüncü taraflarca işletilir ve bu bilgisayarın IP adresini ve indirdiği dosyaları görebilir. Yükleyiciler imza ve sürüm denetimlerinden geçmek zorundadır.",
-      "auto": "Otomatik (GitHub, resmi yansı, ardından proxy'ler)",
       "direct": "Yalnızca GitHub",
       "proxy": "Yalnızca GitHub proxy'si"
-    },
-    "proxy": {
-      "label": "GitHub proxy'si",
-      "fallback": "GitHub ve resmi yansı kullanılamıyorsa MoonTask önce bu proxy'yi, ardından diğer yerleşik proxy'leri dener.",
-      "only": "Tüm güncelleme istekleri bu proxy üzerinden geçer.",
-      "custom": "Özel…"
     },
     "custom": {
       "title": "Özel proxy",
@@ -581,16 +574,10 @@
     "quit": "MoonTask'tan çık",
     "support": "Proje ve destek",
     "links": {
-      "website": {
-        "title": "MoonTask web sitesi",
-        "download": "İndir",
-        "guide": "Kullanım kılavuzu",
-        "changelog": "Değişiklik günlüğü"
-      },
       "repository": {
         "title": "GitHub deposu",
+        "guide": "Kullanım kılavuzu",
         "issues": "Sorunlar",
-        "discussions": "Tartışmalar",
         "releases": "Sürümler"
       }
     },
@@ -598,20 +585,6 @@
       "title": "Karşılama rehberi",
       "desc": "Temel ayarları ve ipuçlarını yeniden gözden geçirin.",
       "open": "Rehberi aç"
-    },
-    "community": {
-      "title": "Geri bildirim ve topluluk",
-      "desc": "Sorun bildirmek, özellik önermek veya diğer kullanıcılarla deneyim paylaşmak için {group} QQ grubuna katılın (Çince).",
-      "join": "QQ grubuna katıl",
-      "copy": "Grup numarasını kopyala",
-      "number": "Grup numarası"
-    },
-    "channel": {
-      "title": "Telegram kanalı",
-      "desc": "Sürüm güncellemeleri ve proje haberleri için {channel} Telegram kanalına katılın.",
-      "join": "Kanala katıl",
-      "copy": "Bağlantıyı kopyala",
-      "link": "Kanal bağlantısı"
     },
     "license": {
       "title": "Lisans",

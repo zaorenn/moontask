@@ -17,16 +17,11 @@ const LINE_HOVER: f32 = 3.;
 const INSET: f32 = 16.;
 const MARK: f32 = 40.;
 
-/// The pages each link card leads to besides its own address, with their
+/// The pages the link card leads to besides its own address, with their
 /// icons: what was there is reached in one step (`commands::project_page`).
-const WEBSITE_PAGES: [(&str, &str); 3] = [
-    ("download", "DownloadIcon"),
-    ("guide", "GuideIcon"),
-    ("changelog", "NotesIcon"),
-];
 const REPOSITORY_PAGES: [(&str, &str); 3] = [
+    ("guide", "GuideIcon"),
     ("issues", "IssueIcon"),
-    ("discussions", "DiscussionIcon"),
     ("releases", "ReleaseIcon"),
 ];
 
@@ -133,10 +128,7 @@ impl Desktop {
     /// The app and this build, then where to find help.
     fn about_overview(&mut self, narrow: bool, cx: &mut Context<Self>) -> AnyElement {
         let p = self.nav.palette;
-        let manifest = argus_app::config::manifest();
         let connected = self.held.privilege.get().is_some_and(service_connected);
-        let group = text(&manifest["community"], "group").to_owned();
-        let channel = text(&manifest["community"], "channel").to_owned();
         let line = |text: String| {
             div()
                 .mt(px(2.))
@@ -176,7 +168,7 @@ impl Desktop {
                             .font_family(theme::display_font())
                             .text_size(theme::font(24.))
                             .font_weight(theme::LABEL_WEIGHT)
-                            .child(argus_app::config::product_name()),
+                            .child(argus_app::config::app_title()),
                     )
                     .child(
                         div()
@@ -277,93 +269,6 @@ impl Desktop {
             )
             .element,
         );
-        let copy_group = group.clone();
-        cards.push(self.setting(
-            "community",
-            self.glyph("ChatIcon"),
-            label("settings.about.community.title"),
-            Some(tr!("settings.about.community.desc", group = group).into_any_element()),
-            None,
-            vec![
-                self.btn(
-                    "copy-community",
-                    label("settings.about.community.copy"),
-                    None,
-                    Tone::Plain,
-                )
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    cx.write_to_clipboard(ClipboardItem::new_string(copy_group.clone()));
-                    this.notify_toast_for(
-                        ToastKind::Success,
-                        tr!(
-                            "actions.copied",
-                            what = label("settings.about.community.number")
-                        ),
-                        1800,
-                    );
-                    cx.notify();
-                }))
-                .into_any_element(),
-                self.btn(
-                    "community",
-                    label("settings.about.community.join"),
-                    None,
-                    Tone::Accent,
-                )
-                .on_click(cx.listener(|this, _, window, cx| {
-                    this.request(
-                        crate::app_command::AppCommand::OpenCommunity,
-                        None,
-                        crate::app_command::RequestMeta::default(),
-                        window,
-                        cx,
-                    )
-                }))
-                .into_any_element(),
-            ],
-        ));
-        let channel_address = channel.trim_start_matches("https://").to_owned();
-        cards.push(self.setting(
-            "channel",
-            self.glyph("ChannelIcon"),
-            label("settings.about.channel.title"),
-            Some(tr!("settings.about.channel.desc", channel = channel_address).into_any_element()),
-            None,
-            vec![
-                self.btn(
-                    "copy-channel",
-                    label("settings.about.channel.copy"),
-                    None,
-                    Tone::Plain,
-                )
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    cx.write_to_clipboard(ClipboardItem::new_string(channel.clone()));
-                    this.notify_toast_for(
-                        ToastKind::Success,
-                        tr!("actions.copied", what = label("settings.about.channel.link")),
-                        1800,
-                    );
-                    cx.notify();
-                }))
-                .into_any_element(),
-                self.btn(
-                    "channel",
-                    label("settings.about.channel.join"),
-                    None,
-                    Tone::Accent,
-                )
-                .on_click(cx.listener(|this, _, window, cx| {
-                    this.request(
-                        crate::app_command::AppCommand::OpenChannel,
-                        None,
-                        crate::app_command::RequestMeta::default(),
-                        window,
-                        cx,
-                    )
-                }))
-                .into_any_element(),
-            ],
-        ));
         cards.push(
             self.setting_text(
                 "onboarding",
@@ -434,7 +339,7 @@ impl Desktop {
             .flex_shrink_0()
             .gap(px(4.))
             .child(hero)
-            .child(self.project_links(narrow, cx))
+            .child(self.project_links(cx))
             .child(
                 div()
                     .mt(px(24.))
@@ -447,20 +352,11 @@ impl Desktop {
             .into_any_element()
     }
 
-    /// The project's two places on the web, side by side, each in its own
-    /// colours: the website under the app's mark and accent, the repository
-    /// under GitHub's mark in ink. A whole card opens its address; the row
-    /// along its foot opens the pages most visits are for.
-    fn project_links(&mut self, narrow: bool, cx: &mut Context<Self>) -> AnyElement {
+    /// The project's place on the web, under GitHub's mark in ink. The whole
+    /// card opens its address; the row along its foot opens the pages most
+    /// visits are for.
+    fn project_links(&mut self, cx: &mut Context<Self>) -> AnyElement {
         let p = self.nav.palette;
-        let manifest = argus_app::config::manifest();
-        let address = |url: &str| {
-            url.trim_start_matches("https://")
-                .trim_end_matches('/')
-                .to_owned()
-        };
-        let website = text(manifest, "homepage");
-        let website_mark = widgets::logo(MARK).into_any_element();
         let repository_mark = div()
             .size(px(MARK))
             .flex()
@@ -479,22 +375,12 @@ impl Desktop {
             .into_any_element();
         div()
             .mt(px(8.))
-            .grid()
-            .grid_cols(if narrow { 1 } else { 2 })
-            .gap(px(8.))
-            .child(self.project_link(
-                "website",
-                website_mark,
-                address(website),
-                p.accent,
-                || crate::app_command::AppCommand::OpenHomepage,
-                &WEBSITE_PAGES,
-                cx,
-            ))
             .child(self.project_link(
                 "repository",
                 repository_mark,
-                address(crate::updater::REPO),
+                crate::updater::REPO
+                    .trim_start_matches("https://")
+                    .to_owned(),
                 p.ink,
                 || crate::app_command::AppCommand::OpenRepository,
                 &REPOSITORY_PAGES,

@@ -256,7 +256,7 @@ impl Desktop {
                             follow_title.clone(),
                             follow,
                             false,
-                            |_, on, _, cx| crate::foolmoon_bridge::set_follow_look(on, cx),
+                            |this, on, _, cx| crate::foolmoon_bridge::set_follow_look(on, &this.host, cx),
                             window,
                             cx,
                         )],

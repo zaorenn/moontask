@@ -13,7 +13,7 @@ body:
     id: problem
     attributes:
       label: 使用场景与当前困难 / Use case and problem
-      description: 要完成什么任务？当前哪一步不便？涉及现有功能时，注明所在页面和 Argus 版本。/ What task do you want to do? Which step is difficult now? For an existing feature, give the page and the Argus version.
+      description: 要完成什么任务？当前哪一步不便？涉及现有功能时，注明所在页面和 MoonTask 版本。/ What task do you want to do? Which step is difficult now? For an existing feature, give the page and the MoonTask version.
     validations:
       required: true
   - type: textarea

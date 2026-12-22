@@ -1,5 +1,5 @@
 //! The guide's sections that tell how to resolve an error the interface shows,
-//! and their addresses on the website.
+//! and their addresses in the repository.
 //!
 //! Each section is written as the repository path of its heading, in the
 //! Chinese guide and in the English one: `pnpm docs:lint` checks every such
@@ -173,36 +173,19 @@ impl Help {
         }
     }
 
-    /// The section's address on the website: the Chinese guide for Chinese,
-    /// the English one for every other language. These are the guide of the
-    /// latest release, which the website builds from its tag.
-    pub fn url(self, homepage: &str, locale: Locale) -> String {
+    /// The section's address in the repository: the Chinese guide for Chinese,
+    /// the English one for every other language.
+    pub fn url(self, repository: &str, locale: Locale) -> String {
         let (zh, en) = self.sections();
-        let chinese = matches!(locale, Locale::ZhCn | Locale::ZhTw);
-        let (section, base) = if chinese {
-            (zh, "/docs/")
+        let section = if matches!(locale, Locale::ZhCn | Locale::ZhTw) {
+            zh
         } else {
-            (en, "/en/docs/")
+            en
         };
         let (file, heading) = section
             .split_once('#')
             .expect("a section names its heading");
-        let page = file
-            .split_once('/')
-            .map(|(_, page)| page)
-            .expect("a section is in docs/ or docs-en/")
-            .trim_end_matches(".md");
-        let page = page.strip_suffix("README").unwrap_or(page);
-        let page = if page.is_empty() || page.ends_with('/') {
-            page.to_owned()
-        } else {
-            format!("{page}/")
-        };
-        format!(
-            "{}{base}{page}#{}",
-            homepage.trim_end_matches('/'),
-            fragment(heading)
-        )
+        format!("{repository}/blob/main/{file}#{}", fragment(heading))
     }
 }
 
@@ -248,7 +231,7 @@ mod tests {
     use super::{Help, fragment};
     use argus_core::i18n::Locale;
 
-    const HOME: &str = "https://argustask.com";
+    const HOME: &str = "https://github.com/example/moontask";
 
     #[test]
     fn every_section_has_a_name_and_both_guides() {
@@ -276,7 +259,7 @@ mod tests {
         assert_eq!(
             Help::FolderWritable.url(HOME, Locale::ZhCn),
             format!(
-                "{HOME}/docs/guide/troubleshooting/#{}",
+                "{HOME}/blob/main/docs/guide/troubleshooting.md#{}",
                 fragment("目录允许其他账户写入")
             )
         );
@@ -285,12 +268,12 @@ mod tests {
             Help::FolderWritable.url(HOME, Locale::ZhCn)
         );
         assert_eq!(
-            Help::FolderWritable.url(&format!("{HOME}/"), Locale::JaJp),
-            format!("{HOME}/en/docs/guide/troubleshooting/#a-folder-is-writable-by-other-accounts")
+            Help::FolderWritable.url(HOME, Locale::JaJp),
+            format!("{HOME}/blob/main/docs-en/guide/troubleshooting.md#a-folder-is-writable-by-other-accounts")
         );
         assert_eq!(
             Help::ServiceDamaged.url(HOME, Locale::EnUs),
-            format!("{HOME}/en/docs/guide/settings/permissions/#damaged-service")
+            format!("{HOME}/blob/main/docs-en/guide/settings/permissions.md#damaged-service")
         );
     }
 

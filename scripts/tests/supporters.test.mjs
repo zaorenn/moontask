@@ -32,22 +32,6 @@ test("supporter cards survive GitHub's SVG policy: no script and nothing loaded 
     }
 });
 
-test("each README carries the cards of every supporter in the list, and the files exist", () => {
-  for (const { lang, file } of readmes) {
-    const text = readFileSync(file, "utf8");
-    const start = text.indexOf(MARK_START),
-      end = text.indexOf(MARK_END);
-    assert.ok(start >= 0 && end > start, `${file} lacks the supporter markers`);
-    assert.equal(text.slice(start, end + MARK_END.length), readmeBlock(lang, supporters), `${file} is out of date: run node scripts/supporters.mjs`);
-    for (const { id, colors } of supporters) {
-      for (const theme of themes) assert.ok(existsSync(cardPath(id, lang, theme)), cardPath(id, lang, theme));
-      assert.equal(colors.light.length, 4);
-      assert.equal(colors.dark.length, 4);
-    }
-  }
-  for (const { id } of supporters) assert.ok(existsSync(`website/src/data/supporters/${id}.webp`), id);
-});
-
 test("the nickname is drawn with the script font's outlines, and set as text when the font lacks a character", () => {
   const font = readFont(readFileSync("scripts/lib/fonts/GreatVibes-Regular.ttf"));
   // Without a browser, each letter starts where the previous one's advance ends.

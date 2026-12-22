@@ -6,9 +6,9 @@ Thank you for your interest in Argus. Please read this guide before opening an i
 
 ## Reporting Issues
 
-- Issue templates cover bug reports, inaccurate readings, feature requests, and translation issues; for usage questions, use [Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a). Limit each issue to a single problem or request.
-- Bug reports and reading anomalies require diagnostic information: open **About**, click **Copy diagnostic information**, and paste the result (version, runtime status, hardware, and display settings). If an older build lacks this button or Argus fails to start, provide the full Argus version, Windows version, and installation method.
-- Bug reports and reading anomalies must include diagnostic logs; issues without logs will be closed directly. Logs are located under **About → Open log folder**. If Argus cannot start, enter `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics` in the File Explorer address bar. Attach logs covering the incident and note the timestamp and time zone. For system freezes or BSODs, attach existing logs instead of reproducing the crash just to fill out the form.
+- Issue templates cover bug reports, inaccurate readings, feature requests, and translation issues; for usage questions, use [Discussions](https://github.com/zaorenn/moontask/issues). Limit each issue to a single problem or request.
+- Bug reports and reading anomalies require diagnostic information: open **About**, click **Copy diagnostic information**, and paste the result (version, runtime status, hardware, and display settings). If an older build lacks this button or MoonTask fails to start, provide the full MoonTask version, Windows version, and installation method.
+- Bug reports and reading anomalies must include diagnostic logs; issues without logs will be closed directly. Logs are located under **About → Open log folder**. If MoonTask cannot start, enter `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics` in the File Explorer address bar. Attach logs covering the incident and note the timestamp and time zone. For system freezes or BSODs, attach existing logs instead of reproducing the crash just to fill out the form.
 - Do not disclose security vulnerabilities publicly; report them privately according to the [security policy](../SECURITY.md) (in Chinese).
 
 ## Pull Requests

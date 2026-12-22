@@ -796,20 +796,6 @@ test("judge and dry apply use the real CLI entry points with separate credential
   assert.equal(JSON.parse(readFileSync(file, "utf8")).status, "credits_exhausted");
 });
 
-test("workflow limits permissions, sparse checkout and secret exposure", () => {
-  const workflow = readFileSync(new URL("../../.github/workflows/issue-ai.yml", import.meta.url), "utf8");
-  assert.match(workflow, /^permissions: \{\}/m);
-  assert.match(workflow, /timeout-minutes: 10/);
-  assert.match(workflow, /persist-credentials: false/);
-  assert.match(workflow, /sparse-checkout-cone-mode: false/);
-  assert.equal(workflow.match(/uses:/g).length, 1);
-  assert.match(workflow, /actions\/checkout@[a-f0-9]{40} # v7\.0\.1/);
-  assert.doesNotMatch(workflow, /schedule:|pull_request|run:.*github\.event/);
-  assert.match(workflow, /github\.event\.sender\.type != 'Bot'/);
-  assert.match(workflow, /github\.event\.issue\.author_association/);
-  assert.doesNotMatch(workflow.split("- name: Apply triage")[1], /OPENAI_API_KEY|secrets\./);
-});
-
 test("historical judging uses original issue time and keeps the answer key out of both prompts", async () => {
   const requests = [];
   const client = fakeGitHub({

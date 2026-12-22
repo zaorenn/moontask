@@ -93,14 +93,6 @@ test("looks only at people with no role, under somebody else's thread", () => {
   assert.ok(!isFromStranger({ comment: { author_association: "NONE", user: { login: "stranger" } } }));
 });
 
-test("the workflow skips the same people before it starts a runner", () => {
-  const workflow = readFileSync(new URL("../../.github/workflows/comment-guard.yml", import.meta.url), "utf8");
-  const roles = /fromJSON\('(\[[^\]]*\])'\)/.exec(workflow);
-  assert.deepEqual(JSON.parse(roles[1]), MEMBERS);
-  assert.match(workflow, /^permissions: \{\}$/m);
-  for (const [, ref] of workflow.matchAll(/uses:\s*\S+@(\S+)/g)) assert.match(ref, /^[0-9a-f]{40}$/);
-});
-
 const ALERT = "https://github.com/Ray-lea/Argus/issues/297";
 
 test("both warnings keep punctuation and the following sentence outside the alert link", () => {

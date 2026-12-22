@@ -4,12 +4,7 @@
   "identifier": "dev.argus.taskmanager",
   "publisher": "Argus contributors",
   "copyright": "© 2026 Argus contributors",
-  "homepage": "https://argustask.com",
-  "community": {
-    "url": "https://qm.qq.com/q/97YqJAQRNK",
-    "group": "453803497",
-    "channel": "https://t.me/argustask"
-  },
+  "homepage": "https://github.com/zaorenn/moontask",
   "window": {
     "width": 1000,
     "height": 680,

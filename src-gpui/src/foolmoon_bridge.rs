@@ -42,7 +42,12 @@ pub fn follow_look() -> bool {
     FOLLOW_LOOK.load(Ordering::Relaxed)
 }
 
-pub fn set_follow_look(on: bool, cx: &mut App) {
+/// Tells the window its look changed: light or dark, its own colours and the component library's.
+fn wear(host: &crate::native_runtime::Host) {
+    crate::shell::apply_theme(host, host.settings().get().theme);
+}
+
+pub fn set_follow_look(on: bool, host: &crate::native_runtime::Host, cx: &mut App) {
     FOLLOW_LOOK.store(on, Ordering::Relaxed);
     let bytes = serde_json::to_vec_pretty(&serde_json::json!({ "follow": on })).unwrap_or_default();
     let _ = write_atomic(&follow_file(), &bytes);
@@ -50,7 +55,41 @@ pub fn set_follow_look(on: bool, cx: &mut App) {
         reload_shared_theme();
     }
     THEME_GEN.fetch_add(1, Ordering::Relaxed);
+    wear(host);
     cx.refresh_windows();
+}
+
+/// Whether the look MoonTask follows is a dark one; none when it goes its own way or there is no look.
+pub fn look_dark() -> Option<bool> {
+    if !follow_look() {
+        return None;
+    }
+    active_look().read().unwrap_or_else(|e| e.into_inner()).as_ref().map(|l| !l.tokens.light)
+}
+
+/// The look's colour for one of the product's theme names (resources/theme.json), for what the component library draws by
+/// itself: menus, lists, boxes, the window's buttons. Names it has no answer for stay the product's.
+pub fn look_color(name: &str) -> Option<Hsla> {
+    if !follow_look() {
+        return None;
+    }
+    let guard = active_look().read().unwrap_or_else(|e| e.into_inner());
+    let t = &guard.as_ref()?.tokens;
+    Some(match name {
+        "window-bg" => color(t.canvas),
+        "layer" => color(t.stone),
+        "flyout" => color(t.float),
+        "control" => color(t.raise),
+        "control-checked" => color(t.accent_soft),
+        "ink" => color(t.ink1),
+        "ink-2" => color(t.ink2),
+        "ink-3" => color(t.ink3),
+        "stroke" => color(t.line),
+        "hover" => veil(t.ink1, if t.light { 0.05 } else { 0.055 }),
+        "accent" => color(accent_of(t).0),
+        "on-accent" => color(accent_of(t).1),
+        _ => return None,
+    })
 }
 
 pub fn launcher_answers_task_key() -> bool {
@@ -75,9 +114,8 @@ pub fn launcher_exe() -> Option<PathBuf> {
 }
 
 pub fn open_launcher_updates() {
-    std::thread::spawn(|| {
-        let _ = foolmoon_core::call::tell(foolmoon_core::apps::LAUNCHER, "settings:about");
-    });
+    // (its Apps page is where every app of the family is updated, this one too)
+    std::thread::spawn(foolmoon_core::apps::open_page);
 }
 
 fn active_look() -> &'static RwLock<Option<Look>> {
@@ -164,8 +202,20 @@ fn paint(p: &mut crate::frontend::theme::Palette, look: &Look) {
     p.muted = color(t.ink2);
     p.faint = color(t.ink3);
     p.glyph = color(t.ink2);
-    p.accent = color(t.accent);
-    p.on_accent = color(t.on_accent);
+    let (accent, on_accent) = accent_of(t);
+    p.accent = color(accent);
+    p.on_accent = color(on_accent);
+}
+
+/// The accent and the ink on it. MoonTask draws words, icons and thin marks in it, not only filled buttons: an accent that
+/// hardly shows on the look's stone (New Moon's silver on white ceramic) gives way to the look's own ink of that colour.
+fn accent_of(t: &foolmoon_core::Tokens) -> (Color, Color) {
+    if [t.canvas, t.stone, t.raise].iter().all(|ground| t.accent.contrast(*ground) >= 3.) {
+        return (t.accent, t.on_accent);
+    }
+    let ink = t.accent_ink;
+    let best = |a: Color, b: Color| if b.contrast(ink) > a.contrast(ink) { b } else { a };
+    (ink, best(best(Color::WHITE, t.ink1), t.canvas))
 }
 
 #[cfg(windows)]
@@ -325,13 +375,15 @@ fn listed_exe(current: &Path) -> Option<PathBuf> {
     installed.is_file().then_some(installed)
 }
 
-pub fn init(cx: &mut App) {
+/// Before the first colour is picked: the window comes up in the look, not in its own colours for a moment.
+pub fn init(host: &crate::native_runtime::Host, cx: &mut App) {
     if INITIALIZED.swap(true, Ordering::SeqCst) {
         return;
     }
     std::thread::spawn(register_app);
     FOLLOW_LOOK.store(load_follow_look(), Ordering::Relaxed);
     reload_shared_theme();
+    let host = host.clone();
 
     // The look changes when the launcher writes it (the shared one, or MoonTask's own): Windows says so, and nothing is read
     // in between. It used to be looked at twice a second, all day.
@@ -341,6 +393,7 @@ pub fn init(cx: &mut App) {
         let _watch = watch;
         while heard.recv().await.is_ok() {
             if reload_shared_theme() {
+                wear(&host);
                 let _ = cx.update(|cx| cx.refresh_windows());
             }
         }
@@ -496,7 +549,7 @@ fn trim_working_set() {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_exact_ctrl_shift_esc, own_task_key, paint, register_app_in};
+    use super::{accent_of, is_exact_ctrl_shift_esc, own_task_key, paint, register_app_in};
 
     #[test]
     fn ctrl_shift_esc_is_hooked_here_only_when_the_launcher_does_not_answer_it() {
@@ -504,7 +557,21 @@ mod tests {
         assert!(!own_task_key(true, true), "the launcher's hook answers it: no second hook");
         assert!(!own_task_key(false, false), "not chosen: no hook at all");
     }
-    use foolmoon_core::{Choice, Material};
+    use foolmoon_core::{Choice, Color, Material, theme::Base};
+
+    #[test]
+    fn the_accent_shows_on_every_stone_in_every_look() {
+        for base in [Base::Blood, Base::New] {
+            for material in Material::ALL {
+                for accent in [None, Some(Color::WHITE), Some(Color::BLACK), Some(Color(0xE8D8_40FF))] {
+                    let t = Choice { base, material, accent, ..Default::default() }.resolve().tokens;
+                    let (fill, on) = accent_of(&t);
+                    assert!([t.canvas, t.stone, t.raise].iter().all(|g| fill.contrast(*g) >= 3.), "{base:?} {material:?} {accent:?}");
+                    assert!(on.contrast(fill) >= 3., "{base:?} {material:?} {accent:?}: the words on it");
+                }
+            }
+        }
+    }
 
     #[test]
     fn every_material_reads_on_its_own_ground_and_light_ones_paint_light() {

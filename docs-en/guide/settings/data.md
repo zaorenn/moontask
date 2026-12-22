@@ -27,13 +27,13 @@ While the desktop monitor or taskbar monitor is shown, sampling follows **Refres
 
 ### Confirmation for shorter intervals
 
-Changing either the minimized or tray refresh rate below 5 seconds opens a confirmation dialog explaining that Argus will sample all processes and hardware data at that interval in the background, increasing CPU usage and power draw—especially on battery. Canceling keeps the previous interval.
+Changing either the minimized or tray refresh rate below 5 seconds opens a confirmation dialog explaining that MoonTask will sample all processes and hardware data at that interval in the background, increasing CPU usage and power draw—especially on battery. Canceling keeps the previous interval.
 
 **Refresh rate in the tray** is located on the [Components page](../resident-mode.md#components-page) and follows the same rules. Neither background interval is shown in the welcome guide.
 
 ### Notice when the interval was relaxed
 
-When the window returns to the foreground from minimized or tray state, if the background refresh interval was longer than the foreground **Refresh rate**, Argus shows a one-time notice in the bottom-right corner stating the relaxed interval (for example, refreshing every 5 s instead of every 1 s while minimized).
+When the window returns to the foreground from minimized or tray state, if the background refresh interval was longer than the foreground **Refresh rate**, MoonTask shows a one-time notice in the bottom-right corner stating the relaxed interval (for example, refreshing every 5 s instead of every 1 s while minimized).
 
 Clicking **Adjust** in the notice opens the corresponding setting: the minimized interval on this page, or the tray interval on the Components page. **Don't remind me** disables only that notice; the minimized and tray notices are controlled separately.
 
@@ -45,7 +45,7 @@ No notice is shown in the following situations:
 
 ## Free memory when hidden
 
-When the window is minimized or hidden in the tray, Argus immediately releases renderer caches and shrinks decoded icons. After staying hidden for the selected duration, Argus further releases chart images, remaining decoded icons, component previews, and idle tray popups, returning unused memory to Windows. Choosing **Never** keeps these caches. Sampling, history recording, and rules keep running normally, and charts redraw when the window reopens.
+When the window is minimized or hidden in the tray, MoonTask immediately releases renderer caches and shrinks decoded icons. After staying hidden for the selected duration, MoonTask further releases chart images, remaining decoded icons, component previews, and idle tray popups, returning unused memory to Windows. Choosing **Never** keeps these caches. Sampling, history recording, and rules keep running normally, and charts redraw when the window reopens.
 
 ## Byte and speed units
 
@@ -61,7 +61,7 @@ Under Decimal SI, values sized in powers of 1024 are shown as their true decimal
 
 ## History recording contents
 
-When **Record history** is on, Argus records CPU, memory, disk, network, GPU, and battery readings along with the busiest processes every 5 seconds. When the background sampling interval exceeds 5 seconds, history records at that interval. Turning recording off leaves existing data to expire under the retention limits. For viewing history, see [History](../README.md#history).
+When **Record history** is on, MoonTask records CPU, memory, disk, network, GPU, and battery readings along with the busiest processes every 5 seconds. When the background sampling interval exceeds 5 seconds, history records at that interval. Turning recording off leaves existing data to expire under the retention limits. For viewing history, see [History](../README.md#history).
 
 Under **What to record**, system totals are always recorded. The following categories can be turned off individually: Processor extras, Sensors, Memory details, System counts, Each disk, Each network adapter, Each GPU, Battery details, and per-process disk, network, and GPU memory readings.
 
@@ -85,7 +85,7 @@ When both are set, whichever limit is reached first applies; excess records are 
 
 History is stored by default in `%LOCALAPPDATA%\dev.argus.taskmanager\history`, and the Settings page shows the active path. **Open** opens that folder in File Explorer.
 
-Click **Change…** to pick an empty folder or an existing folder containing the `.argus-history` marker. If the chosen folder already contains other files, Argus uses an `Argus History` subfolder inside it; if that subfolder already contains files without the marker, choose another location.
+Click **Change…** to pick an empty folder or an existing folder containing the `.argus-history` marker. If the chosen folder already contains other files, MoonTask uses an `MoonTask History` subfolder inside it; if that subfolder already contains files without the marker, choose another location.
 
 When changing the location, you can choose whether to move existing records and process observations along with it; otherwise recording starts afresh in the new location. Moving follows these rules:
 

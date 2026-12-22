@@ -1,6 +1,6 @@
-# Argus documentation
+# MoonTask documentation
 
-This page is the index of all Argus documentation. New users can start with [Quick start](start/quick-start.md); see the [User guide](guide/README.md) for everyday use and the [Development guide](development/README.md) for contributing.
+This page is the index of all MoonTask documentation. New users can start with [Quick start](start/quick-start.md); see the [User guide](guide/README.md) for everyday use and the [Development guide](development/README.md) for contributing.
 
 This is the official English documentation (synced from the Chinese source before releases). For the Chinese source documentation, see [简体中文文档](../docs/README.md).
 
@@ -9,7 +9,7 @@ Project overview: [README](../README.md).
 ## Getting started
 
 - [Quick start](start/quick-start.md): installation, first launch, and basic use of the Processes, Performance, and History pages
-- [What is Argus](start/README.md): goals, main features, how it works, and license
+- [What is MoonTask](start/README.md): goals, main features, how it works, and license
 - [Installation and updates](start/install.md): system requirements, editions, installing, updating, uninstalling, and data locations
 - [Comparison with Windows Task Manager](start/comparison.md): shared features, differences, and when to use each
 
@@ -48,7 +48,7 @@ Project overview: [README](../README.md).
   - [Probe commands and related tests](development/gpui/probe.md): window probe commands, UI platform tests, and utilities
   - [Vendored GPUI patches and upgrades](development/gpui/vendor.md): patch organization and scripts, fresh clones and switching machines, and upstream upgrades
 - [Performance measurement](development/performance.md): measurement conditions, window probe, and build comparisons
-  - [VM interaction comparison](development/performance/vm.md): comparing interaction latency between Argus and Windows Task Manager in a lab VM
+  - [VM interaction comparison](development/performance/vm.md): comparing interaction latency between MoonTask and Windows Task Manager in a lab VM
   - [Resource and stress testing](development/performance/stress.md): accelerated-clock resource tests, fault injection, and resource stress
   - [Frame trace and resource counters](development/performance/frame-trace.md): output format, frame trace, and diagnostic event fields
   - [UI comparison scenarios](development/performance/scenarios.md): `ui-smoke.mjs` options and drawing path comparisons

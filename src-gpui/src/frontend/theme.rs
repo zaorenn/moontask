@@ -217,12 +217,14 @@ pub fn apply(mode: ThemeMode, window: &mut Window, cx: &mut App) {
         "light"
     }];
     let color = |key: &str| {
-        parse_color(
-            colors[key]
-                .as_str()
-                .or_else(|| design["light"][key].as_str())
-                .expect("theme color"),
-        )
+        crate::foolmoon_bridge::look_color(key).unwrap_or_else(|| {
+            parse_color(
+                colors[key]
+                    .as_str()
+                    .or_else(|| design["light"][key].as_str())
+                    .expect("theme color"),
+            )
+        })
     };
     resolve_families(cx);
     let sans = family(Kind::Sans);
@@ -238,7 +240,9 @@ pub fn apply(mode: ThemeMode, window: &mut Window, cx: &mut App) {
     };
     tokens.colors.surface_foreground = color("ink");
     tokens.colors.primary = color("accent");
-    if let Some(accent) = argus_core::theme::accent_colors() {
+    if crate::foolmoon_bridge::look_dark().is_none()
+        && let Some(accent) = argus_core::theme::accent_colors()
+    {
         tokens.colors.primary = parse_color(if mode == ThemeMode::Dark {
             &accent.light2
         } else {

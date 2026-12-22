@@ -1,13 +1,13 @@
-# Argus 文档
+# MoonTask 文档
 
-本页是 Argus 全部文档的索引。初次使用从[快速入门](start/quick-start.md)开始；日常操作见[使用指南](guide/README.md)，参与开发见[开发指南](development/README.md)。
+本页是 MoonTask 全部文档的索引。初次使用从[快速入门](start/quick-start.md)开始；日常操作见[使用指南](guide/README.md)，参与开发见[开发指南](development/README.md)。
 
 项目介绍：[README](../README.md)。
 
 ## 入门
 
 - [快速入门](start/quick-start.md)：安装与首次启动，以及进程、性能、历史页的基本操作
-- [什么是 Argus](start/README.md)：定位、主要功能、工作方式与许可
+- [什么是 MoonTask](start/README.md)：定位、主要功能、工作方式与许可
 - [安装与更新](start/install.md)：系统要求、两种版本、安装、更新、卸载与数据位置
 - [与系统任务管理器对比](start/comparison.md)：共同功能、差异与适合的场合
 
@@ -46,7 +46,7 @@
   - [探针命令与相关测试](development/gpui/probe.md)：窗口探针的命令，以及界面平台路径的测试与工具
   - [vendored GPUI 的补丁与升级](development/gpui/vendor.md)：补丁的组织与脚本、新克隆与换机、升级上游
 - [性能测量](development/performance.md)：测量条件、窗口探针与构建对照
-  - [交互耗时对照](development/performance/vm.md)：在实验虚拟机或物理机上对照 Argus 与系统任务管理器的交互耗时
+  - [交互耗时对照](development/performance/vm.md)：在实验虚拟机或物理机上对照 MoonTask 与系统任务管理器的交互耗时
   - [资源与压力测试](development/performance/stress.md)：加速时钟下的资源测试、故障注入与资源压力
   - [帧跟踪与资源计数](development/performance/frame-trace.md)：结果格式、帧跟踪与诊断事件的字段
   - [界面对照场景](development/performance/scenarios.md)：`ui-smoke.mjs` 的参数与各绘制路径的对照

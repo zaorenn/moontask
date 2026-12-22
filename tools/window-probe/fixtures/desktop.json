@@ -4333,9 +4333,9 @@
         "pid": 16071,
         "ppid": 8844,
         "createTime": 1792249563495,
-        "name": "argus.exe",
-        "path": "C:\\Program Files\\App\\argus.exe",
-        "description": "Argus",
+        "name": "moontask.exe",
+        "path": "C:\\Program Files\\App\\moontask.exe",
+        "description": "MoonTask",
         "company": null,
         "icon": null,
         "cpu": 0.2865435123706998,
@@ -4791,7 +4791,7 @@
       { "pid": 14332, "handle": 459012, "title": "QQ" },
       { "pid": 14869, "handle": 524550, "title": "微信" },
       { "pid": 15612, "handle": 590086, "title": "Steam" },
-      { "pid": 16071, "handle": 655622, "title": "Argus" },
+      { "pid": 16071, "handle": 655622, "title": "MoonTask" },
       { "pid": 17962, "handle": 721158, "title": "Spotify" }
     ]
   },
@@ -11458,7 +11458,7 @@
   "aiAccess": {
     "listening": false,
     "failure": null,
-    "program": "C:\\Program Files\\Argus\\argus.exe",
+    "program": "C:\\Program Files\\MoonTask\\moontask.exe",
     "args": [
       "--mcp"
     ],

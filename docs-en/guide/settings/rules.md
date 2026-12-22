@@ -11,10 +11,10 @@ Each rule includes:
 - **Efficiency mode**: Keep efficiency mode, On, or Off.
 - **Enable switch**: Controls whether the rule is applied. Disabling a rule keeps its configuration saved.
 
-Saved rules apply immediately to matching running processes, and apply again whenever the program starts later. Rules run on a background thread and keep working while Argus is hidden in the tray; during slow requests, Argus retains the latest process list.
+Saved rules apply immediately to matching running processes, and apply again whenever the program starts later. Rules run on a background thread and keep working while MoonTask is hidden in the tray; during slow requests, MoonTask retains the latest process list.
 
-Rules match by executable filename. When multiple applications share the same host executable or different install paths contain an executable with the same name, Argus notes the broader scope of the rule.
+Rules match by executable filename. When multiple applications share the same host executable or different install paths contain an executable with the same name, MoonTask notes the broader scope of the rule.
 
-Beneath each rule, Argus reports how many processes succeeded, were denied access, or failed to apply; counts reset when rules are saved or when the permission source changes. Existing processes are rechecked after the privileged service is installed, stopped, or restarted.
+Beneath each rule, MoonTask reports how many processes succeeded, were denied access, or failed to apply; counts reset when rules are saved or when the permission source changes. Existing processes are rechecked after the privileged service is installed, stopped, or restarted.
 
-If a reply is lost after a request is sent, Argus does not repeat the operation automatically; check the service status and save the rules again to retry.
+If a reply is lost after a request is sent, MoonTask does not repeat the operation automatically; check the service status and save the rules again to retry.

@@ -2,7 +2,7 @@
 
 This page describes the settings in the **Updates** section on the Settings page, how new versions are announced and installed, post-update release notes, the Star reminder, and how data is handled when upgrading from older versions.
 
-Argus retrieves new versions from GitHub Releases. The Automatic download source also supports the official manifest at `update.argustask.com` and versioned installers at `dl.argustask.com`.
+MoonTask retrieves new versions from GitHub Releases. No other server is asked, unless you name a proxy of your own.
 
 This section contains the following settings:
 
@@ -10,9 +10,8 @@ This section contains the following settings:
 - **Notify me when an update is available**: On by default. Shows a Windows notification once per version while the window is hidden in the tray or not in front; when off, notices appear only in the bottom-right corner while the window is visible.
 - **Show what's new after updating**: On by default. Displays the new version's release notes once when the window first opens after an update; when off, shows only a notice in the bottom-right corner. **See this version's changes** on the same row reopens the current version's release notes anytime.
 - **Update channel**: **Stable** (default) receives stable releases only. **Beta** also receives pre-releases such as `1.2.0-beta.1`. After switching back from Beta to Stable, the next update occurs only once a stable release is newer than the installed version.
-- **Download source**: **Automatic** (default, trying GitHub, the official Argus mirror, and GitHub proxies in order), **GitHub only**, or **GitHub proxy only**.
-- **GitHub proxy**: Defaults to `gh-proxy.com`, with `gh-proxy.org` and `ghfast.top` also built in, or a custom proxy prefix placed before GitHub URLs (must use `https`).
-- **Star reminder**: On by default. Shows a card in the bottom-right corner of the window at most once a day inviting you to star Argus on GitHub.
+- **Download source**: **GitHub only** (default), or **GitHub proxy only** with an address of your own placed before GitHub URLs (it must use `https`).
+- **Star reminder**: On by default. Shows a card in the bottom-right corner of the window at most once a day inviting you to star MoonTask on GitHub.
 
 ## Build types
 
@@ -25,15 +24,15 @@ The installed version supports in-app updates, including instances opened via ad
 > [!NOTE]
 > Third-party GitHub proxies can see this PC's IP address and the files it requests.
 
-Argus verifies the installer signature and the version number bound to it, installing only packages that pass verification and are newer than the current version. Release notes must also pass signature and version verification before being displayed.
+MoonTask verifies the installer signature and the version number bound to it, installing only packages that pass verification and are newer than the current version. Release notes must also pass signature and version verification before being displayed.
 
 Starting with 0.8.0, installers and release notes carry an ML-DSA-65 post-quantum signature alongside the Minisign (Ed25519) signature. Version 0.8.0 verifies the post-quantum signature and writes the result to the diagnostic log, while installation eligibility still depends on the Minisign signature and version number.
 
 ## Update notifications
 
-When a new version is found, Argus downloads it in the background; once downloaded and signature-verified, it announces the update in the status bar, in the bottom-right corner or via a Windows notification, and in the system tray.
+When a new version is found, MoonTask downloads it in the background; once downloaded and signature-verified, it announces the update in the status bar, in the bottom-right corner or via a Windows notification, and in the system tray.
 
-On a subsequent check, if a previously downloaded version has been withdrawn, Argus removes its install entry. If a replacement version is published, Argus downloads it; if downloading fails, you can retry later.
+On a subsequent check, if a previously downloaded version has been withdrawn, MoonTask removes its install entry. If a replacement version is published, MoonTask downloads it; if downloading fails, you can retry later.
 
 ### Status bar version number
 
@@ -43,13 +42,13 @@ Right-click the badge and choose **Don't remind me about this version** to dismi
 
 ### Bottom-right toast and Windows notifications
 
-While the window is in front, a one-time notice in the bottom-right corner reads "Argus x.y.z is ready to install". While the window is hidden in the tray or not in front, Argus sends a Windows notification instead; clicking it shows the window and opens the update dialog.
+While the window is in front, a one-time notice in the bottom-right corner reads "MoonTask x.y.z is ready to install". While the window is hidden in the tray or not in front, MoonTask sends a Windows notification instead; clicking it shows the window and opens the update dialog.
 
-**Notify me when an update is available** can be toggled both here and in the **Stay up to date** step of the welcome guide. When off, notices appear in the bottom-right corner while the window is shown, or wait until the next time the window opens if Argus is in the tray. While the welcome guide is open, the notice waits until the guide closes.
+**Notify me when an update is available** can be toggled both here and in the **Stay up to date** step of the welcome guide. When off, notices appear in the bottom-right corner while the window is shown, or wait until the next time the window opens if MoonTask is in the tray. While the welcome guide is open, the notice waits until the guide closes.
 
 Each version triggers a notice once, and choosing **Don't remind me about this version** suppresses it; the update dialog never pops up automatically at startup.
 
-Notifications are sent through Argus's tray icon with the Argus name and icon, and can be turned off individually under Windows **Settings → System → Notifications**; during Do not disturb, they go straight to the notification center. Once Argus exits, clicking an older notification left in the notification center does not reopen Argus.
+Notifications are sent through MoonTask's tray icon with the MoonTask name and icon, and can be turned off individually under Windows **Settings → System → Notifications**; during Do not disturb, they go straight to the notification center. Once MoonTask exits, clicking an older notification left in the notification center does not reopen MoonTask.
 
 ### System tray indicators
 
@@ -71,15 +70,15 @@ Release notes are shown in the active display language. When a translation is un
 
 ## Installing updates
 
-Click **Restart and update** to start installation; administrator permission is required. Argus exits during installation while the installer displays only a progress bar, then automatically restarts Argus as a standard user on the same page. Updates started from a tray-hidden state keep Argus in the tray after restarting. Declining the administrator prompt cancels installation, and the update remains available to install later.
+Click **Restart and update** to start installation; administrator permission is required. MoonTask exits during installation while the installer displays only a progress bar, then automatically restarts MoonTask as a standard user on the same page. Updates started from a tray-hidden state keep MoonTask in the tray after restarting. Declining the administrator prompt cancels installation, and the update remains available to install later.
 
-When the privileged service is installed, the installer updates the service within the same administrator authorization. When Task Manager replacement is enabled, replacement stays active and its UI and launcher are updated to the new version as well. If the installer cannot update the service, Argus asks whether to update it on the first launch after upgrading; see [Permissions](permissions.md).
+When the privileged service is installed, the installer updates the service within the same administrator authorization. When Task Manager replacement is enabled, replacement stays active and its UI and launcher are updated to the new version as well. If the installer cannot update the service, MoonTask asks whether to update it on the first launch after upgrading; see [Permissions](permissions.md).
 
-Installers are cached in `%LOCALAPPDATA%\dev.argus.taskmanager\updates`. On restart, Argus validates the cache so ready updates can be installed directly. The signature is verified again before installation, redownloading if the file was modified or deleted, and the cache is cleared after installation completes.
+Installers are cached in `%LOCALAPPDATA%\dev.argus.taskmanager\updates`. On restart, MoonTask validates the cache so ready updates can be installed directly. The signature is verified again before installation, redownloading if the file was modified or deleted, and the cache is cleared after installation completes.
 
 The installer file stays open across signature verification and launch. Setup launches from the installer's real path, so caching through a directory junction (such as after relocating AppData) works normally. If the resolved path contains a link, mount point, or other reparse point, Setup refuses to launch and explains why.
 
-If another program holds the Argus executable open, the installer displays the locking process, error code, and diagnostic log path. Close the blocking program and click **Retry** to continue, or click **Cancel** to exit Setup and keep the older version.
+If another program holds the MoonTask executable open, the installer displays the locking process, error code, and diagnostic log path. Close the blocking program and click **Retry** to continue, or click **Cancel** to exit Setup and keep the older version.
 
 If a game or security software keeps the file locked, exit that program normally or save your work and restart the PC before installing.
 
@@ -87,7 +86,7 @@ The installer diagnostic log is written to the installing account's temporary di
 
 ## Post-update release notes
 
-When the window first opens after an update, Argus displays the previous and new version numbers along with all changes in between. Tray launches, the welcome guide, and Task Manager replacement launches defer the dialog until an appropriate moment. When **Show what's new after updating** is off, a brief toast in the bottom-right corner appears instead.
+When the window first opens after an update, MoonTask displays the previous and new version numbers along with all changes in between. Tray launches, the welcome guide, and Task Manager replacement launches defer the dialog until an appropriate moment. When **Show what's new after updating** is off, a brief toast in the bottom-right corner appears instead.
 
 To read the notes again anytime, click **See this version's changes**, **What's new** on the About page, or the version number at the left end of the status bar.
 
@@ -98,11 +97,11 @@ The **Star reminder** card appears about 5 seconds after the window is shown and
 If a dialog is open, the card waits until the dialog closes. The card is skipped for the current run in the following situations:
 
 - The welcome guide opened, or the [portable version notice](../README.md#portable-version-notice) was shown.
-- Argus was launched via Task Manager replacement, such as pressing Ctrl+Shift+Esc; that day's reminder waits for a later normal launch.
+- MoonTask was launched via Task Manager replacement, such as pressing Ctrl+Shift+Esc; that day's reminder waits for a later normal launch.
 
 Actions on the card:
 
-- **Star on GitHub** opens the Argus repository in the browser and turns off **Star reminder**.
+- **Star on GitHub** opens the MoonTask repository in the browser and turns off **Star reminder**.
 - **Don't remind me** turns off **Star reminder** and shows a toast in the bottom-right corner noting it can be re-enabled in Settings, with an **Open Settings** button jumping straight to this setting.
 - The close button in the top-right corner dismisses the card for the rest of the day only.
 
@@ -110,6 +109,6 @@ Actions on the card:
 
 When upgrading from v0.5.0 and later, app settings, interface preferences, and logs are preserved. History files written by v0.6.0 and later remain viewable.
 
-History files written by v0.5.0 cannot be viewed, and continuing to record on the same day after upgrading overwrites that day's older file. To keep those files, exit Argus and back up the history folder before upgrading.
+History files written by v0.5.0 cannot be viewed, and continuing to record on the same day after upgrading overwrites that day's older file. To keep those files, exit MoonTask and back up the history folder before upgrading.
 
 When upgrading from v0.5.0 or earlier, the History page starts with the default last 5 minutes instead of keeping the previously saved time range. For implementation details, see [Native host](../../architecture/host.md).

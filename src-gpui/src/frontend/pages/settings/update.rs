@@ -15,8 +15,7 @@ const CHANNELS: [(UpdateChannel, &str); 2] = [
 ];
 
 /// The routes on offer, each with the text that names it.
-const ROUTES: [(UpdateRoute, &str); 3] = [
-    (UpdateRoute::Auto, "settings.update.route.auto"),
+const ROUTES: [(UpdateRoute, &str); 2] = [
     (UpdateRoute::Direct, "settings.update.route.direct"),
     (UpdateRoute::Proxy, "settings.update.route.proxy"),
 ];
@@ -389,7 +388,8 @@ impl Desktop {
             "update-route",
             label("settings.update.route.label"),
             ROUTES.iter().map(|(_, key)| label(key)).collect(),
-            ROUTES.iter().position(|(known, _)| *known == route),
+            // The automatic route of an older version is GitHub alone now.
+            Some(usize::from(route == UpdateRoute::Proxy)),
             false,
             |this, index, window, cx| {
                 this.save_update(UpdateChange::Route(ROUTES[index].0), window, cx)
@@ -403,66 +403,9 @@ impl Desktop {
             "settings.update.route.desc",
             vec![route_select],
         ));
-        if route != UpdateRoute::Direct {
+        if route == UpdateRoute::Proxy {
             let proxy = self.held.settings.update_proxy.clone();
-            let presets = crate::updater::PROXY_PRESETS;
-            let custom = self.overlay.proxy_draft.is_some() || !presets.contains(&proxy.as_str());
-            let mut options = presets
-                .iter()
-                .map(|preset| {
-                    url::Url::parse(preset)
-                        .ok()
-                        .and_then(|u| u.host_str().map(str::to_owned))
-                        .unwrap_or_else(|| (*preset).to_owned())
-                })
-                .collect::<Vec<_>>();
-            options.push(label("settings.update.proxy.custom"));
-            let selected = if custom {
-                presets.len()
-            } else {
-                presets.iter().position(|p| *p == proxy).unwrap_or(0)
-            };
-            let proxy_select = self.select(
-                "update-proxy",
-                label("settings.update.proxy.label"),
-                options,
-                Some(selected),
-                false,
-                move |this, index, window, cx| {
-                    if index >= presets.len() {
-                        let current = this.held.settings.update_proxy.clone();
-                        let draft = if presets.contains(&current.as_str()) {
-                            "https://".to_owned()
-                        } else {
-                            current
-                        };
-                        this.overlay.inputs.remove("proxyDraft");
-                        this.overlay.proxy_draft = Some(draft);
-                    } else {
-                        this.overlay.proxy_draft = None;
-                        this.overlay.inputs.remove("proxyDraft");
-                        this.save_update(
-                            UpdateChange::Proxy(presets[index].to_owned()),
-                            window,
-                            cx,
-                        );
-                    }
-                    cx.notify();
-                },
-                cx,
-            );
-            cards.push(self.setting_text(
-                "updateProxy",
-                "TransferIcon",
-                "settings.update.proxy.label",
-                if route == UpdateRoute::Auto {
-                    "settings.update.proxy.fallback"
-                } else {
-                    "settings.update.proxy.only"
-                },
-                vec![proxy_select],
-            ));
-            if custom {
+            {
                 let initial = self
                     .overlay
                     .proxy_draft

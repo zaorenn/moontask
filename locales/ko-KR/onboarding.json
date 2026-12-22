@@ -60,11 +60,6 @@
     "stable": "안정 버전",
     "beta": "베타 버전",
     "betaHint": "베타 채널에서는 정식 출시 전 버전도 받을 수 있습니다. 새 기능을 먼저 써 볼 수 있지만 안정성이 떨어질 수 있습니다.",
-    "route": "다운로드 경로",
-    "routeAuto": "자동",
-    "routeDirect": "GitHub만 사용",
-    "routeProxy": "GitHub 프록시만 사용",
-    "proxyNotice": "GitHub 프록시는 제3자가 운영하며, 이 PC의 IP 주소와 다운로드한 파일을 확인할 수 있습니다. 설치 프로그램은 서명과 버전 검사를 통과해야 합니다.",
     "unavailable": "이 버전은 앱 내 업데이트를 지원하지 않습니다."
   },
   "privilege": {

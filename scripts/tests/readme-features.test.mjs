@@ -27,15 +27,3 @@ test("every demo draws in every README language from the locale strings, within 
       }
   }
 });
-
-test("each README shows the demos of its own language, and the files exist", () => {
-  const files = { "zh-CN": "README.md", "zh-TW": "readme/README.zh-TW.md", en: "readme/README.en.md", es: "readme/README.es.md", de: "readme/README.de.md", ja: "readme/README.ja.md", ko: "readme/README.ko.md", fr: "readme/README.fr.md", ru: "readme/README.ru.md", tr: "readme/README.tr.md", "pt-BR": "readme/README.pt-BR.md" };
-  for (const { lang } of languages) {
-    const text = readFileSync(files[lang], "utf8");
-    for (const id of demos)
-      for (const theme of themes) {
-        assert.ok(text.includes(demoPath(id, lang, theme)), `${files[lang]} lacks ${demoPath(id, lang, theme)}`);
-        assert.ok(existsSync(demoPath(id, lang, theme)), `${demoPath(id, lang, theme)} is missing: run node scripts/readme-features.mjs`);
-      }
-  }
-});

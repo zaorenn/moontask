@@ -357,10 +357,6 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
             commands::open_sensor_driver_page()?;
             Ok(AppReply::Unit)
         }
-        AppCommand::OpenHomepage => {
-            commands::open_homepage()?;
-            Ok(AppReply::Unit)
-        }
         AppCommand::OpenRepository => {
             commands::open_repository()?;
             Ok(AppReply::Unit)
@@ -379,14 +375,6 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         }
         AppCommand::OpenLatestRelease => {
             commands::open_latest_release()?;
-            Ok(AppReply::Unit)
-        }
-        AppCommand::OpenCommunity => {
-            commands::open_community()?;
-            Ok(AppReply::Unit)
-        }
-        AppCommand::OpenChannel => {
-            commands::open_channel()?;
             Ok(AppReply::Unit)
         }
         AppCommand::OpenLogDir => {

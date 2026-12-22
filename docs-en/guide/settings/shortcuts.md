@@ -1,14 +1,14 @@
 # Keyboard shortcuts
 
-This page describes the **Keyboard shortcuts** section on the Settings page: the global shortcut to show or hide Argus, and the full shortcut reference. For measurements and trade-offs behind global shortcuts, see [Global shortcut](../../design/hotkey.md).
+This page describes the **Keyboard shortcuts** section on the Settings page: the global shortcut to show or hide MoonTask, and the full shortcut reference. For measurements and trade-offs behind global shortcuts, see [Global shortcut](../../design/hotkey.md).
 
 ## Global shortcut
 
-The global shortcut to show or hide Argus defaults to Ctrl+Alt+Esc and works in most programs.
+The global shortcut to show or hide MoonTask defaults to Ctrl+Alt+Esc and works in most programs.
 
 - The switch on the right disables the shortcut while keeping the current combination so turning it back on restores it.
 - **Restore default** resets the shortcut to Ctrl+Alt+Esc.
-- If the combination is already in use by another program, the card shows the reason and a **Retry** button below. Once the conflicting program exits, Argus also retries automatically the next time the window is shown.
+- If the combination is already in use by another program, the card shows the reason and a **Retry** button below. Once the conflicting program exits, MoonTask also retries automatically the next time the window is shown.
 
 Steps to change the combination:
 

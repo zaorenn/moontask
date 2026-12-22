@@ -60,11 +60,6 @@
     "stable": "Estável",
     "beta": "Beta",
     "betaHint": "O canal Beta também recebe pré-lançamentos, trazendo novidades antes, porém com estabilidade possivelmente menor.",
-    "route": "Origem do download",
-    "routeAuto": "Automática",
-    "routeDirect": "Somente GitHub",
-    "routeProxy": "Somente proxy do GitHub",
-    "proxyNotice": "Os proxies do GitHub são mantidos por terceiros, que podem ver o endereço IP deste computador e os arquivos baixados. Os instaladores precisam passar pelas verificações de assinatura e versão.",
     "unavailable": "Esta versão não suporta atualizações no aplicativo."
   },
   "privilege": {

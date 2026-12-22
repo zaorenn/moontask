@@ -4,7 +4,6 @@ use super::configuration;
 use crate::hotkey::HotkeyError;
 use crate::settings::{
     DesktopMonitorPatch, TaskbarMonitorPatch, Theme, TrayIcon, TrayPatch, UpdateChannel,
-    UpdateRoute,
 };
 use crate::updater::UpdatePhase;
 use argus_service::ServiceState;
@@ -753,8 +752,6 @@ impl Desktop {
             }
             "update" => {
                 let channel = settings.update_channel;
-                let routes = [UpdateRoute::Auto, UpdateRoute::Direct, UpdateRoute::Proxy];
-                let route = settings.update_route;
                 let disabled = self
                     .held
                     .updates
@@ -817,26 +814,6 @@ impl Desktop {
                             ),
                         ),
                     )
-                    .child(self.onboarding_row(
-                        label("onboarding.update.route"),
-                        None,
-                        self.select(
-                            "onboarding-route",
-                            label("onboarding.update.route"),
-                            vec![
-                                label("onboarding.update.routeAuto"),
-                                label("onboarding.update.routeDirect"),
-                                label("onboarding.update.routeProxy"),
-                            ],
-                            routes.iter().position(|r| *r == route),
-                            false,
-                            move |this, index, window, cx| {
-                                this.preference("updateRoute", json!(routes[index]), window, cx)
-                            },
-                            cx,
-                        ),
-                    ))
-                    .child(self.onboarding_note(label("onboarding.update.proxyNotice"), false))
                     .when_some(disabled, |d, status| {
                         d.child(
                             self.onboarding_note(

@@ -521,15 +521,8 @@
     "route": {
       "label": "다운로드 경로",
       "desc": "GitHub 프록시는 제3자가 운영하며, 이 PC의 IP 주소와 다운로드한 파일을 확인할 수 있습니다. 설치 프로그램은 서명과 버전 검사를 통과해야 합니다.",
-      "auto": "자동(GitHub → 공식 미러 → 프록시)",
       "direct": "GitHub만 사용",
       "proxy": "GitHub 프록시만 사용"
-    },
-    "proxy": {
-      "label": "GitHub 프록시",
-      "fallback": "GitHub와 공식 미러에 모두 연결할 수 없으면 이 프록시를 먼저 시도하고, 그다음 다른 기본 제공 프록시를 시도합니다.",
-      "only": "모든 업데이트 요청은 이 프록시를 거칩니다.",
-      "custom": "사용자 지정…"
     },
     "custom": {
       "title": "사용자 지정 프록시",
@@ -556,16 +549,10 @@
     "quit": "MoonTask 종료",
     "support": "프로젝트 및 지원",
     "links": {
-      "website": {
-        "title": "MoonTask 공식 웹 사이트",
-        "download": "다운로드",
-        "guide": "사용자 가이드",
-        "changelog": "업데이트 기록"
-      },
       "repository": {
         "title": "GitHub 저장소",
+        "guide": "사용자 가이드",
         "issues": "이슈",
-        "discussions": "토론",
         "releases": "릴리스"
       }
     },
@@ -573,20 +560,6 @@
       "title": "첫 실행 안내",
       "desc": "기본 설정과 사용 팁을 다시 확인합니다.",
       "open": "안내 열기"
-    },
-    "community": {
-      "title": "피드백 및 커뮤니티",
-      "desc": "QQ 그룹(번호: {group})에 참여해 문제를 제보하거나 기능을 제안하고, 다른 사용자와 사용 경험을 나눌 수 있습니다(중국어).",
-      "join": "QQ 그룹 참여",
-      "copy": "그룹 번호 복사",
-      "number": "그룹 번호"
-    },
-    "channel": {
-      "title": "Telegram 채널",
-      "desc": "Telegram 채널 ‘{channel}’에서 새 버전과 프로젝트 소식을 받아볼 수 있습니다.",
-      "join": "채널 참여",
-      "copy": "링크 복사",
-      "link": "채널 링크"
     },
     "license": {
       "title": "라이선스",

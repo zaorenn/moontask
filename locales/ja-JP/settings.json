@@ -527,15 +527,8 @@
     "route": {
       "label": "ダウンロード元",
       "desc": "GitHub プロキシは第三者が運営しており、この PC の IP アドレスとダウンロード対象のファイルを把握できます。インストーラーは署名とバージョン番号の検証に合格する必要があります。",
-      "auto": "自動（GitHub、公式ミラー、その後プロキシ）",
       "direct": "GitHubのみ",
       "proxy": "GitHub プロキシのみ"
-    },
-    "proxy": {
-      "label": "GitHub プロキシ",
-      "fallback": "GitHub と公式ミラーが利用できない場合、MoonTask はこのプロキシを試行し、次に他の組み込みプロキシを試行します。",
-      "only": "すべての更新リクエストはこのプロキシを経由します。",
-      "custom": "カスタム…"
     },
     "custom": {
       "title": "カスタムプロキシ",
@@ -562,16 +555,10 @@
     "quit": "MoonTask を終了",
     "support": "プロジェクトとサポート",
     "links": {
-      "website": {
-        "title": "MoonTask ウェブサイト",
-        "download": "ダウンロード",
-        "guide": "使い方",
-        "changelog": "更新履歴"
-      },
       "repository": {
         "title": "GitHub リポジトリ",
+        "guide": "使い方",
         "issues": "問題を報告",
-        "discussions": "ディスカッション",
         "releases": "リリース"
       }
     },
@@ -579,20 +566,6 @@
       "title": "初回設定ガイド",
       "desc": "重要な設定とヒントをもう一度確認してください。",
       "open": "ガイドを開く"
-    },
-    "community": {
-      "title": "フィードバックとコミュニティ",
-      "desc": "中国語の QQ グループ {group} に参加して、不具合の報告、機能の提案、利用者同士の交流ができます。",
-      "join": "QQ グループに参加",
-      "copy": "グループ番号をコピー",
-      "number": "グループ番号"
-    },
-    "channel": {
-      "title": "Telegram チャンネル",
-      "desc": "Telegram チャンネル {channel} に参加すると、新しいバージョンやプロジェクトの最新情報を受け取れます。",
-      "join": "チャンネルに参加",
-      "copy": "リンクをコピー",
-      "link": "チャンネルのリンク"
     },
     "license": {
       "title": "ライセンス",

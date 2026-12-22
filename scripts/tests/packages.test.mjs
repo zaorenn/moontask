@@ -197,31 +197,6 @@ test("Scoop manifest follows ScoopInstaller/Extras formatting, field order, and 
   assert(Array.isArray(parsed.notes) && parsed.notes.length >= 2);
 });
 
-test("release workflow, website release helper, and Scoop/WinGet contracts agree on asset names and SHA256SUMS.txt", async () => {
-  const names = expectedAssetNames("1.2.3");
-  const web = websiteFilenames("1.2.3", true);
-  assert.equal(names.installerX64, web.installer);
-  assert.equal(names.installerArm64, web.installerArm64);
-  assert.equal(names.portableX64, web.portable);
-  assert.equal(names.portableArm64, web.portableArm64);
-
-  const releaseWorkflow = await readFile(join(repoRoot, ".github/workflows/release.yml"), "utf8");
-  assert.match(releaseWorkflow, /Argus_\$\{VERSION\}_\$\{\{ matrix\.arch \}\}-setup\.exe/);
-  assert.match(releaseWorkflow, /Argus_\$\{VERSION\}_\$\{\{ matrix\.arch \}\}\.exe/);
-  assert.match(releaseWorkflow, /sha256sum -- \* > SHA256SUMS\.txt/);
-
-  // Verify Scoop's default $basename matching works against our SHA256SUMS.txt format.
-  const checksumText = sampleChecksums("1.2.3");
-  const parsed = parseChecksums(checksumText);
-  assert.equal(parsed.get("Argus_1.2.3_x64.exe"), sha("3"));
-  assert.equal(parsed.get("Argus_1.2.3_arm64.exe"), sha("4"));
-  for (const name of [names.portableX64, names.portableArm64]) {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const scoopRegex = new RegExp(`([a-fA-F0-9]{64})[ \\t]+.*${escaped}(?:\\s|$)`);
-    assert.match(checksumText, scoopRegex);
-  }
-});
-
 test("formatReleaseNotes cleans Markdown and bounds length to WinGet limit", () => {
   const longText = `${"- Item with **bold**, `code`, and [link](https://example.com).\n".repeat(400)}`;
   const formatted = formatReleaseNotes(longText);

@@ -1,18 +1,18 @@
 # AI access
 
-This page describes the **AI access** section on the Settings page: allowing local AI clients to query Argus read-only over MCP, adding Argus to a client (either by letting the AI client configure itself or manually), what data can and cannot be queried, and messages returned when a query cannot be answered.
+This page describes the **AI access** section on the Settings page: allowing local AI clients to query MoonTask read-only over MCP, adding MoonTask to a client (either by letting the AI client configure itself or manually), what data can and cannot be queried, and messages returned when a query cannot be answered.
 
 ## Switch and status
 
-**Allow AI clients** is off by default. When turned on, Argus creates a local named pipe accessible only to the current Windows user for AI clients to query; turning it off removes the pipe immediately. The pipe does not accept connections from other computers.
+**Allow AI clients** is off by default. When turned on, MoonTask creates a local named pipe accessible only to the current Windows user for AI clients to query; turning it off removes the pipe immediately. The pipe does not accept connections from other computers.
 
-AI clients can only read data—they cannot end processes or change services, startup items, or settings. Process and performance readings come from the latest sample, history tools query saved records, and service and startup tools read the current list on demand. Queries never trigger extra sampling in Argus.
+AI clients can only read data—they cannot end processes or change services, startup items, or settings. Process and performance readings come from the latest sample, history tools query saved records, and service and startup tools read the current list on demand. Queries never trigger extra sampling in MoonTask.
 
-The **Access status** card shows whether the switch is active, along with the time of the last query since Argus started and which client made it. If the pipe cannot be created, the card shows the error code; turn the switch off and on again to retry.
+The **Access status** card shows whether the switch is active, along with the time of the last query since MoonTask started and which client made it. If the pipe cannot be created, the card shows the error code; turn the switch off and on again to retry.
 
 ## Adding Argus to an AI client
 
-AI clients launch `argus.exe --mcp` over stdio. That process shows no window, requests no administrator permissions, communicates with the client over standard input and output, and queries the running Argus instance. Argus must stay running during queries and can remain in the system tray.
+AI clients launch `argus.exe --mcp` over stdio. That process shows no window, requests no administrator permissions, communicates with the client over standard input and output, and queries the running MoonTask instance. MoonTask must stay running during queries and can remain in the system tray.
 
 For AI clients that can run commands or edit files (such as coding assistants), let the client configure itself:
 
@@ -20,7 +20,7 @@ For AI clients that can run commands or edit files (such as coding assistants), 
 2. Click **Copy instruction** on the **Let the AI client set it up** card and send it to the AI client. The instruction specifies the server name `argus`, stdio transport, program path, and arguments, asking the client to update its own MCP configuration.
 3. Reload MCP servers according to the client's instructions.
 
-If the client cannot edit its own configuration, add Argus manually:
+If the client cannot edit its own configuration, add MoonTask manually:
 
 1. In the **AI access** section on the Settings page, turn on **Allow AI clients**.
 2. Click **Copy configuration** on the **Client setup** card and merge the snippet into the AI client's MCP configuration file. If the client asks for a command only, click **Copy command**.
@@ -39,7 +39,7 @@ The copied configuration looks like the example below; use the exact program pat
 }
 ```
 
-For the portable version, the path points to the executable's current location; copy the configuration again if you move the program. When running as administrator, the configuration points to the source executable recorded during authorization; when opened through [Task Manager replacement](task-manager.md), it points to the main executable registered by the installer. In both cases, Argus falls back to the current executable path only if the recorded target cannot be found.
+For the portable version, the path points to the executable's current location; copy the configuration again if you move the program. When running as administrator, the configuration points to the source executable recorded during authorization; when opened through [Task Manager replacement](task-manager.md), it points to the main executable registered by the installer. In both cases, MoonTask falls back to the current executable path only if the recorded target cannot be found.
 
 ## What can be queried
 
@@ -60,7 +60,7 @@ AI clients can call the following tools:
 
 History tools read the records stored under [Data and history](data.md). Even after turning off **Record history**, previously saved records remain queryable.
 
-When Argus runs as administrator, responses include data readable with those permissions, such as scheduled tasks hidden from standard users.
+When MoonTask runs as administrator, responses include data readable with those permissions, such as scheduled tasks hidden from standard users.
 
 ## Data excluded from AI access
 
@@ -76,13 +76,13 @@ Paths replace the current user's folders with environment variables, such as `%L
 
 ## Messages when queries fail
 
-When `argus.exe --mcp` cannot obtain a response from Argus, it returns one of the following English messages to the AI client:
+When `argus.exe --mcp` cannot obtain a response from MoonTask, it returns one of the following English messages to the AI client:
 
 | Message | Cause | Action |
 | --- | --- | --- |
-| `Argus is not running.` | Argus is not running | Launch Argus |
-| `AI access is turned off in Argus.` | **Allow AI clients** is off | Turn it on in Settings |
-| `Argus is busy answering another request.` | Argus is currently answering another client | Retry shortly |
-| `Argus did not answer: it answers only programs of the same Windows user that are not sandboxed.` | The AI client is running as a different Windows user, or inside a sandbox or low-integrity level | Launch the AI client outside the sandbox under the same Windows account as Argus |
-| `Argus answered in a form this program cannot read.` | After an update, the running Argus instance and `argus.exe` are different versions | Restart Argus |
-| `Argus has not taken its first sample yet.` | Argus has just started | Retry shortly |
+| `MoonTask is not running.` | MoonTask is not running | Launch MoonTask |
+| `AI access is turned off in MoonTask.` | **Allow AI clients** is off | Turn it on in Settings |
+| `MoonTask is busy answering another request.` | MoonTask is currently answering another client | Retry shortly |
+| `MoonTask did not answer: it answers only programs of the same Windows user that are not sandboxed.` | The AI client is running as a different Windows user, or inside a sandbox or low-integrity level | Launch the AI client outside the sandbox under the same Windows account as MoonTask |
+| `MoonTask answered in a form this program cannot read.` | After an update, the running MoonTask instance and `argus.exe` are different versions | Restart MoonTask |
+| `MoonTask has not taken its first sample yet.` | MoonTask has just started | Retry shortly |

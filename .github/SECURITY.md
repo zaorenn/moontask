@@ -8,12 +8,11 @@
 
 安全漏洞可通过以下任一渠道私下报告。
 
-- [GitHub 私密漏洞报告](https://github.com/Ray-lea/Argus/security/advisories/new)
-- [security@argustask.com](mailto:security@argustask.com)
+- [GitHub 私密漏洞报告](https://github.com/zaorenn/moontask/security/advisories/new)
 
 报告请尽量包含以下信息。
 
-- 受影响的 Argus 版本与 Windows 版本（`winver` 显示的版本号）；
+- 受影响的 MoonTask 版本与 Windows 版本（`winver` 显示的版本号）；
 - 攻击者需要具备的条件，例如本机标准用户、另一个 Windows 账户、低完整性级别进程；
 - 复现步骤或概念验证代码；
 - 可能造成的影响。

@@ -1,6 +1,6 @@
 # Comparison with Windows Task Manager
 
-This page compares Argus with the built-in Windows Task Manager, covering shared features, responsiveness, functional differences, and when each tool is the better fit.
+This page compares MoonTask with the built-in Windows Task Manager, covering shared features, responsiveness, functional differences, and when each tool is the better fit.
 
 ## Shared features
 
@@ -12,13 +12,13 @@ Both tools provide the core capabilities needed for everyday process management 
 - Set process priority, turn on efficiency mode, and create memory dump files.
 - Run new tasks and restart Windows Explorer.
 
-Equivalent actions in Argus behave consistently with Windows Task Manager. For example, efficiency mode likewise schedules processes onto efficiency cores and lowers priority, and startup app toggles share the same underlying state as Windows Task Manager.
+Equivalent actions in MoonTask behave consistently with Windows Task Manager. For example, efficiency mode likewise schedules processes onto efficiency cores and lowers priority, and startup app toggles share the same underlying state as Windows Task Manager.
 
 ## Responsiveness
 
-For the same operations, Argus responds significantly faster than Windows Task Manager. The table below shows the median time from the mouse click (for a cold start, from launching the program) until the window shows the complete target view, measured on an idle PC and on a busy PC:
+For the same operations, MoonTask responds significantly faster than Windows Task Manager. The table below shows the median time from the mouse click (for a cold start, from launching the program) until the window shows the complete target view, measured on an idle PC and on a busy PC:
 
-| Operation | Idle PC: Argus | Idle PC: Task Manager | Busy PC: Argus | Busy PC: Task Manager |
+| Operation | Idle PC: MoonTask | Idle PC: Task Manager | Busy PC: MoonTask | Busy PC: Task Manager |
 | --- | --- | --- | --- | --- |
 | Processes → CPU performance | 30 ms | 204 ms | 70 ms | 604 ms |
 | CPU performance → Processes | 33 ms | 236 ms | 88 ms | 441 ms |
@@ -30,17 +30,17 @@ For the same operations, Argus responds significantly faster than Windows Task M
 | Start again while running | 192 ms | 616 ms | 339 ms | 1332 ms |
 | Restore from minimized | 177 ms | 253 ms | 117 ms | 1246 ms |
 
-Switching pages, sorting and selecting another row take Argus no more than 90 ms on either PC; on the idle PC Windows Task Manager needs 127–871 ms, 4 to 17 times as long. On the busy PC, sorting and selecting another row in Windows Task Manager take 2.5–4.9 seconds while Argus stays under 100 ms. Cold starts are 4 to 6 times faster; restoring from minimized on the idle PC is close between the two.
+Switching pages, sorting and selecting another row take MoonTask no more than 90 ms on either PC; on the idle PC Windows Task Manager needs 127–871 ms, 4 to 17 times as long. On the busy PC, sorting and selecting another row in Windows Task Manager take 2.5–4.9 seconds while MoonTask stays under 100 ms. Cold starts are 4 to 6 times faster; restoring from minimized on the idle PC is close between the two.
 
 The idle PC is an AMD Ryzen 9 9950X desktop (3840×2160, 150% scaling, 165 Hz) with about 12% CPU in use during the runs; the busy PC is an Intel Core i5-13500HX laptop (3200×1800, 125% scaling, 100 Hz) that kept running its usual programs, with about 76% CPU in use.
 
-Both run Windows 11 26H2, the same Argus release build (0.8.0+1736) and their own Windows Task Manager, both programs as administrator, with a 1240×800 DIP client area and the CPU performance page showing overall utilization. Page switches, launches and restores were measured 6 times each, sorting and row selection 12 times each. See [homepage benchmark data notes](../../website/src/data/README.md) for methodology and raw data.
+Both run Windows 11 26H2, the same MoonTask release build (0.8.0+1736) and their own Windows Task Manager, both programs as administrator, with a 1240×800 DIP client area and the CPU performance page showing overall utilization. Page switches, launches and restores were measured 6 times each, sorting and row selection 12 times each. See [homepage benchmark data notes](../../website/src/data/README.md) for methodology and raw data.
 
 ## Feature comparison
 
 The table below highlights differences in information and actions between the two tools:
 
-| Feature | Argus | Windows Task Manager |
+| Feature | MoonTask | Windows Task Manager |
 | --- | --- | --- |
 | Resource usage history | Keeps 30 days by default; inspect busiest processes at any past moment | Performance charts show only the last 60 seconds |
 | CPU temperature and power | Displayed; temperature requires kernel sensors, and so does power on some processors | Does not display CPU temperature |
@@ -61,7 +61,7 @@ See the [User guide](../guide/README.md) for how each feature works and [Hardwar
 
 Windows Task Manager comes built into Windows with no download required, making it convenient for quick one-off process checks or terminations on any PC.
 
-Argus is a better fit when you need to:
+MoonTask is a better fit when you need to:
 
 - Switch pages and sort frequently with faster response times.
 - Look back at which program consumed resources at a specific moment in the past.
@@ -72,6 +72,6 @@ Argus is a better fit when you need to:
 
 ## Replacing Windows Task Manager
 
-Argus can replace Windows Task Manager: once enabled, pressing Ctrl+Shift+Esc or choosing Task Manager from the taskbar menu opens Argus instead. Replacement requires the privileged service; see [Replace Task Manager](../guide/settings/task-manager.md) for how to enable and restore it.
+MoonTask can replace Windows Task Manager: once enabled, pressing Ctrl+Shift+Esc or choosing Task Manager from the taskbar menu opens MoonTask instead. Replacement requires the privileged service; see [Replace Task Manager](../guide/settings/task-manager.md) for how to enable and restore it.
 
 You can still open Windows Task Manager on demand while replacement is active, and restore it at any time. See [Task Manager replacement](../architecture/task-manager.md) for how replacement works and how uninstalling handles it.

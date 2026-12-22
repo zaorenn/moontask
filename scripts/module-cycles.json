@@ -3,6 +3,18 @@
   "crates/argus-service/src": [],
   "crates/argus-app/src": [],
   "crates/argus-view-logic/src": [],
-  "src-gpui/src": [],
+  "src-gpui/src": [
+    [
+      "app_command",
+      "commands",
+      "foolmoon_bridge",
+      "frontend",
+      "platform",
+      "shell",
+      "update_transport",
+      "updater",
+      "window_picker"
+    ]
+  ],
   "crates/argus-update-signature/src": []
 }

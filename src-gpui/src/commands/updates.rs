@@ -29,7 +29,11 @@ pub fn set_update_settings(
     route: UpdateRoute,
     proxy: String,
 ) -> Result<SettingsView, String> {
-    let proxy = updater::normalize_proxy(&proxy)?;
+    let proxy = if proxy.trim().is_empty() {
+        String::new()
+    } else {
+        updater::normalize_proxy(&proxy)?
+    };
     let store = app.settings();
     let previous = store.get().update_channel;
     store
@@ -57,20 +61,14 @@ pub fn open_sensor_driver_page() -> Result<(), String> {
     app_commands::open_sensor_driver_page(&HostShellPort(None))
 }
 
-/// Opens the same project homepage shown in Settings and the installer.
-pub fn open_homepage() -> Result<(), String> {
-    app_commands::open_homepage(&HostShellPort(None))
-}
-
 /// Opens the source repository, where releases and issues are too.
 pub fn open_repository() -> Result<(), String> {
     app_commands::open_repository(&HostShellPort(None), updater::REPO)
 }
 
-/// Opens the website's download page in the interface language: where a
-/// portable copy is sent for the installer.
+/// Opens the newest release: where a portable copy is sent for the installer.
 pub fn open_download_page() -> Result<(), String> {
-    app_commands::open_download_page(&HostShellPort(None))
+    app_commands::open_latest_release(&HostShellPort(None), updater::REPO)
 }
 
 /// Opens one of the project's pages named by `argus_app::commands::project_page`.
@@ -82,21 +80,10 @@ pub fn open_project_page(page: String) -> Result<(), String> {
 /// language where the guide has it.
 pub fn open_help(help: crate::help::Help) -> Result<(), String> {
     use argus_app::ports::ShellPort as _;
-    HostShellPort(None).open_url(&help.url(app_commands::homepage(), argus_core::i18n::locale()))
+    HostShellPort(None).open_url(&help.url(updater::REPO, argus_core::i18n::locale()))
 }
 
 /// Opens the newest release on GitHub, with the installer among its files.
 pub fn open_latest_release() -> Result<(), String> {
     app_commands::open_latest_release(&HostShellPort(None), updater::REPO)
-}
-
-/// Opens the group invitation in the default browser, which hands it to QQ.
-pub fn open_community() -> Result<(), String> {
-    app_commands::open_community(&HostShellPort(None))
-}
-
-/// Opens the Telegram channel in the default browser, which offers to hand it
-/// to Telegram.
-pub fn open_channel() -> Result<(), String> {
-    app_commands::open_channel(&HostShellPort(None))
 }

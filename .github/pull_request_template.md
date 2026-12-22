@@ -108,4 +108,4 @@ See the contribution guide for validation scope and methods. Explain the coverag
 - [ ] 行为变化已同步相关文档及受影响的官网演示 / Behavior changes are reflected in the relevant documentation and affected website demo.
 - [ ] 依赖变化已更新 `THIRD-PARTY-NOTICES.txt` / Dependency changes include an updated `THIRD-PARTY-NOTICES.txt`.
 
-<!-- 填写与验证要求 / Description and validation guidance: https://github.com/Ray-lea/Argus/blob/main/.github/CONTRIBUTING.md -->
+<!-- 填写与验证要求 / Description and validation guidance: https://github.com/zaorenn/moontask/blob/main/.github/CONTRIBUTING.md -->

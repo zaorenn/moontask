@@ -754,47 +754,6 @@ test("all message templates interpolate day constants and end with the expected 
   }
 });
 
-test("workflows follow security rules, pin actions to 40-char SHAs, and wire nightly triage into summary", () => {
-  const triageWf = readFileSync(join(ROOT, ".github/workflows/issue-triage.yml"), "utf8");
-  const nightlyWf = readFileSync(join(ROOT, ".github/workflows/nightly.yml"), "utf8");
-
-  assert.match(triageWf, /^permissions:\s*\{\}$/m);
-  assert.equal(triageWf.includes("pull_request.head"), false, "issue-triage.yml must never reference pull_request.head");
-
-  // Extract `run:` lines/blocks and assert none reference untrusted body fields.
-  for (const forbidden of [
-    "github.event.comment.body",
-    "github.event.issue.body",
-    "github.event.pull_request.body",
-  ]) {
-    const runSection = triageWf.slice(triageWf.indexOf("steps:"));
-    assert.equal(runSection.includes(forbidden), false, `steps must not interpolate ${forbidden}`);
-  }
-
-  const triageUses = [...triageWf.matchAll(/\buses:\s*([^\s#]+)/g)].map((m) => m[1]);
-  assert.ok(triageUses.length >= 1);
-  for (const ref of triageUses) {
-    assert.match(ref, /@[0-9a-f]{40}$/, `unpinned action in issue-triage.yml: ${ref}`);
-  }
-
-  // `nightly.yml` has `triage:` job without `needs: changes`, pinned actions, and `summary` depends on `triage`.
-  assert.match(nightlyWf, /^  triage:\r?\n/m);
-  const triageJobBlock = /^  triage:\r?\n(?:    .*\r?\n)+/m.exec(nightlyWf)?.[0] ?? "";
-  assert.ok(triageJobBlock.includes("node scripts/issue-triage.mjs nightly"));
-  assert.ok(triageJobBlock.includes("discussions: write"));
-  assert.equal(/\bneeds:/.test(triageJobBlock), false, "nightly triage job must run every night regardless of changes");
-
-  const summaryNeeds = /^  summary:\r?\n(?:    .*\r?\n)*?    needs:\s*\[([^\]]+)\]/m.exec(nightlyWf)?.[1] ?? "";
-  const neededJobs = summaryNeeds.split(",").map((s) => s.trim());
-  assert.ok(neededJobs.includes("triage"), `summary.needs must include triage: ${summaryNeeds}`);
-
-  for (const [, ref] of nightlyWf.matchAll(/\buses:\s*([^\s#]+)/g)) {
-    if (!ref.startsWith("./")) {
-      assert.match(ref, /@[0-9a-f]{40}$/, `unpinned action in nightly.yml: ${ref}`);
-    }
-  }
-});
-
 test("issue templates add needs-triage and set issue types as specified", () => {
   const cases = [
     ["bug_report.yml", ["bug", "needs-triage"], "Bug"],

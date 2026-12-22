@@ -499,15 +499,8 @@
     "route": {
       "label": "下載線路",
       "desc": "加速 Proxy 由第三方提供，可得知本機的 IP 位址及所下載的檔案；安裝套件須通過簽章與版本號驗證。",
-      "auto": "自動（GitHub、官方鏡像、加速 Proxy）",
       "direct": "僅連線 GitHub",
       "proxy": "僅使用加速 Proxy"
-    },
-    "proxy": {
-      "label": "加速 Proxy",
-      "fallback": "GitHub 和官方鏡像均連線失敗時，依序嘗試此 Proxy 和其他內建 Proxy。",
-      "only": "所有更新請求均經由此 Proxy。",
-      "custom": "自訂…"
     },
     "custom": {
       "title": "自訂 Proxy",
@@ -534,16 +527,10 @@
     "quit": "結束 MoonTask",
     "support": "專案與支援",
     "links": {
-      "website": {
-        "title": "MoonTask 官網",
-        "download": "下載",
-        "guide": "使用指南",
-        "changelog": "更新記錄"
-      },
       "repository": {
         "title": "GitHub 存放庫",
+        "guide": "使用指南",
         "issues": "問題回報",
-        "discussions": "討論區",
         "releases": "發行版本"
       }
     },
@@ -551,20 +538,6 @@
       "title": "首次啟動導覽",
       "desc": "重新檢視常用設定與使用秘訣。",
       "open": "開啟導覽"
-    },
-    "community": {
-      "title": "交流與意見反應",
-      "desc": "加入 QQ 群 {group}，反映問題、提出建議或交流使用心得。",
-      "join": "加入 QQ 群",
-      "copy": "複製群號",
-      "number": "群號"
-    },
-    "channel": {
-      "title": "Telegram 頻道",
-      "desc": "加入 Telegram 頻道 {channel}，取得版本更新與專案動態。",
-      "join": "加入頻道",
-      "copy": "複製連結",
-      "link": "頻道連結"
     },
     "license": {
       "title": "授權條款",

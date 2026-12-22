@@ -2,12 +2,12 @@
 
 **简体中文** · [繁體中文](/.github/contributing/CONTRIBUTING.zh-TW.md) · [English](/.github/contributing/CONTRIBUTING.en.md) · [Español](/.github/contributing/CONTRIBUTING.es.md) · [Deutsch](/.github/contributing/CONTRIBUTING.de.md) · [日本語](/.github/contributing/CONTRIBUTING.ja.md) · [한국어](/.github/contributing/CONTRIBUTING.ko.md) · [Français](/.github/contributing/CONTRIBUTING.fr.md) · [Русский](/.github/contributing/CONTRIBUTING.ru.md) · [Türkçe](/.github/contributing/CONTRIBUTING.tr.md)
 
-感谢关注 Argus。提交问题和拉取请求之前，请先阅读本页。
+感谢关注 MoonTask。提交问题和拉取请求之前，请先阅读本页。
 
 ## 报告问题
 
-- Issue 模板分为缺陷报告、读数异常、功能建议和翻译问题；使用问题请在[讨论区](https://github.com/Ray-lea/Argus/discussions/categories/q-a)提问。每个 Issue 只写一个问题或需求。
-- 缺陷报告和读数异常需要诊断信息：在**关于**页单击**复制诊断信息**后粘贴，内容包括版本、运行状态、硬件与显示设置。旧版本没有此按钮或 Argus 无法启动时，请填写 Argus 完整版本、Windows 版本和安装方式。
+- Issue 模板分为缺陷报告、读数异常、功能建议和翻译问题；使用问题请在[讨论区](https://github.com/zaorenn/moontask/issues)提问。每个 Issue 只写一个问题或需求。
+- 缺陷报告和读数异常需要诊断信息：在**关于**页单击**复制诊断信息**后粘贴，内容包括版本、运行状态、硬件与显示设置。旧版本没有此按钮或 MoonTask 无法启动时，请填写 MoonTask 完整版本、Windows 版本和安装方式。
 - 缺陷报告和读数异常必须附上诊断日志，未提供日志的 Issue 将直接关闭。诊断日志位于**关于 → 打开日志文件夹**；无法启动时，可在文件资源管理器地址栏输入 `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics`。附上涵盖问题时间的日志，注明发生时间和时区。整机冻结或蓝屏请使用已有记录，不要为填写表单再次触发。
 - 安全漏洞请勿公开提交，按[安全策略](/.github/SECURITY.md)私下报告。
 

@@ -63,9 +63,9 @@ The context menu on both the Services and Startup pages includes **Delete**, whi
 
 Deletion behavior and requirements are as follows:
 
-- **Services**: If the service is still running, or if its executable lives in the Windows directory and may belong to Windows, the confirmation dialog shows an extra warning. Services that are still running or open in another program are marked for deletion and removed by Windows once stopped and released. Argus's own privileged service can only be uninstalled from Settings.
+- **Services**: If the service is still running, or if its executable lives in the Windows directory and may belong to Windows, the confirmation dialog shows an extra warning. Services that are still running or open in another program are marked for deletion and removed by Windows once stopped and released. MoonTask's own privileged service can only be uninstalled from Settings.
 - **Startup items**: Registry items delete the corresponding value, Startup folder files are moved to the Recycle Bin along with their enabled-state record, and scheduled tasks are removed from Task Scheduler; the target executables are left untouched. Packaged app startup tasks belong to their app and can only be disabled.
 
-Deleting a service requires the privileged service or running Argus as administrator. Deleting "All users" startup items or elevated, other-account, or SYSTEM scheduled tasks requires running Argus as administrator; some scheduled tasks restrict deletion even for administrators.
+Deleting a service requires the privileged service or running MoonTask as administrator. Deleting "All users" startup items or elevated, other-account, or SYSTEM scheduled tasks requires running MoonTask as administrator; some scheduled tasks restrict deletion even for administrators.
 
 If deletion fails, a notification explains why (such as insufficient permissions, item no longer exists, or incompatible privileged service version), and `argus.log` records the failing step and error code.

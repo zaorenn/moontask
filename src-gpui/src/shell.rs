@@ -293,7 +293,11 @@ fn supports_system_backdrop(build: Option<u32>) -> bool {
     build.is_some_and(|build| build >= 22621)
 }
 
+/// Whether the window is dark: as the FoolMoon look it follows, or else as chosen (or as Windows).
 pub fn dark(theme: Theme) -> bool {
+    if let Some(dark) = crate::foolmoon_bridge::look_dark() {
+        return dark;
+    }
     match theme {
         Theme::Dark => true,
         Theme::Light => false,

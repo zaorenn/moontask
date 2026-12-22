@@ -2,13 +2,13 @@
 
 [简体中文](../CONTRIBUTING.md) · [繁體中文](CONTRIBUTING.zh-TW.md) · [English](CONTRIBUTING.en.md) · [Español](CONTRIBUTING.es.md) · [Deutsch](CONTRIBUTING.de.md) · [日本語](CONTRIBUTING.ja.md) · [한국어](CONTRIBUTING.ko.md) · [Français](CONTRIBUTING.fr.md) · [Русский](CONTRIBUTING.ru.md) · **Türkçe**
 
-Argus'a gösterdiğiniz ilgi için teşekkür ederiz. Bir sorun bildirimi (issue) veya çekme isteği (pull request) açmadan önce lütfen bu kılavuzu okuyun.
+MoonTask'a gösterdiğiniz ilgi için teşekkür ederiz. Bir sorun bildirimi (issue) veya çekme isteği (pull request) açmadan önce lütfen bu kılavuzu okuyun.
 
 ## Sorun Bildirme
 
-- Issue şablonları hata raporları, hatalı okumalar, özellik istekleri ve çeviri sorunlarını kapsar; kullanım soruları için [Tartışmalar](https://github.com/Ray-lea/Argus/discussions/categories/q-a) bölümünü kullanın. Her issue içinde yalnızca tek bir soruna veya isteğe yer verin.
-- Hata raporları ve okuma anomalileri tanılama bilgisi gerektirir: **Hakkında** sayfasını açın, **Tanılama bilgilerini kopyala** düğmesine tıklayın ve sonucu (sürüm, çalışma durumu, donanım ve ekran ayarları) yapıştırın. Eski bir derlemede bu düğme yoksa veya Argus başlatılamıyorsa, tam Argus sürümünü, Windows sürümünü ve kurulum yöntemini belirtin.
-- Hata raporları ve okuma anomalileri mutlaka tanılama günlüklerini içermelidir; günlük içermeyen issue'lar doğrudan kapatılır. Günlükler **Hakkında → Günlük klasörünü aç** yolunda bulunur. Argus başlatılamıyorsa, Dosya Gezgini adres çubuğuna `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics` yazın. Olayı kapsayan günlükleri ekleyin ve saat ile saat dilimini belirtin. Sistem donmaları veya mavi ekranlar (BSOD) için, formu doldurmak amacıyla çökertmeyi yeniden tetiklemek yerine mevcut günlükleri ekleyin.
+- Issue şablonları hata raporları, hatalı okumalar, özellik istekleri ve çeviri sorunlarını kapsar; kullanım soruları için [Tartışmalar](https://github.com/zaorenn/moontask/issues) bölümünü kullanın. Her issue içinde yalnızca tek bir soruna veya isteğe yer verin.
+- Hata raporları ve okuma anomalileri tanılama bilgisi gerektirir: **Hakkında** sayfasını açın, **Tanılama bilgilerini kopyala** düğmesine tıklayın ve sonucu (sürüm, çalışma durumu, donanım ve ekran ayarları) yapıştırın. Eski bir derlemede bu düğme yoksa veya MoonTask başlatılamıyorsa, tam MoonTask sürümünü, Windows sürümünü ve kurulum yöntemini belirtin.
+- Hata raporları ve okuma anomalileri mutlaka tanılama günlüklerini içermelidir; günlük içermeyen issue'lar doğrudan kapatılır. Günlükler **Hakkında → Günlük klasörünü aç** yolunda bulunur. MoonTask başlatılamıyorsa, Dosya Gezgini adres çubuğuna `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics` yazın. Olayı kapsayan günlükleri ekleyin ve saat ile saat dilimini belirtin. Sistem donmaları veya mavi ekranlar (BSOD) için, formu doldurmak amacıyla çökertmeyi yeniden tetiklemek yerine mevcut günlükleri ekleyin.
 - Güvenlik açıklarını herkese açık şekilde paylaşmayın; bunları [güvenlik politikasına](../SECURITY.md) (Çince) göre gizli olarak bildirin.
 
 ## Çekme İstekleri (Pull Requests)

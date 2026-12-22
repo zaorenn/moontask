@@ -4,7 +4,7 @@ This page summarizes common errors and fixes when enabling the privileged servic
 
 ## Folder permissions
 
-The privileged service and administrator startup run executables in `C:\Program Files\Argus Privileged` (the service folder) as SYSTEM or as administrator. To prevent programs under other accounts from replacing those files, Argus checks `C:\Program Files`, the service folder, and the files inside before installing, updating, repairing, or starting; kernel sensors perform the same check on the PawnIO driver folder. If a check fails, Argus stops the operation, names the folder in the error message, and never modifies its permissions automatically.
+The privileged service and administrator startup run executables in `C:\Program Files\Argus Privileged` (the service folder) as SYSTEM or as administrator. To prevent programs under other accounts from replacing those files, MoonTask checks `C:\Program Files`, the service folder, and the files inside before installing, updating, repairing, or starting; kernel sensors perform the same check on the PawnIO driver folder. If a check fails, MoonTask stops the operation, names the folder in the error message, and never modifies its permissions automatically.
 
 These folders may be modified only by SYSTEM, Administrators, and TrustedInstaller, and must be owned by one of them. The default settings for each folder are listed below:
 
@@ -46,7 +46,7 @@ The check fails if the `icacls` output grants write permissions (`F`, `M`, `W`, 
 > [!CAUTION]
 > Modify only the folder named in the error: do not run `icacls /reset`, `icacls /t`, or `takeown /r`, and do not check the options in Properties to replace all child object permissions or owners. Those operations rewrite the permissions of every program inside and cannot be undone.
 
-If the error names `C:\Program Files`, run these commands in order. The first sets the owner to the Administrators group: while TrustedInstaller owns the folder, even administrators cannot change its permissions, and Argus accepts the Administrators group as the owner. The second disables inheritance and removes inherited entries, and the third restores the default read-only permissions for Users:
+If the error names `C:\Program Files`, run these commands in order. The first sets the owner to the Administrators group: while TrustedInstaller owns the folder, even administrators cannot change its permissions, and MoonTask accepts the Administrators group as the owner. The second disables inheritance and removes inherited entries, and the third restores the default read-only permissions for Users:
 
 ```powershell
 takeown /f "C:\Program Files" /a
@@ -61,7 +61,7 @@ icacls "C:\Program Files\Argus Privileged" /inheritance:r
 icacls "C:\Program Files\Argus Privileged" /remove:g "*S-1-5-32-545" /grant "*S-1-5-32-545:(OI)(CI)(RX)"
 ```
 
-If other accounts or groups still hold write permissions in the output (such as Authenticated Users, Everyone, or the current account), remove each one with the command below, replacing `<account or group>` with the name before the colon in `icacls` output. Run `icacls` again to confirm, then retry in Argus:
+If other accounts or groups still hold write permissions in the output (such as Authenticated Users, Everyone, or the current account), remove each one with the command below, replacing `<account or group>` with the name before the colon in `icacls` output. Run `icacls` again to confirm, then retry in MoonTask:
 
 ```powershell
 icacls "<folder>" /remove:g "<account or group>"
@@ -82,9 +82,9 @@ takeown /f "<folder>" /a
 
 ### The folder is a symbolic link or junction
 
-When the path named in the error is a symbolic link or directory junction, the actual files live elsewhere and Argus cannot verify their permissions, so the operation stops. This commonly occurs after moving folders to another drive with a disk-migration tool.
+When the path named in the error is a symbolic link or directory junction, the actual files live elsewhere and MoonTask cannot verify their permissions, so the operation stops. This commonly occurs after moving folders to another drive with a disk-migration tool.
 
-If the path is `C:\Program Files`, restore it using the original migration tool first. If the path is the service folder, run the following command to remove only the junction itself; the files at the migration target are kept. Then click **Repair service** in the **Privileged service** card (**Install and enable** if the service is not installed), and Argus recreates the service folder. If **Run as administrator** is on, also click **Repair authorization** in its card:
+If the path is `C:\Program Files`, restore it using the original migration tool first. If the path is the service folder, run the following command to remove only the junction itself; the files at the migration target are kept. Then click **Repair service** in the **Privileged service** card (**Install and enable** if the service is not installed), and MoonTask recreates the service folder. If **Run as administrator** is on, also click **Repair authorization** in its card:
 
 ```powershell
 cmd /c rmdir "C:\Program Files\Argus Privileged"
@@ -94,7 +94,7 @@ Do not pass `/s` to `rmdir`, and do not use `Remove-Item`: either may delete the
 
 ### The folder has no valid permissions
 
-The check fails if the folder has no permission list (granting every account full control) or contains entries Argus cannot evaluate, such as conditional access entries. Third-party permission managers or security tools typically write these settings.
+The check fails if the folder has no permission list (granting every account full control) or contains entries MoonTask cannot evaluate, such as conditional access entries. Third-party permission managers or security tools typically write these settings.
 
 Undo the change to this folder in that tool, or restore each entry in folder Properties under **Security → Advanced** according to the [default permissions](#folder-permissions). If the source cannot be identified, attach the `icacls` output and the [diagnostic log](README.md#logs) to a bug report.
 
@@ -118,7 +118,7 @@ The errors below appear in the **Privileged service** and **Run as administrator
 Windows may return "Access is denied" when installing, updating, or uninstalling the privileged service. Common causes include:
 
 - The Administrators group lost Modify permission on `C:\Program Files`, typically after changing that folder's permissions through another method. Normally, `icacls "C:\Program Files"` includes the line `BUILTIN\Administrators:(M)`.
-- Security software blocked writes to Program Files or service creation. Check the security software's block log and add Argus to its allowlist using [Allowlist paths](settings/task-manager.md#allowlist-paths).
+- Security software blocked writes to Program Files or service creation. Check the security software's block log and add MoonTask to its allowlist using [Allowlist paths](settings/task-manager.md#allowlist-paths).
 
 > [!WARNING]
 > The commands below modify only `C:\Program Files` itself; do not pass `/t` or `/r`.
@@ -136,14 +136,14 @@ icacls "C:\Program Files" /grant "*S-1-5-32-544:(M)"
 
 ### The administrator startup task cannot be created
 
-When Windows Task Scheduler cannot create the administrator startup task, **Run as administrator** remains off. A common cause is scheduled-task protection in security software such as 360: locate the blocked Argus action in the security software's block log, allow it, and retry. If no matching entry exists, attach the [diagnostic log](README.md#logs) to a bug report.
+When Windows Task Scheduler cannot create the administrator startup task, **Run as administrator** remains off. A common cause is scheduled-task protection in security software such as 360: locate the blocked MoonTask action in the security software's block log, allow it, and retry. If no matching entry exists, attach the [diagnostic log](README.md#logs) to a bug report.
 
 ### Administrator startup needs repair
 
-When **Run as administrator** is enabled but Argus did not start elevated, the **Run as administrator** card prompts for repair. Common situations include:
+When **Run as administrator** is enabled but MoonTask did not start elevated, the **Run as administrator** card prompts for repair. Common situations include:
 
-- After updating Argus, the administrator startup copy is still an older version: exit Argus, open the new executable, and click **Repair authorization**.
-- Automatic administrator startup did not complete and Argus is running with standard permissions: click **Repair authorization** and complete the Windows authorization prompt.
+- After updating MoonTask, the administrator startup copy is still an older version: exit MoonTask, open the new executable, and click **Repair authorization**.
+- Automatic administrator startup did not complete and MoonTask is running with standard permissions: click **Repair authorization** and complete the Windows authorization prompt.
 
 If repair reports a folder issue, follow [Folder permissions](#folder-permissions).
 
@@ -155,22 +155,22 @@ To switch it to the current account, click **Uninstall**, complete the administr
 
 ### A service with the same name is not from Argus
 
-Windows already has a service named `ArgusPrivileged`, but its service type, logon account, or executable path does not match a service installed by Argus—for example, its logon identity was changed in the **Services** console, or another tool rewrote its executable path. Argus does not update, uninstall, or overwrite such a service. Run the following command to inspect its configuration:
+Windows already has a service named `MoonTaskPrivileged`, but its service type, logon account, or executable path does not match a service installed by MoonTask—for example, its logon identity was changed in the **Services** console, or another tool rewrote its executable path. MoonTask does not update, uninstall, or overwrite such a service. Run the following command to inspect its configuration:
 
 ```powershell
-sc.exe qc ArgusPrivileged
+sc.exe qc MoonTaskPrivileged
 ```
 
-For a service installed by Argus, `TYPE` is `WIN32_OWN_PROCESS` and `SERVICE_START_NAME` is `LocalSystem`. `BINARY_PATH_NAME` points to `argus-service.exe` in the service folder with the `--argus-service` argument; if it points to another program, the service belongs to that software and must not be deleted.
+For a service installed by MoonTask, `TYPE` is `WIN32_OWN_PROCESS` and `SERVICE_START_NAME` is `LocalSystem`. `BINARY_PATH_NAME` points to `argus-service.exe` in the service folder with the `--argus-service` argument; if it points to another program, the service belongs to that software and must not be deleted.
 
 > [!CAUTION]
 > Confirm that the executable path is inside the service folder before deleting: a deleted service registration cannot be restored.
 
-If the executable path is inside the service folder, run the following commands to stop and delete the service registration, then click **Install and enable** in Argus. While the service is still running, Windows only marks it for deletion and it cannot be installed again; if the service is not running, the first command reports that the service has not been started, which can be ignored:
+If the executable path is inside the service folder, run the following commands to stop and delete the service registration, then click **Install and enable** in MoonTask. While the service is still running, Windows only marks it for deletion and it cannot be installed again; if the service is not running, the first command reports that the service has not been started, which can be ignored:
 
 ```powershell
-sc.exe stop ArgusPrivileged
-sc.exe delete ArgusPrivileged
+sc.exe stop MoonTaskPrivileged
+sc.exe delete MoonTaskPrivileged
 ```
 
 ## Errors covered on other pages

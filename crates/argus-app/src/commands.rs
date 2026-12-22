@@ -30,7 +30,7 @@ use argus_core::startup;
 use argus_core::startup::StartupItem;
 use argus_core::{ProcessBirthMs, os_message, tr};
 
-use crate::config::{BuildKind, manifest};
+use crate::config::BuildKind;
 use crate::explorer::{self, RestartError};
 use crate::ports::{
     GraphicsPort, KernelSensorError, PrivilegeRouter, PrivilegedOperation, PrivilegedReply,
@@ -1344,53 +1344,16 @@ pub fn quit(shell: &dyn ShellPort) {
 
 // ---- Web links & folders --------------------------------------------------------
 
-/// The website's page at `path` in the language `locale`: Simplified Chinese
-/// at the root and every other language in its own folder.
-pub fn website_page(homepage: &str, locale: Locale, path: &str) -> String {
-    let folder = match locale {
-        Locale::ZhCn => "",
-        Locale::ZhTw => "/zh-TW",
-        Locale::EnUs => "/en",
-        Locale::EsEs => "/es",
-        Locale::DeDe => "/de",
-        Locale::JaJp => "/ja",
-        Locale::KoKr => "/ko",
-        Locale::FrFr => "/fr",
-        Locale::RuRu => "/ru",
-        Locale::TrTr => "/tr",
-        Locale::UkUa => "/uk",
-        Locale::PtBr | Locale::HeIl | Locale::ArSa => "/en",
-    };
-    format!("{}{folder}{path}", homepage.trim_end_matches('/'))
-}
-
-pub fn homepage() -> &'static str {
-    manifest()["homepage"].as_str().expect("project homepage")
-}
-
-/// The address of one of the pages the About page's link cards lead to, by
+/// The address of one of the pages the About page's link card leads to, by
 /// the name the interface gives it; `None` for any other name, so the
-/// interface can only open these.
-pub fn project_page(
-    homepage: &str,
-    repository: &str,
-    locale: Locale,
-    page: &str,
-) -> Option<String> {
+/// interface can only open these. All of them are in our own repository.
+pub fn project_page(repository: &str, page: &str) -> Option<String> {
     Some(match page {
-        "download" => website_page(homepage, locale, "/download/"),
-        "changelog" => website_page(homepage, locale, "/changelog/"),
-        // The guide is written in Simplified Chinese alone; the website's
-        // own navigation links it from every language.
-        "guide" => format!("{}/docs/guide/", homepage.trim_end_matches('/')),
-        "aiAccess" => format!(
-            "{}/docs/guide/settings/ai-access/",
-            homepage.trim_end_matches('/')
-        ),
-        // The issue forms, with the questions forum and the guide among them.
-        "issues" => format!("{repository}/issues/new/choose"),
-        "discussions" => format!("{repository}/discussions"),
-        "releases" => format!("{repository}/releases"),
+        "download" => format!("{repository}/releases/latest"),
+        "changelog" | "releases" => format!("{repository}/releases"),
+        "guide" => format!("{repository}/blob/main/docs-en/guide/README.md"),
+        "aiAccess" => format!("{repository}/blob/main/docs-en/guide/settings/ai-access.md"),
+        "issues" => format!("{repository}/issues"),
         _ => return None,
     })
 }
@@ -1399,20 +1362,8 @@ pub fn open_sensor_driver_page(shell: &dyn ShellPort) -> Result<(), String> {
     shell.open_url("https://pawnio.eu/")
 }
 
-pub fn open_homepage(shell: &dyn ShellPort) -> Result<(), String> {
-    shell.open_url(homepage())
-}
-
 pub fn open_repository(shell: &dyn ShellPort, repository: &str) -> Result<(), String> {
     shell.open_url(repository)
-}
-
-pub fn open_download_page(shell: &dyn ShellPort) -> Result<(), String> {
-    shell.open_url(&website_page(
-        homepage(),
-        argus_core::i18n::locale(),
-        "/download/",
-    ))
 }
 
 pub fn open_project_page(
@@ -1420,29 +1371,13 @@ pub fn open_project_page(
     repository: &str,
     page: String,
 ) -> Result<(), String> {
-    let url = project_page(homepage(), repository, argus_core::i18n::locale(), &page)
-        .ok_or_else(|| format!("unknown project page {page}"))?;
+    let url =
+        project_page(repository, &page).ok_or_else(|| format!("unknown project page {page}"))?;
     shell.open_url(&url)
 }
 
 pub fn open_latest_release(shell: &dyn ShellPort, repository: &str) -> Result<(), String> {
     shell.open_url(&format!("{repository}/releases/latest"))
-}
-
-pub fn open_community(shell: &dyn ShellPort) -> Result<(), String> {
-    shell.open_url(
-        manifest()["community"]["url"]
-            .as_str()
-            .expect("community URL"),
-    )
-}
-
-pub fn open_channel(shell: &dyn ShellPort) -> Result<(), String> {
-    shell.open_url(
-        manifest()["community"]["channel"]
-            .as_str()
-            .expect("channel URL"),
-    )
 }
 
 pub fn open_log_dir(shell: &dyn ShellPort, app_log_dir: &Path) -> Result<(), String> {
@@ -1958,67 +1893,15 @@ mod tests {
     }
 
     #[test]
-    fn the_download_page_follows_the_interface_language() {
-        // The website keeps Simplified Chinese at its root.
-        assert_eq!(
-            website_page("https://argustask.com", Locale::ZhCn, "/download/"),
-            "https://argustask.com/download/"
-        );
-        assert_eq!(
-            website_page("https://argustask.com/", Locale::ZhTw, "/download/"),
-            "https://argustask.com/zh-TW/download/"
-        );
-        // The website has no Hebrew pages: Hebrew opens the English ones.
-        assert_eq!(
-            website_page("https://argustask.com", Locale::HeIl, "/download/"),
-            website_page("https://argustask.com", Locale::EnUs, "/download/")
-        );
-        // Every language the website offers has its own address.
-        let pages = Locale::ALL
-            .iter()
-            .filter(|locale| !matches!(locale, Locale::PtBr | Locale::HeIl | Locale::ArSa))
-            .map(|locale| website_page("https://argustask.com", *locale, "/download/"))
-            .collect::<std::collections::HashSet<_>>();
-        assert_eq!(pages.len(), Locale::ALL.len() - 3);
-        assert_eq!(
-            website_page("https://argustask.com", Locale::KoKr, "/download/"),
-            "https://argustask.com/ko/download/"
-        );
-        assert_eq!(
-            website_page("https://argustask.com", Locale::TrTr, "/download/"),
-            "https://argustask.com/tr/download/"
-        );
-        assert_eq!(
-            website_page("https://argustask.com", Locale::UkUa, "/download/"),
-            "https://argustask.com/uk/download/"
-        );
-    }
-
-    #[test]
-    fn the_link_cards_open_only_their_own_pages() {
-        let repo = "https://github.com/example/argus";
-        let page = |locale, name| project_page("https://argustask.com/", repo, locale, name);
-        assert_eq!(
-            page(Locale::EnUs, "changelog").as_deref(),
-            Some("https://argustask.com/en/changelog/")
-        );
-        assert_eq!(
-            page(Locale::ZhCn, "download").as_deref(),
-            Some("https://argustask.com/download/")
-        );
-        // The guide has one language: every interface opens the same page.
-        assert_eq!(page(Locale::JaJp, "guide"), page(Locale::ZhCn, "guide"));
-        assert_eq!(
-            page(Locale::ZhCn, "guide").as_deref(),
-            Some("https://argustask.com/docs/guide/")
-        );
-        for name in ["issues", "discussions", "releases"] {
-            let address = page(Locale::DeDe, name).expect("repository page");
+    fn the_link_card_opens_only_its_own_pages() {
+        let repo = "https://github.com/example/moontask";
+        for name in ["download", "changelog", "guide", "aiAccess", "issues", "releases"] {
+            let address = project_page(repo, name).expect("repository page");
             assert!(address.starts_with(&format!("{repo}/")), "{address}");
         }
         // Nothing else, so a request cannot name an address of its own.
-        assert_eq!(page(Locale::ZhCn, "https://example.com"), None);
-        assert_eq!(page(Locale::ZhCn, ""), None);
+        assert_eq!(project_page(repo, "https://example.com"), None);
+        assert_eq!(project_page(repo, ""), None);
     }
 
     #[cfg(windows)]

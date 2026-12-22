@@ -312,7 +312,7 @@ dependencies = [
 
 [[package]]
 name = "argus"
-version = "0.8.2"
+version = "0.8.4"
 dependencies = [
  "anyhow",
  "argus-app",
@@ -349,7 +349,7 @@ dependencies = [
 
 [[package]]
 name = "argus-app"
-version = "0.8.2"
+version = "0.8.4"
 dependencies = [
  "anyhow",
  "argus-core",
@@ -366,7 +366,7 @@ dependencies = [
 
 [[package]]
 name = "argus-core"
-version = "0.8.2"
+version = "0.8.4"
 dependencies = [
  "arc-swap",
  "log",
@@ -379,7 +379,7 @@ dependencies = [
 
 [[package]]
 name = "argus-service"
-version = "0.8.2"
+version = "0.8.4"
 dependencies = [
  "argus-core",
  "embed-resource",
@@ -392,7 +392,7 @@ dependencies = [
 
 [[package]]
 name = "argus-update-signature"
-version = "0.8.2"
+version = "0.8.4"
 dependencies = [
  "argus-update-signature",
  "base64 0.23.1",
@@ -404,7 +404,7 @@ dependencies = [
 
 [[package]]
 name = "argus-update-signer"
-version = "0.8.2"
+version = "0.8.4"
 dependencies = [
  "anyhow",
  "argus-update-signature",
@@ -417,7 +417,7 @@ dependencies = [
 
 [[package]]
 name = "argus-view-logic"
-version = "0.8.2"
+version = "0.8.4"
 dependencies = [
  "argus-core",
  "log",
@@ -428,7 +428,7 @@ dependencies = [
 
 [[package]]
 name = "argus-window-probe"
-version = "0.8.2"
+version = "0.8.4"
 dependencies = [
  "anyhow",
  "half",

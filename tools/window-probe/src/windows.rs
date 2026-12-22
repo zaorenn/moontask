@@ -483,11 +483,6 @@ unsafe extern "system" fn find(hwnd: HWND, data: LPARAM) -> BOOL {
     let mut class = [0u16; 64];
     let nt = unsafe { GetWindowTextW(hwnd, &mut title) } as usize;
     let nc = unsafe { GetClassNameW(hwnd, &mut class) } as usize;
-    static METADATA: std::sync::OnceLock<serde_json::Value> = std::sync::OnceLock::new();
-    let metadata = METADATA.get_or_init(|| {
-        serde_json::from_str(include_str!("../../../resources/app.json"))
-            .expect("application metadata")
-    });
     let class = String::from_utf16_lossy(&class[..nc]);
     // The tray's flyouts are topmost tool windows of the same class, listed
     // before the main window while they show.
@@ -499,8 +494,8 @@ unsafe extern "system" fn find(hwnd: HWND, data: LPARAM) -> BOOL {
     } else if search.flyout {
         class == "Zed::Window" && tool && unsafe { IsWindowVisible(hwnd).as_bool() }
     } else {
-        String::from_utf16_lossy(&title[..nt])
-            .contains(metadata["productName"].as_str().expect("product name"))
+        // (the name on the window, config::app_title; productName is the one kept for its files)
+        String::from_utf16_lossy(&title[..nt]).contains("MoonTask")
             && class == "Zed::Window"
             && !tool
     };

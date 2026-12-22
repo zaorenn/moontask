@@ -2,12 +2,12 @@
 
 [简体中文](../CONTRIBUTING.md) · [繁體中文](CONTRIBUTING.zh-TW.md) · [English](CONTRIBUTING.en.md) · [Español](CONTRIBUTING.es.md) · [Deutsch](CONTRIBUTING.de.md) · [日本語](CONTRIBUTING.ja.md) · **한국어** · [Français](CONTRIBUTING.fr.md) · [Русский](CONTRIBUTING.ru.md) · [Türkçe](CONTRIBUTING.tr.md)
 
-Argus에 관심을 가져 주셔서 감사합니다. Issue나 Pull Request를 제출하기 전에 이 문서를 먼저 읽어 주세요.
+MoonTask에 관심을 가져 주셔서 감사합니다. Issue나 Pull Request를 제출하기 전에 이 문서를 먼저 읽어 주세요.
 
 ## 문제 제보
 
-- Issue 템플릿은 버그 제보, 수치 이상, 기능 제안, 번역 문제로 나뉩니다. 사용 관련 질문은 [Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a)에 남겨 주세요. 하나의 Issue에는 하나의 문제 또는 요청만 작성합니다.
-- 버그 제보와 수치 이상 보고에는 진단 정보가 필요합니다. **앱 정보** 페이지에서 **진단 정보 복사**를 클릭해 붙여 넣어 주세요(버전, 실행 상태, 하드웨어, 디스플레이 설정 포함). 이 버튼이 없는 구버전이거나 Argus가 실행되지 않는 경우 Argus 전체 버전, Windows 버전, 설치 방식을 기재해 주세요.
+- Issue 템플릿은 버그 제보, 수치 이상, 기능 제안, 번역 문제로 나뉩니다. 사용 관련 질문은 [Discussions](https://github.com/zaorenn/moontask/issues)에 남겨 주세요. 하나의 Issue에는 하나의 문제 또는 요청만 작성합니다.
+- 버그 제보와 수치 이상 보고에는 진단 정보가 필요합니다. **앱 정보** 페이지에서 **진단 정보 복사**를 클릭해 붙여 넣어 주세요(버전, 실행 상태, 하드웨어, 디스플레이 설정 포함). 이 버튼이 없는 구버전이거나 MoonTask가 실행되지 않는 경우 MoonTask 전체 버전, Windows 버전, 설치 방식을 기재해 주세요.
 - 버그 제보와 수치 이상 보고에는 진단 로그 첨부가 필수이며, 로그가 없는 Issue는 바로 닫힙니다. 진단 로그는 **앱 정보 → 로그 폴더 열기**에 있으며, 실행할 수 없는 경우 파일 탐색기 주소 표시줄에 `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics`를 입력하세요. 문제 발생 시점을 포함한 로그를 첨부하고 발생 시각과 시간대를 함께 적어 주세요. 시스템 전체 멈춤이나 블루스크린은 기존 로그를 사용하고, 양식을 채우기 위해 다시 재현하지 마세요.
 - 보안 취약점은 공개적으로 제보하지 말고 [보안 정책](../SECURITY.md)(중국어)에 따라 비공개로 보고해 주세요.
 

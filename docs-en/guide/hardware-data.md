@@ -4,7 +4,7 @@ This page documents the sources, calculation methods, and limitations of hardwar
 
 ## Data Sources
 
-By default, Argus reads from standard-user Windows APIs and graphics drivers. Enabling **Settings → Permissions → Kernel sensors** lets the privileged service supplement internal processor sensors via PawnIO. Argus requests authorization on demand to install or start the driver and saves the toggle state once ready. The Performance page displays whichever metrics your hardware actually provides.
+By default, MoonTask reads from standard-user Windows APIs and graphics drivers. Enabling **Settings → Permissions → Kernel sensors** lets the privileged service supplement internal processor sensors via PawnIO. MoonTask requests authorization on demand to install or start the driver and saves the toggle state once ready. The Performance page displays whichever metrics your hardware actually provides.
 
 ### CPU
 
@@ -51,7 +51,7 @@ Effective clock on the Details subpage is calculated separately from APERF delta
 
 #### Core Types
 
-When Windows reports multiple efficiency classes, the highest class is treated as performance cores and the rest as efficiency cores. When Windows places all cores of an Intel hybrid CPU in one class, Argus reads each physical core's type with standard permissions so the Logical processors view can distinguish and filter P-cores and E-cores.
+When Windows reports multiple efficiency classes, the highest class is treated as performance cores and the rest as efficiency cores. When Windows places all cores of an Intel hybrid CPU in one class, MoonTask reads each physical core's type with standard permissions so the Logical processors view can distinguish and filter P-cores and E-cores.
 
 Intel Core Ultra low-power efficiency cores (LP E-cores) are distinguished from standard E-cores by L3 cache coverage. All 4 efficiency cores on Core Ultra 200V series processors are labeled LP E-cores.
 
@@ -67,7 +67,7 @@ If the source or hottest core changes, existing curve history is preserved; miss
 
 The Overview prefers package power and falls back to core power. CPU Details plots package and core power separately, while integrated GPU power appears on the GPU page. Sleep and abnormal energy deltas reset baselines, and 0 W readings are distinguished from missing data.
 
-On ARM64 PCs (such as Snapdragon) without RAPL package/core meters, Argus reads Windows power meters following Microsoft's [rail naming convention](https://learn.microsoft.com/windows-hardware/drivers/powermeter/rail_naming):
+On ARM64 PCs (such as Snapdragon) without RAPL package/core meters, MoonTask reads Windows power meters following Microsoft's [rail naming convention](https://learn.microsoft.com/windows-hardware/drivers/powermeter/rail_naming):
 
 - A meter named `CPU` is used as core power, falling back to the sum of `CPU_*` meters.
 - Other meters such as `GPU` and `NPU` are not yet mapped to devices.
@@ -108,7 +108,7 @@ Sources for disk metrics:
 
 #### Disk Temperature
 
-Argus displays temperature for NVMe, SATA, and ATA drives managed by Windows inbox storage drivers whenever the drive reports it. Drives behind vendor storage drivers (Intel RST/VMD, vendor NVMe, or RAID drivers) and drives on USB, SCSI, or SAS buses are not queried for temperature; see [Storage driver restrictions](../architecture/core/hardware.md#storage-driver-restrictions).
+MoonTask displays temperature for NVMe, SATA, and ATA drives managed by Windows inbox storage drivers whenever the drive reports it. Drives behind vendor storage drivers (Intel RST/VMD, vendor NVMe, or RAID drivers) and drives on USB, SCSI, or SAS buses are not queried for temperature; see [Storage driver restrictions](../architecture/core/hardware.md#storage-driver-restrictions).
 
 Spun-down or powered-off disks are not queried until active again. Mechanical HDDs refresh temperature only after I/O activity, holding the last reading while idle so Windows can spin them down according to power settings.
 
@@ -118,7 +118,7 @@ The disk list is built independently of performance counters by combining device
 
 Empty removable card readers without media are excluded. When any disk has missing throughput counters, total disk throughput in the overview band stays unknown.
 
-If physical disk performance counters are unavailable, Argus tries reading counters from mounted volumes unambiguously belonging to that disk and labels the source on the Performance page:
+If physical disk performance counters are unavailable, MoonTask tries reading counters from mounted volumes unambiguously belonging to that disk and labels the source on the Performance page:
 
 - A single volume provides active time, read/write rates, and response time.
 - Multiple volumes sum read/write rates, weight response time by operation count, and leave active time blank.
@@ -128,7 +128,7 @@ Volume counters cover I/O on those mounted volumes only, excluding unmounted par
 
 #### Device Removal
 
-When Windows sends a device removal request for a disk, Argus closes its device handles and pauses polling and rescanning; if ejection is canceled, polling resumes with fresh rate baselines. This also covers external USB drives reported by their driver as fixed disks.
+When Windows sends a device removal request for a disk, MoonTask closes its device handles and pauses polling and rescanning; if ejection is canceled, polling resumes with fresh rate baselines. This also covers external USB drives reported by their driver as fixed disks.
 
 Removed devices leave the list and reappear on a later scan when reconnected. For drivers without removal notifications, handles are closed immediately after each query.
 
@@ -144,7 +144,7 @@ Serial numbers prefer vendor serial numbers. Details by drive type:
 
 Supported SATA SSD and HDD models and units are listed in [ATA health data](../architecture/core/disk-details.md#ata-health-data).
 
-Details are read once when opening the Details subpage or clicking **Re-read**. If Argus exited abnormally after the previous read, opening Details skips automatic reading until you click manually; see [Disk details](performance.md#disk-details).
+Details are read once when opening the Details subpage or clicking **Re-read**. If MoonTask exited abnormally after the previous read, opening Details skips automatic reading until you click manually; see [Disk details](performance.md#disk-details).
 
 Extended queries require a running, protocol-compatible privileged service plus drive and driver support; vendor-specific bridge tunnels are tracked in the roadmap.
 
@@ -177,7 +177,7 @@ Temperature, fan speed, clocks, and voltage appear when supported by the driver 
 
 #### Low-Power GPUs
 
-When Windows powers down an idle GPU (such as a hybrid laptop's discrete GPU), Argus skips querying temperature, fan speed, clocks, voltage, and power so it does not wake the GPU. Those fields stay blank and **Power state** shows "Asleep" on the Performance page, while utilization and VRAM continue working.
+When Windows powers down an idle GPU (such as a hybrid laptop's discrete GPU), MoonTask skips querying temperature, fan speed, clocks, voltage, and power so it does not wake the GPU. Those fields stay blank and **Power state** shows "Asleep" on the Performance page, while utilization and VRAM continue working.
 
 Maximum core clock is a static hardware capability and keeps its last read value; if the GPU is already powered down at launch, it appears after the first wake.
 
@@ -206,7 +206,7 @@ Sources for other devices:
 
 Per-process network rates use a ~1-second aggregation window, reusing the latest completed measurement during 0.5-second refreshes and dropping to zero when a full window has no traffic.
 
-The per-process network ETW session can be started by an elevated Argus instance or an authorized privileged service; when neither is available, per-process network data is hidden.
+The per-process network ETW session can be started by an elevated MoonTask instance or an authorized privileged service; when neither is available, per-process network data is hidden.
 
 ## System Compatibility
 
@@ -230,7 +230,7 @@ Installing PawnIO, upgrading official 2.0.1/2.1.0 installations, and starting th
 
 ## Consumer Hardware Compatibility
 
-Argus targets consumer hardware released since 2010, selecting collection methods based on interface capabilities and processor generation. Sensor availability depends on drivers, virtualization, GPU configuration, OEM firmware, and OS security policies.
+MoonTask targets consumer hardware released since 2010, selecting collection methods based on interface capabilities and processor generation. Sensor availability depends on drivers, virtualization, GPU configuration, OEM firmware, and OS security policies.
 
 Collection methods by product family (details and boundaries follow below):
 
@@ -244,7 +244,7 @@ Collection methods by product family (details and boundaries follow below):
 
 ### Intel Processors
 
-Supported Family 6 processors use DTS, package temperature, and RAPL MSRs. Argus validates temperature valid bits and TjMax, accounts for distinct Atom energy units, and exposes requested VID only on models with verified encodings.
+Supported Family 6 processors use DTS, package temperature, and RAPL MSRs. MoonTask validates temperature valid bits and TjMax, accounts for distinct Atom energy units, and exposes requested VID only on models with verified encodings.
 
 Current official PawnIO Intel modules do not expose full performance-limit-reason registers or hardware core/package C-state counters. Accordingly, Intel shows permitted thermal status, power/current limits, and Windows idle buckets; fine-grained PL1/PL2 reasons, native package C6/C10, laptop EC fans, and VRM telemetry are never fabricated by estimates.
 
@@ -264,7 +264,7 @@ On AMD `0x00620205`, SoC target voltage is explicitly labeled as a target rather
 
 #### Disabled Core Mapping
 
-On 6-core Vermeer and Raphael/Granite Ridge CPUs with disabled cores inside a CCD (such as Ryzen 5 7500F or 12-core Ryzen 9 9900X3D), Argus reads fixed CCD/core disable bitmaps via the existing PawnIO module, validating core counts and CoreIds per CCD to skip disabled SMU slots. If the bitmap is missing or inconsistent, per-core fields remain unknown and retry while package-level readings continue working.
+On 6-core Vermeer and Raphael/Granite Ridge CPUs with disabled cores inside a CCD (such as Ryzen 5 7500F or 12-core Ryzen 9 9900X3D), MoonTask reads fixed CCD/core disable bitmaps via the existing PawnIO module, validating core counts and CoreIds per CCD to skip disabled SMU slots. If the bitmap is missing or inconsistent, per-core fields remain unknown and retry while package-level readings continue working.
 
 CCD/core disable bitmaps for Vermeer, Raphael, and Granite Ridge follow [ZenStates-Core's fixed register layout](https://github.com/irusanov/ZenStates-Core/blob/869b7e82572337e5a673e92230edc92bddf0e44b/Cpu.cs#L251), read-only via the signed module.
 

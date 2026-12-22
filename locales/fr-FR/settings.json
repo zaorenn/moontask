@@ -549,15 +549,8 @@
     "route": {
       "label": "Source de téléchargement",
       "desc": "Les proxys GitHub sont exploités par des tiers, qui peuvent voir l’adresse IP de ce PC et les fichiers téléchargés. Les programmes d’installation doivent passer la vérification de signature et de version.",
-      "auto": "Automatique (GitHub, miroir officiel, puis proxys)",
       "direct": "GitHub uniquement",
       "proxy": "Via le proxy GitHub uniquement"
-    },
-    "proxy": {
-      "label": "Proxy GitHub",
-      "fallback": "Si GitHub et le miroir officiel ne sont pas disponibles, MoonTask essaie ce proxy, puis les autres proxys intégrés.",
-      "only": "Toutes les demandes de mise à jour passent par ce proxy.",
-      "custom": "Personnalisé…"
     },
     "custom": {
       "title": "Proxy personnalisé",
@@ -584,16 +577,10 @@
     "quit": "Quitter MoonTask",
     "support": "Projet et support",
     "links": {
-      "website": {
-        "title": "Site Web MoonTask",
-        "download": "Télécharger",
-        "guide": "Guide",
-        "changelog": "Modifications"
-      },
       "repository": {
         "title": "Dépôt GitHub",
+        "guide": "Guide",
         "issues": "Signalements",
-        "discussions": "Discussions",
         "releases": "Versions"
       }
     },
@@ -601,20 +588,6 @@
       "title": "Guide de démarrage",
       "desc": "Parcourez à nouveau les paramètres et astuces essentiels.",
       "open": "Ouvrir le guide"
-    },
-    "community": {
-      "title": "Commentaires et communauté",
-      "desc": "Rejoignez le groupe QQ {group} pour signaler des problèmes, proposer des fonctions ou échanger avec d’autres utilisateurs (en chinois).",
-      "join": "Rejoindre le groupe QQ",
-      "copy": "Copier le numéro du groupe",
-      "number": "numéro du groupe"
-    },
-    "channel": {
-      "title": "Chaîne Telegram",
-      "desc": "Rejoignez la chaîne Telegram {channel} pour suivre les nouvelles versions et l’actualité du projet.",
-      "join": "Rejoindre la chaîne",
-      "copy": "Copier le lien",
-      "link": "lien de la chaîne"
     },
     "license": {
       "title": "Licence",

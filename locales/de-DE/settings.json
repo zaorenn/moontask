@@ -542,15 +542,8 @@
     "route": {
       "label": "Downloadquelle",
       "desc": "GitHub-Proxys werden von Dritten betrieben. Sie können die IP-Adresse dieses PCs und die heruntergeladenen Dateien sehen. Installationspakete müssen die Signatur- und Versionsprüfung bestehen.",
-      "auto": "Automatisch (GitHub, offizieller Spiegel, dann Proxys)",
       "direct": "Nur GitHub",
       "proxy": "Nur über GitHub-Proxy"
-    },
-    "proxy": {
-      "label": "GitHub-Proxy",
-      "fallback": "Wenn GitHub und der offizielle Spiegel nicht verfügbar sind, versucht MoonTask diesen Proxy und dann die anderen integrierten Proxys.",
-      "only": "Alle Update-Anfragen laufen über diesen Proxy.",
-      "custom": "Benutzerdefiniert…"
     },
     "custom": {
       "title": "Benutzerdefinierter Proxy",
@@ -577,16 +570,10 @@
     "quit": "MoonTask beenden",
     "support": "Projekt und Support",
     "links": {
-      "website": {
-        "title": "MoonTask-Website",
-        "download": "Download",
-        "guide": "Handbuch",
-        "changelog": "Änderungen"
-      },
       "repository": {
         "title": "GitHub-Repository",
+        "guide": "Handbuch",
         "issues": "Probleme melden",
-        "discussions": "Diskussionen",
         "releases": "Versionen"
       }
     },
@@ -594,20 +581,6 @@
       "title": "Einführung",
       "desc": "Gehen Sie die wesentlichen Einstellungen und Tipps noch einmal durch.",
       "open": "Anleitung öffnen"
-    },
-    "community": {
-      "title": "Feedback und Community",
-      "desc": "Treten Sie der QQ-Gruppe {group} bei, um Probleme zu melden, Funktionen vorzuschlagen oder Erfahrungen auszutauschen (auf Chinesisch).",
-      "join": "QQ-Gruppe beitreten",
-      "copy": "Gruppennummer kopieren",
-      "number": "Gruppennummer"
-    },
-    "channel": {
-      "title": "Telegram-Kanal",
-      "desc": "Treten Sie dem Telegram-Kanal {channel} bei, um Neuigkeiten zu Versionen und zum Projekt zu erhalten.",
-      "join": "Kanal beitreten",
-      "copy": "Link kopieren",
-      "link": "Kanallink"
     },
     "license": {
       "title": "Lizenz",

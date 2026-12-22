@@ -183,12 +183,9 @@ impl Desktop {
                 self.overlay.busy.remove("install");
             }
             "set_update_settings" => {
-                if let AppReply::Settings(view) = reply {
-                    let proxy = view.settings.update_proxy.as_str();
-                    if crate::updater::PROXY_PRESETS.contains(&proxy) {
-                        self.overlay.proxy_draft = None;
-                        self.overlay.inputs.remove("proxyDraft");
-                    }
+                if matches!(reply, AppReply::Settings(_)) {
+                    self.overlay.proxy_draft = None;
+                    self.overlay.inputs.remove("proxyDraft");
                 }
             }
             "export_config" => {

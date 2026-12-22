@@ -1,10 +1,10 @@
 # Interface and Controls
 
-This page introduces the Argus window layout, first-run onboarding, page navigation, common cross-page actions, keyboard and touch controls, permissions, and the About page.
+This page introduces the MoonTask window layout, first-run onboarding, page navigation, common cross-page actions, keyboard and touch controls, permissions, and the About page.
 
 ## Window Layout
 
-The Argus window has a title bar at the top, followed by the navigation bar, the current page, and the status bar at the bottom. By default, the navigation bar sits below the title bar, and can be moved to the left side of the window. The Processes page can also display a system overview band above the process list.
+The MoonTask window has a title bar at the top, followed by the navigation bar, the current page, and the status bar at the bottom. By default, the navigation bar sits below the title bar, and can be moved to the left side of the window. The Processes page can also display a system overview band above the process list.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/screenshot-en-dark.png">
@@ -13,7 +13,7 @@ The Argus window has a title bar at the top, followed by the navigation bar, the
 
 ### Title Bar
 
-The title bar shows the Argus icon and name on the left, the search box for the current page in the middle, and the minimize, maximize, and close buttons on the right. Hovering over the maximize button on Windows 11 shows Snap Layouts.
+The title bar shows the MoonTask icon and name on the left, the search box for the current page in the middle, and the minimize, maximize, and close buttons on the right. Hovering over the maximize button on Windows 11 shows Snap Layouts.
 
 The search box is about 30% of the window width, no narrower than its placeholder text and no wider than 480 px. When space allows and the box is empty, the Ctrl+F shortcut appears at its right end. It stays centered in the window when there is room on both sides, and otherwise follows immediately after the title on the left.
 
@@ -49,7 +49,7 @@ The status bar shows the version number on the left, followed by system readings
 - **Version number**: Development builds append the commit count after the version number, and hovering shows the full version and update channel. Click to view what is new in the current version, or right-click to copy the version number. When a new version is available, it turns into an update badge; see [Status bar version number](settings/updates.md#status-bar-version-number).
 - **System readings**: Threads, handles, cached memory, paged pool, and system up time. In narrow windows, items hide from the last one backward.
 - **Refresh controls**: The left side displays the current refresh status, such as "Updates every 1 s" or "Updates paused"; click to choose a refresh rate, and click again to close the menu. The button on the right pauses or resumes updates across all pages, keeping a fixed position regardless of status text length.
-- **Permission badge**: **Administrator** means Argus is running elevated; **Privileged service** means Argus is running as a standard user and delegates operations requiring administrator rights to the connected privileged service; **Standard user** means neither is active. Hover for details.
+- **Permission badge**: **Administrator** means MoonTask is running elevated; **Privileged service** means MoonTask is running as a standard user and delegates operations requiring administrator rights to the connected privileged service; **Standard user** means neither is active. Hover for details.
 
 ### Overview Band
 
@@ -71,11 +71,11 @@ Hover over CPU temperature and power to see their sources. GPU power prefers wat
 
 Automatic mode calculates against the full page height, independent of the actual process count, collapsed groups, active search filter, scroll position, or whether the band is currently shown, so collapsing never frees space that causes it to bounce back open.
 
-Expanding and collapsing smoothly transitions the band height and shifts the list with it, or switches immediately when interface animations are off. While hidden, Argus continues collecting data and maintaining curve history.
+Expanding and collapsing smoothly transitions the band height and shifts the list with it, or switches immediately when interface animations are off. While hidden, MoonTask continues collecting data and maintaining curve history.
 
 ## First Run
 
-On first launch, Argus opens an onboarding guide to configure common settings. Changes in each step are saved immediately. Click **Skip** or press Esc at any step to finish onboarding; you can reopen it anytime from the [About](#about) page.
+On first launch, MoonTask opens an onboarding guide to configure common settings. Changes in each step are saved immediately. Click **Skip** or press Esc at any step to finish onboarding; you can reopen it anytime from the [About](#about) page.
 
 ### Onboarding Steps
 
@@ -92,14 +92,14 @@ Onboarding walks through the following steps:
 6. Optional: Enable **Run as administrator**. After authorization, permissions switch when onboarding finishes.
 7. Optional: Configure the privileged service and its authorized scope. You can install it here or skip and install it later in **Settings → Permissions**.
 8. Optional: Enable **Kernel sensors**. Enabling it automatically prepares the PawnIO driver.
-9. Choose whether to replace Windows Task Manager with Argus.
+9. Choose whether to replace Windows Task Manager with MoonTask.
 10. Review common tips: shortcuts for switching pages and searching, context menus and multi-select, picking a window to locate its process, dropping files to check file locks, History and process observation, and AI access.
 
 Minimized and tray refresh intervals are not part of onboarding; both default to 5 seconds and can be adjusted in [Data and history](settings/data.md#refresh-intervals) and [Components](resident-mode.md#refresh-interval-in-the-tray).
 
 ### Portable Version Notice
 
-In the portable version, a note below **Display language** in step 1 explains what is missing compared to the installed version: in-app updates, Start menu shortcuts and an uninstall entry, and automatic updates of the privileged service and Task Manager replacement alongside Argus. **Download from the website** opens the official download page, and **Download from GitHub** opens the latest GitHub release.
+In the portable version, a note below **Display language** in step 1 explains what is missing compared to the installed version: in-app updates, Start menu shortcuts and an uninstall entry, and automatic updates of the privileged service and Task Manager replacement alongside MoonTask. **Download from the website** opens the official download page, and **Download from GitHub** opens the latest GitHub release.
 
 After first-run onboarding finishes, a toast in the bottom-right corner shows the same notice and both download links for about 30 seconds (staying open while hovered). Accounts that previously completed onboarding see this notice the next time they start the portable version and open the window.
 
@@ -125,19 +125,19 @@ The navigation bar lists the following pages in order:
 
 ## History
 
-The History page displays system readings recorded every 5 seconds while Argus runs, along with the busiest processes at each moment. Records are stored by default in `%LOCALAPPDATA%\dev.argus.taskmanager\history`; back up that folder if you need to keep older recordings. For recorded metrics, chart controls, retention policies, and file formats, see [History](history.md).
+The History page displays system readings recorded every 5 seconds while MoonTask runs, along with the busiest processes at each moment. Records are stored by default in `%LOCALAPPDATA%\dev.argus.taskmanager\history`; back up that folder if you need to keep older recordings. For recorded metrics, chart controls, retention policies, and file formats, see [History](history.md).
 
 ## Run New Task
 
 **Run new task…** is located in the **More actions** menu at the far right of the page bar on any page, or can be opened with Ctrl+N. Enter an app name, file, or folder path, optionally with startup arguments, or click **Browse…** to select a file.
 
-The **Run as** dropdown provides five identities: **Current user (standard)**, **Current user (administrator)**, **Other user…**, **SYSTEM**, and **TrustedInstaller**. Even when Argus itself is running as administrator, choosing the default standard identity launches the new task with standard permissions.
+The **Run as** dropdown provides five identities: **Current user (standard)**, **Current user (administrator)**, **Other user…**, **SYSTEM**, and **TrustedInstaller**. Even when MoonTask itself is running as administrator, choosing the default standard identity launches the new task with standard permissions.
 
 Selecting **Other user…** expands **User name**, **Password**, and **Run as administrator** fields, plus a button on the right to pick from currently signed-in sessions. When **Run as administrator** is unchecked, standard permissions are sufficient to launch a program on the current desktop with the target account's credentials.
 
 Checking **Enable all privileges** enables all system privileges held by the target token; checking it while using the standard identity automatically switches to **Current user (administrator)**. When **SYSTEM**, **TrustedInstaller**, or **Enable all privileges** is selected, clicking **Run** displays a red **High-privilege warning** confirmation overlay before launching. If authorization is canceled or launch fails, your input is preserved so you can edit and retry.
 
-When opening a document or URI (such as `https://…` or `ms-settings:`) as another user, SYSTEM, TrustedInstaller, or with **Enable all privileges**, Argus launches a hidden `cmd.exe` under that identity and uses its `start` command to open the item via that identity's file associations. The target and arguments are passed through environment variables `ARGUS_OPEN_TARGET` and `ARGUS_OPEN_ARGS` without re-parsing by `cmd.exe`, and the launched program inherits those variables. If `start` reports a failure, the launch is treated as failed.
+When opening a document or URI (such as `https://…` or `ms-settings:`) as another user, SYSTEM, TrustedInstaller, or with **Enable all privileges**, MoonTask launches a hidden `cmd.exe` under that identity and uses its `start` command to open the item via that identity's file associations. The target and arguments are passed through environment variables `ARGUS_OPEN_TARGET` and `ARGUS_OPEN_ARGS` without re-parsing by `cmd.exe`, and the launched program inherits those variables. If `start` reports a failure, the launch is treated as failed.
 
 ## Restarting Windows Explorer
 
@@ -146,23 +146,23 @@ When opening a document or URI (such as `https://…` or `ms-settings:`) as anot
 
 On the Processes page, right-click the current desktop's Windows Explorer process, select **Restart**, and confirm to restore the desktop and taskbar.
 
-This action supports both standard and elevated Explorer instances and preserves the original account and elevation level after restarting. Restarting an elevated instance requires Argus to run as administrator. It applies only to the Explorer instance hosting the current desktop, including when **Restart** is chosen on the Explorer app group.
+This action supports both standard and elevated Explorer instances and preserves the original account and elevation level after restarting. Restarting an elevated instance requires MoonTask to run as administrator. It applies only to the Explorer instance hosting the current desktop, including when **Restart** is chosen on the Explorer app group.
 
 Choosing **End task** or **End process tree** on that instance does not terminate any process; instead, a notification directs you to use **Restart**. Ending an app group that includes this instance terminates the other processes in the group while keeping the desktop Explorer instance intact.
 
-Before restarting, Argus checks permissions and prepares a replacement process. If the old Explorer hangs during shutdown cleanup or error reporting, Argus terminates the verified old instance after a timeout and restores the desktop once it exits; if Windows has already restored the desktop, Argus uses the existing instance. Completion is reported only after both the desktop and taskbar are responsive.
+Before restarting, MoonTask checks permissions and prepares a replacement process. If the old Explorer hangs during shutdown cleanup or error reporting, MoonTask terminates the verified old instance after a timeout and restores the desktop once it exits; if Windows has already restored the desktop, MoonTask uses the existing instance. Completion is reported only after both the desktop and taskbar are responsive.
 
 If Windows Explorer has already exited, open **Run new task…** and enter `explorer.exe` to start it again.
 
 ## File Locks
 
-Choose **Find processes using a file…** from the **More actions** menu, or drag and drop a file or folder directly onto the Argus window to inspect file locks. While the dialog is open, you can drag additional files or folders into it to update the target. An elevated Argus window also accepts files dragged from a standard-permission file manager.
+Choose **Find processes using a file…** from the **More actions** menu, or drag and drop a file or folder directly onto the MoonTask window to inspect file locks. While the dialog is open, you can drag additional files or folders into it to update the target. An elevated MoonTask window also accepts files dragged from a standard-permission file manager.
 
 ### Query Sources
 
 Results combine two sources: Restart Manager finds file references and loaded modules, while handle scanning adds open files, directories, and descendants—including command-line processes whose current working directory is the selected folder. File IDs detect the same file opened through hard links.
 
-When an authorized privileged service is available, handle scanning is delegated to the service; otherwise, Argus queries using the current account's permissions, which still finds many processes owned by the current user.
+When an authorized privileged service is available, handle scanning is delegated to the service; otherwise, MoonTask queries using the current account's permissions, which still finds many processes owned by the current user.
 
 ### Query Results
 
@@ -188,7 +188,7 @@ The Processes, Services, Startup, and Connections pages can export their current
 
 The exported file preserves the active filter, sort order, column order, display units, and group expand states at the moment of export, including rows outside the scrolled viewport. If the filter yields no rows, the file contains only the header row.
 
-The default filename includes the page name, local export date and time, and row count (excluding the header); on the Processes page it also includes the view name, for example `Argus-Processes-List-2026-11-21_13-35-42-128rows.csv`.
+The default filename includes the page name, local export date and time, and row count (excluding the header); on the Processes page it also includes the view name, for example `MoonTask-Processes-List-2026-11-21_13-35-42-128rows.csv`.
 
 CSV files use UTF-8 with BOM so they open cleanly in Excel. Text fields such as names, descriptions, or command lines that start with formula characters are prefixed with a leading single quote so spreadsheets treat them as plain text.
 
@@ -252,17 +252,17 @@ Enable **Run as administrator** in [Settings → Permissions](settings/permissio
 
 When launched under a different administrator account, settings, history, and logs are stored in that administrator account's profile, and interface preferences such as process views and column widths are saved separately.
 
-When starting as administrator while Windows Explorer is not running, Argus asks whether to restore the desktop first. If confirmed, Argus launches Explorer with standard permissions under the original desktop account before continuing; choosing **No** cancels startup.
+When starting as administrator while Windows Explorer is not running, MoonTask asks whether to restore the desktop first. If confirmed, MoonTask launches Explorer with standard permissions under the original desktop account before continuing; choosing **No** cancels startup.
 
 Standard permissions can read paths and resource usage for ordinary processes, though some details of protected processes may be unavailable. Operations assisted by the privileged service are listed in [Privileged service](settings/permissions.md#privileged-service). Process details, memory dumps, debugging, and modifying all-users startup items always use the UI process's own permissions. Check the permission badge in the [Status bar](#status-bar) for the current status.
 
 ## About
 
-The About page sits after **Settings** in the navigation bar. It shows the version, current permission level, and license, and provides entry points for release notes, exiting Argus, and reopening first-run onboarding.
+The About page sits after **Settings** in the navigation bar. It shows the version, current permission level, and license, and provides entry points for release notes, exiting MoonTask, and reopening first-run onboarding.
 
 ### Dot Matrix
 
-When opening the About page or step 1 of onboarding, a 10 × 10 dot matrix first forms the letter A, then transitions into a live chart of the last 10 CPU usage samples. Each column represents one sample, lighting from bottom to top according to usage, with the topmost lit dot brightest and the rightmost column newest; columns reaching 80% turn amber.
+When opening the About page or step 1 of onboarding, a 10 × 10 dot matrix first forms a crescent moon, then transitions into a live chart of the last 10 CPU usage samples. Each column represents one sample, lighting from bottom to top according to usage, with the topmost lit dot brightest and the rightmost column newest; columns reaching 80% turn amber.
 
 Each new sample shifts all columns left by one cell while dot positions stay fixed. When **Interface animations** is off, the dot matrix displays directly.
 
@@ -270,12 +270,9 @@ Each new sample shifts all columns left by one cell while dot positions stay fix
 
 Release builds show the release version number. Test builds built from unreleased commits append the commit count and short commit hash, such as `0.3.4+583.g4c638d7`, to identify the exact build.
 
-Two cards below the version info link to the [Argus website](https://argustask.com/) and the [GitHub repository](https://github.com/Ray-lea/Argus). Clicking a card opens its homepage, and the buttons at the bottom jump directly to common pages:
+The card below the version info opens the [GitHub repository](https://github.com/zaorenn/moontask), with **User guide**, **Issues** and **Releases** along its foot.
 
-- **Website**: **Download**, **User Guide**, and **Changelog**. Download and Changelog follow the interface language; the User Guide is currently Chinese-only.
-- **GitHub**: **Report an issue** (issue template chooser), **Discussions**, and **Releases**.
-
-**Community & feedback** opens the QQ group invite or copies group number `453803497`; **Telegram channel** opens the channel page or copies [t.me/argustask](https://t.me/argustask). **Third-party components** lists open-source components and their licenses.
+**Third-party components** lists open-source components and their licenses.
 
 ### Logs
 
@@ -292,7 +289,7 @@ Once `argus.log` exceeds 1 MiB, it rotates before writing the next entry, keepin
 
 Click **Copy diagnostic info** to copy a summary formatted for pasting into GitHub issues. The summary includes:
 
-- Full Argus version, Windows version, build, and installation type
+- Full MoonTask version, Windows version, build, and installation type
 - Current permission level, detected privileged service and Task Manager replacement status, kernel sensor setting and snapshot status, and snapshot timestamp (UTC)
 - CPU and memory, GPUs and drivers, disk models and buses
 - Current display resolution, window client size, system and interface scale, font size, UI and monospace fonts, display language, and refresh interval

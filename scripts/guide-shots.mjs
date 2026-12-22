@@ -3,7 +3,7 @@
 // frozen sample desktop, the README's. The window is 1280 x 800 at the
 // display's scale; the steps are in scripts/lib/guide-shots.mjs.
 //
-//   node scripts/guide-shots.mjs [--language zh-CN|en-US] [--no-build]
+//   node scripts/guide-shots.mjs [--language zh-CN|en-US] [--no-build] [--executable PATH] [--probe PATH]
 import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -14,6 +14,9 @@ process.chdir(resolve(import.meta.dirname, ".."));
 const argv = process.argv.slice(2);
 const noBuild = argv.includes("--no-build");
 const langIndex = argv.indexOf("--language");
+const option = (name, fallback) => argv.includes(name) ? argv[argv.indexOf(name) + 1] : fallback;
+const executable = option("--executable", "target/quick/moontask.exe");
+const probe = option("--probe", null);
 const requestedLanguage = langIndex !== -1 ? argv[langIndex + 1] : null;
 const languages = requestedLanguage
   ? [{ code: requestedLanguage, suffix: requestedLanguage === "en-US" ? "-en" : "" }]
@@ -22,8 +25,8 @@ const languages = requestedLanguage
       { code: "en-US", suffix: "-en" },
     ];
 
-function run(program, args) {
-  const result = spawnSync(program, args, { stdio: "inherit", windowsHide: true });
+function run(program, args, env = {}) {
+  const result = spawnSync(program, args, { stdio: "inherit", windowsHide: true, env: { ...process.env, ...env } });
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
@@ -41,14 +44,20 @@ for (const { code, suffix } of languages) {
   writeFileSync(fixture, JSON.stringify(guideFixture(previewFixture(code))));
   writeFileSync(steps, JSON.stringify(guideStepsFor(code), null, 2));
   for (const theme of ["light", "dark"]) {
+    // The window wears FoolMoon's look. The pictures show a light and a dark one of its own, not the one of whoever takes them.
+    const shared = resolve(inputs, `shared-${theme}`);
+    mkdirSync(shared, { recursive: true });
+    const base = theme === "light" ? "new" : "blood";
+    writeFileSync(resolve(shared, "theme.json"), JSON.stringify({ schema: 2, base, choice: { base, material: theme === "light" ? "ceramic" : "moonstone" } }));
     const label = `${batch}-${code.toLowerCase()}-${theme}`;
     run(process.execPath, [
       "scripts/ui-shots.mjs", label, steps,
-      "--executable", "target/quick/argus.exe",
+      "--executable", executable,
+      ...(probe ? ["--probe", probe] : []),
       "--fixture", fixture,
       "--theme", theme,
       "--language", code,
-    ]);
+    ], { FOOLMOON_SHARED: shared });
     const output = resolve("target/native-validation", label);
     for (const name of JSON.parse(readFileSync(resolve(output, "results.json"), "utf8")).captures)
       captures.push([resolve(output, name), `docs/images/guide/${name.replace(/\.png$/, "")}${suffix}-${theme}.png`]);

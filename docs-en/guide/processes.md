@@ -39,7 +39,7 @@ Expanded states are kept for the current session and reset to collapsed on resta
 
 Click an app or process in the list to select it, and click it again to deselect it. Double-clicking only expands or collapses rows with children—namely app groups and parent processes in Tree view.
 
-When you click an already-selected parent or group row, Argus waits for the system double-click interval before deselecting it. Double-clicking to expand or collapse keeps the row selected so the Details pane does not collapse or switch back to This PC.
+When you click an already-selected parent or group row, MoonTask waits for the system double-click interval before deselecting it. Double-clicking to expand or collapse keeps the row selected so the Details pane does not collapse or switch back to This PC.
 
 ## Multi-Select and Batch Actions
 
@@ -172,7 +172,7 @@ Right-clicking a user group header offers two actions in addition to collapse/ex
 > [!CAUTION]
 > Save your work before signing out: signing out closes programs running in that user's sessions and unsaved data may be lost.
 
-Signing out the current user behaves like signing out from the **Start** menu—programs can prompt to save and Argus exits with the session. Signing out another user requires administrator permissions and is available only when Argus runs as administrator; otherwise it is disabled and labeled "Requires administrator". The **System** group can only be collapsed or expanded.
+Signing out the current user behaves like signing out from the **Start** menu—programs can prompt to save and MoonTask exits with the session. Signing out another user requires administrator permissions and is available only when MoonTask runs as administrator; otherwise it is disabled and labeled "Requires administrator". The **System** group can only be collapsed or expanded.
 
 ## Choosing Process Columns
 
@@ -265,7 +265,7 @@ Virtual size includes both reserved and committed address space, so browsers and
 
 **Power usage** and **Power usage trend** in the **General** category correspond to the same-named columns in Windows Task Manager, rating estimated power draw across five levels—Very low, Low, Moderate, High, and Very high—with progressively deeper cell shading.
 
-**Power usage** reflects the current sampling interval. **Power usage trend** reflects the average over roughly the last two minutes and appears about 10 seconds after the process or Argus starts.
+**Power usage** reflects the current sampling interval. **Power usage trend** reflects the average over roughly the last two minutes and appears about 10 seconds after the process or MoonTask starts.
 
 App groups are rated by the sum of their members' estimates. Sorting orders by displayed level and breaks ties by name. For the estimation formula, see [Power usage estimation](metrics.md#power-usage-estimation).
 
@@ -363,18 +363,18 @@ The GPU column tracks only GPUs listed on the Performance page. When no GPU is d
 
 ## Network Column
 
-When Argus runs as administrator, or when the privileged service is enabled with ETW available, the process table includes a **Network** column showing combined bytes sent and received per second per process (hover for separate send and receive rates).
+When MoonTask runs as administrator, or when the privileged service is enabled with ETW available, the process table includes a **Network** column showing combined bytes sent and received per second per process (hover for separate send and receive rates).
 
 When network collection is temporarily unavailable, the Network column is hidden while preserving its selection state. For rate units, see [Network rate units](metrics.md#network-rate-units).
 
 ## Priority and Efficiency Mode
 
 > [!IMPORTANT]
-> Modifying system processes or processes owned by other users requires enabling the [Privileged service](settings/permissions.md#privileged-service) or running Argus as administrator.
+> Modifying system processes or processes owned by other users requires enabling the [Privileged service](settings/permissions.md#privileged-service) or running MoonTask as administrator.
 
 Right-click a process or an app group in Apps view for these options:
 
-- **Set priority**: **Realtime**, **High**, **Above normal**, **Normal**, **Below normal**, and **Low**. Setting Realtime asks for confirmation; with standard permissions, Windows downgrades Realtime to High and Argus notifies you.
+- **Set priority**: **Realtime**, **High**, **Above normal**, **Normal**, **Below normal**, and **Low**. Setting Realtime asks for confirmation; with standard permissions, Windows downgrades Realtime to High and MoonTask notifies you.
 - **I/O priority**: **Very low**, **Low**, and **Normal**. Lowering I/O priority schedules a process's disk reads and writes behind other programs, keeping the desktop responsive during heavy background archiving, indexing, syncing, or downloads. High and Critical are reserved by Windows and cannot be set.
 - **Memory priority**: **Very low**, **Low**, **Medium**, **Below normal**, and **Normal**. Under memory pressure, Windows reclaims pages from lower-priority processes first, making it useful for seldom-used background programs.
 - **Efficiency mode**: Matches Windows Task Manager, steering Windows to schedule the process on efficiency cores and lower clocks while lowering priority to Low; turning it off restores Normal priority. Processes in Efficiency mode display a leaf badge after their name.
@@ -388,7 +388,7 @@ Current I/O and memory priorities can also be inspected and sorted in the **I/O 
 > [!WARNING]
 > Confirm that a program can safely pause before suspending it: suspended windows stop responding, network connections may time out, and programs with anti-cheat or self-protection may fail.
 
-**Suspend process** freezes all threads of a process until resumed, useful for temporarily pausing long renders, encodes, or builds. Argus asks for confirmation before suspending. Critical system processes, Desktop Window Manager (`dwm.exe`), Argus itself, and its privileged service cannot be suspended.
+**Suspend process** freezes all threads of a process until resumed, useful for temporarily pausing long renders, encodes, or builds. MoonTask asks for confirmation before suspending. Critical system processes, Desktop Window Manager (`dwm.exe`), MoonTask itself, and its privileged service cannot be suspended.
 
 **Suspend process** applies only to running processes and **Resume process** only to suspended processes; if an app launches a new process while suspended, the menu offers both actions. Packaged apps suspended in the background by Windows (such as a minimized Calculator) also show as "Suspended" and are resumed by Windows itself, so these two items are omitted.
 
@@ -398,9 +398,9 @@ Actions respect current thread states: already-suspended processes are not suspe
 
 **Open file location** opens the folder containing the executable and selects the file, using Windows Explorer by default.
 
-If another file manager is registered as the default folder handler (such as Directory Opus with Explorer replacement), Argus opens it there instead. Whether the file is pre-selected depends on the file manager; if not supported, the folder opens without selection. If the registered file manager was uninstalled or cannot be read, Argus falls back to Explorer.
+If another file manager is registered as the default folder handler (such as Directory Opus with Explorer replacement), MoonTask opens it there instead. Whether the file is pre-selected depends on the file manager; if not supported, the folder opens without selection. If the registered file manager was uninstalled or cannot be read, MoonTask falls back to Explorer.
 
-When Argus runs as administrator, the file manager still launches with standard permissions.
+When MoonTask runs as administrator, the file manager still launches with standard permissions.
 
 ## Window Actions
 
@@ -418,13 +418,13 @@ The **Window** submenu provides these actions (items matching the window's curre
 - **Maximize**: Maximizes the window.
 - **Close**: Sends a close message so the program can prompt to save unsaved work.
 
-Window actions run with Argus's own permissions. Controlling an elevated process's window (restore, minimize, maximize, or close) requires running Argus as administrator.
+Window actions run with MoonTask's own permissions. Controlling an elevated process's window (restore, minimize, maximize, or close) requires running MoonTask as administrator.
 
 ### Finding a Window's Process
 
 To the left of **More actions** at the top right of the page bar is a crosshair button (**Find window's process**), available on every page.
 
-Press and drag the crosshair onto any window on screen: Argus temporarily drops behind other windows so it does not obstruct the target, and highlights the window under the pointer. Releasing the left mouse button switches to **Processes**, clears any active search, expands the target's group or parent, and selects the owning process. If the target is a hidden system process, **Hide system processes** turns off automatically. Press Esc or right-click while dragging to cancel.
+Press and drag the crosshair onto any window on screen: MoonTask temporarily drops behind other windows so it does not obstruct the target, and highlights the window under the pointer. Releasing the left mouse button switches to **Processes**, clears any active search, expands the target's group or parent, and selects the owning process. If the target is a hidden system process, **Hide system processes** turns off automatically. Press Esc or right-click while dragging to cancel.
 
 Packaged app (MSIX) windows and unresponsive windows resolve to their actual application process rather than a host or Desktop Window Manager.
 
@@ -436,7 +436,7 @@ Right-clicking a single process offers **Create memory dump file** and **Debug**
 
 Like Windows Task Manager, **Create memory dump file** writes the process's full memory, threads, and modules to the temporary folder (`%TEMP%`). The file is named after the image name plus `.DMP`, or `Name (2).DMP`, `Name (3).DMP`, and so on if a file already exists.
 
-Argus snapshots the process first and writes from the snapshot so the process pauses only briefly; if snapshotting is unavailable, it dumps directly while keeping the process paused during the write. Snapshot-based dumps also include handles and their types (without handle names).
+MoonTask snapshots the process first and writes from the snapshot so the process pauses only briefly; if snapshotting is unavailable, it dumps directly while keeping the process paused during the write. Snapshot-based dumps also include handles and their types (without handle names).
 
 A notification tracks progress and displays the final path on completion, with **Open file location** to highlight the dump file; see [Open file location](#open-file-location). Dumps of large processes can reach several gigabytes and take seconds to minutes.
 
@@ -449,11 +449,11 @@ Local Security Authority (`lsass.exe`) holds sign-in credentials and reading its
 > [!CAUTION]
 > Save the program's work before debugging: the process may pause during debugging and exit when debugging ends, losing unsaved data.
 
-After confirmation, Argus launches the registered debugger attached to the process. Critical system processes, Desktop Window Manager (`dwm.exe`), and Argus's privileged service cannot be debugged.
+After confirmation, MoonTask launches the registered debugger attached to the process. Critical system processes, Desktop Window Manager (`dwm.exe`), and MoonTask's privileged service cannot be debugged.
 
 ### Required Permissions
 
-Both actions execute with Argus's own permissions and do not go through the privileged service:
+Both actions execute with MoonTask's own permissions and do not go through the privileged service:
 
 - With standard permissions (even with the privileged service enabled), you can only dump or debug non-elevated processes in the current account.
 - Running as administrator also allows dumping or debugging other users' processes, system service processes, and elevated processes.
@@ -461,13 +461,13 @@ Both actions execute with Argus's own permissions and do not go through the priv
 
 ## Resource Leak Alerts
 
-Every 30 seconds, Argus records each process's handle count, live child process count, and CPU time for the last 60 minutes to flag three potential leaks:
+Every 30 seconds, MoonTask records each process's handle count, live child process count, and CPU time for the last 60 minutes to flag three potential leaks:
 
 - **Handle leak**: A process holds over 100,000 handles (excluding the System process), or after 10 minutes of observation its handle floor keeps climbing by at least 1,000 handles and at least 50% of its starting value. One-time spikes such as opening many windows do not trigger it.
 - **Child process buildup**: A process's live child count climbs steadily during observation, gaining at least 10 children and currently holding at least 15.
 - **Leftover processes**: More than 5 processes of the same program have an exited parent and have used no CPU for at least 10 minutes. Processes with taskbar windows and Windows components are excluded.
 
-Detection starts when Argus launches; the two growth-based checks require at least 10 minutes of observation.
+Detection starts when MoonTask launches; the two growth-based checks require at least 10 minutes of observation.
 
 ### Badges and Explanations
 

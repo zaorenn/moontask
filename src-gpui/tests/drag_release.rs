@@ -9,6 +9,13 @@ use gpui_test::{
 };
 use std::cell::Cell;
 use std::rc::Rc;
+use std::sync::{Mutex, MutexGuard, PoisonError};
+
+/// The count of cancelled drags is one for the whole process: tests that read it take turns.
+static TURN: Mutex<()> = Mutex::new(());
+fn turn() -> MutexGuard<'static, ()> {
+    TURN.lock().unwrap_or_else(PoisonError::into_inner)
+}
 
 struct Payload;
 
@@ -73,6 +80,7 @@ fn dragging(cx: &mut TestAppContext) -> (VisualTestContext, Rc<Cell<usize>>) {
 
 #[test]
 fn a_move_with_no_button_held_cancels_the_drag_before_it_is_dispatched() {
+    let _turn = turn();
     let mut cx = TestAppContext::single();
     let (mut visual, moves) = dragging(&mut cx);
     let cancelled = visual.update(|_, cx| cx.cancelled_drags());
@@ -89,6 +97,7 @@ fn a_move_with_no_button_held_cancels_the_drag_before_it_is_dispatched() {
 
 #[test]
 fn moves_with_the_button_held_keep_the_drag() {
+    let _turn = turn();
     let mut cx = TestAppContext::single();
     let (mut visual, _) = dragging(&mut cx);
     let cancelled = visual.update(|_, cx| cx.cancelled_drags());
@@ -110,6 +119,7 @@ fn moves_with_the_button_held_keep_the_drag() {
 
 #[test]
 fn a_window_that_stops_being_active_cancels_the_drag() {
+    let _turn = turn();
     let mut cx = TestAppContext::single();
     let (mut visual, _) = dragging(&mut cx);
     let cancelled = visual.update(|_, cx| cx.cancelled_drags());

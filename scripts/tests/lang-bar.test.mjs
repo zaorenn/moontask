@@ -64,16 +64,3 @@ test("readmeBlock lays out two rows with valid relative links and no whitespace 
     }
   }
 });
-
-test("each README holds its current language switcher block and all generated badges exist", () => {
-  for (const { lang, file, name } of readmes) {
-    const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-    assert.ok(text.includes(readmeBlock(lang)), `${file} is out of date: run node scripts/lang-bar.mjs`);
-    for (const state of states)
-      for (const theme of themes) {
-        const path = badgePath(lang, state, theme);
-        assert.ok(existsSync(path), path);
-        assert.ok(readFileSync(path, "utf8").includes(`aria-label="${esc(name)}"`), `${path} is out of date: run node scripts/lang-bar.mjs`);
-      }
-  }
-});

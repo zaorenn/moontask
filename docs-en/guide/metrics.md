@@ -47,7 +47,7 @@ Windows Search Indexer (`SearchIndexer.exe`) also accumulates significant reads 
 
 ## Power Usage Estimation
 
-**Power usage** and **Power usage trend** estimate power draw from each process's CPU, GPU, and disk activity. Because Windows does not document its exact formula for these columns, Argus computes its own estimate; weights and thresholds are documented under `power.rs` in [Power usage](../architecture/core/process.md#power-usage).
+**Power usage** and **Power usage trend** estimate power draw from each process's CPU, GPU, and disk activity. Because Windows does not document its exact formula for these columns, MoonTask computes its own estimate; weights and thresholds are documented under `power.rs` in [Power usage](../architecture/core/process.md#power-usage).
 
 Estimated levels represent relative consumption rather than measured wattage and may differ from Windows Task Manager.
 

@@ -38,7 +38,6 @@ use crate::settings::{UpdateChannel, UpdateRoute};
 pub(crate) const REPO: &str = "https://github.com/zaorenn/moontask";
 /// Public GitHub proxies that served release downloads byte for byte when
 /// they were picked (2026-10). They come and go; users can enter their own.
-pub use argus_app::config::PROXY_PRESETS;
 /// Passed to the app the installer relaunches.
 pub const UPDATED_ARG: &str = "--updated";
 /// Left by an update started while the window was hidden: the relaunched app
@@ -349,21 +348,9 @@ fn on_github(url: &Url) -> bool {
 
 fn sources(route: UpdateRoute, proxy: &str) -> Vec<ReleaseSource> {
     match route {
-        UpdateRoute::Direct => vec![ReleaseSource::GitHub],
-        UpdateRoute::Proxy => vec![ReleaseSource::Proxy(proxy.into())],
-        UpdateRoute::Auto => {
-            let mut all = vec![
-                ReleaseSource::GitHub,
-                ReleaseSource::Proxy(proxy.into()),
-            ];
-            all.extend(
-                PROXY_PRESETS
-                    .into_iter()
-                    .filter(|preset| *preset != proxy)
-                    .map(|preset| ReleaseSource::Proxy(preset.into())),
-            );
-            all
-        }
+        // Somebody else's server is asked only when the user names one.
+        UpdateRoute::Proxy if !proxy.is_empty() => vec![ReleaseSource::Proxy(proxy.into())],
+        UpdateRoute::Auto | UpdateRoute::Direct | UpdateRoute::Proxy => vec![ReleaseSource::GitHub],
     }
 }
 
@@ -1514,26 +1501,24 @@ mod tests {
             sources(UpdateRoute::Proxy, proxy),
             vec![ReleaseSource::Proxy(proxy.into())]
         );
-        let auto = sources(UpdateRoute::Auto, PROXY_PRESETS[1]);
-        assert_eq!(auto[0], ReleaseSource::GitHub);
-        assert_eq!(auto[1], ReleaseSource::Proxy(PROXY_PRESETS[1].into()));
-        assert_eq!(auto.len(), 1 + PROXY_PRESETS.len());
+        assert_eq!(sources(UpdateRoute::Auto, proxy), vec![ReleaseSource::GitHub]);
+        assert_eq!(sources(UpdateRoute::Proxy, ""), vec![ReleaseSource::GitHub]);
     }
 
     #[test]
     fn proxies_prefix_the_github_url() {
         let url = via(
             "https://github.com/a/b/x.json",
-            Some("https://gh-proxy.com/"),
+            Some("https://proxy.example/"),
         )
         .unwrap();
         assert_eq!(
             url.as_str(),
-            "https://gh-proxy.com/https://github.com/a/b/x.json"
+            "https://proxy.example/https://github.com/a/b/x.json"
         );
         assert_eq!(
-            ReleaseSource::Proxy("https://gh-proxy.com/".into()).label(),
-            "gh-proxy.com"
+            ReleaseSource::Proxy("https://proxy.example/".into()).label(),
+            "proxy.example"
         );
         assert_eq!(ReleaseSource::GitHub.label(), "GitHub");
     }

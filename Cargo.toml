@@ -9,13 +9,13 @@ gpui-pre = { path = "vendor/gpui-pre" }
 gpui-pre-windows = { path = "vendor/gpui-pre-windows" }
 
 [workspace.package]
-version = "0.8.2"
+version = "0.8.4"
 edition = "2024"
 rust-version = "1.100.0"
 license = "AGPL-3.0-or-later"
 authors = ["Argus contributors"]
-repository = "https://github.com/Ray-lea/Argus"
-homepage = "https://argustask.com"
+repository = "https://github.com/zaorenn/moontask"
+homepage = "https://github.com/zaorenn/moontask"
 
 [workspace.dependencies]
 # Shared Windows API features used by collection, services and the native host.

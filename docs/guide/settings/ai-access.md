@@ -1,18 +1,18 @@
 # AI 访问
 
-本页说明设置页 **AI 访问**分组：允许本机的 AI 客户端通过 MCP 只读查询 Argus 的数据，在客户端中添加 Argus 的方法（交给 AI 客户端自行配置或手动添加），可查询与不提供的数据，以及无法查询时的提示。
+本页说明设置页 **AI 访问**分组：允许本机的 AI 客户端通过 MCP 只读查询 MoonTask 的数据，在客户端中添加 MoonTask 的方法（交给 AI 客户端自行配置或手动添加），可查询与不提供的数据，以及无法查询时的提示。
 
 ## 开关与状态
 
-**允许 AI 客户端访问**默认关闭。开启后，Argus 在本机创建一个仅供当前 Windows 用户访问的命名管道，供 AI 客户端查询；关闭后立即移除该管道。管道不接受其他计算机的连接。
+**允许 AI 客户端访问**默认关闭。开启后，MoonTask 在本机创建一个仅供当前 Windows 用户访问的命名管道，供 AI 客户端查询；关闭后立即移除该管道。管道不接受其他计算机的连接。
 
-AI 客户端只能读取数据，不能结束进程、更改服务、启动项或设置。进程与性能读数取自最近一次采样，历史工具查询已保存的记录，服务与启动项在查询时读取当前列表。查询不会让 Argus 额外采样。
+AI 客户端只能读取数据，不能结束进程、更改服务、启动项或设置。进程与性能读数取自最近一次采样，历史工具查询已保存的记录，服务与启动项在查询时读取当前列表。查询不会让 MoonTask 额外采样。
 
-关闭时，下方的访问状态与添加方式收起，开启后展开。**访问状态**卡片显示开关是否生效，以及 Argus 本次启动后最近一次被查询的时间和发起查询的客户端。无法创建管道时显示错误代码，关闭后重新开启即可重试。
+关闭时，下方的访问状态与添加方式收起，开启后展开。**访问状态**卡片显示开关是否生效，以及 MoonTask 本次启动后最近一次被查询的时间和发起查询的客户端。无法创建管道时显示错误代码，关闭后重新开启即可重试。
 
 ## 在 AI 客户端中添加 Argus
 
-AI 客户端以 stdio 方式启动 `argus.exe --mcp`。该进程不显示窗口，不请求管理员权限，经标准输入输出与客户端通信，再向正在运行的 Argus 查询。查询期间 Argus 须保持运行，可在托盘中常驻。
+AI 客户端以 stdio 方式启动 `argus.exe --mcp`。该进程不显示窗口，不请求管理员权限，经标准输入输出与客户端通信，再向正在运行的 MoonTask 查询。查询期间 MoonTask 须保持运行，可在托盘中常驻。
 
 可执行命令或编辑文件的 AI 客户端（例如编程助手）可自行完成配置：
 
@@ -60,7 +60,7 @@ AI 客户端可调用以下工具：
 
 历史工具读取[数据与历史](data.md)中保存的记录。关闭**记录历史**后，仍可查询已保存的记录。
 
-Argus 以管理员身份运行时，回答包含 Argus 以该身份读取到的数据，例如普通权限下不可见的计划任务。
+MoonTask 以管理员身份运行时，回答包含 MoonTask 以该身份读取到的数据，例如普通权限下不可见的计划任务。
 
 ## 不提供的数据
 
@@ -76,13 +76,13 @@ Argus 以管理员身份运行时，回答包含 Argus 以该身份读取到的�
 
 ## 无法查询时的提示
 
-`argus.exe --mcp` 无法从 Argus 取得回答时，以英文告诉 AI 客户端原因：
+`argus.exe --mcp` 无法从 MoonTask 取得回答时，以英文告诉 AI 客户端原因：
 
 | 提示 | 原因 | 处理 |
 | --- | --- | --- |
-| `Argus is not running.` | Argus 未运行 | 启动 Argus |
-| `AI access is turned off in Argus.` | **允许 AI 客户端访问**已关闭 | 在设置页开启 |
-| `Argus is busy answering another request.` | 正在回答其他客户端的查询 | 稍后重试 |
-| `Argus did not answer: it answers only programs of the same Windows user that are not sandboxed.` | AI 客户端以其他 Windows 用户身份运行，或运行在沙盒、低完整性级别中 | 以运行 Argus 的用户身份在沙盒外启动 AI 客户端 |
-| `Argus answered in a form this program cannot read.` | 更新后，正在运行的 Argus 与 `argus.exe` 的版本不同 | 重新启动 Argus |
-| `Argus has not taken its first sample yet.` | Argus 刚刚启动 | 稍后重试 |
+| `MoonTask is not running.` | MoonTask 未运行 | 启动 MoonTask |
+| `AI access is turned off in MoonTask.` | **允许 AI 客户端访问**已关闭 | 在设置页开启 |
+| `MoonTask is busy answering another request.` | 正在回答其他客户端的查询 | 稍后重试 |
+| `MoonTask did not answer: it answers only programs of the same Windows user that are not sandboxed.` | AI 客户端以其他 Windows 用户身份运行，或运行在沙盒、低完整性级别中 | 以运行 MoonTask 的用户身份在沙盒外启动 AI 客户端 |
+| `MoonTask answered in a form this program cannot read.` | 更新后，正在运行的 MoonTask 与 `argus.exe` 的版本不同 | 重新启动 MoonTask |
+| `MoonTask has not taken its first sample yet.` | MoonTask 刚刚启动 | 稍后重试 |

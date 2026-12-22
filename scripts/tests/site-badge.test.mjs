@@ -70,15 +70,3 @@ test("a still badge holds one window of samples and no animation", () => {
   assert.equal(all.at(-1)[4], 104);
   assert.doesNotMatch(svg, /@keyframes/);
 });
-
-test("each README links its own badges to the website, and the badges were written with the README's words", () => {
-  for (const { lang, file, label } of readmes) {
-    const text = readFileSync(file, "utf8");
-    assert.ok(text.includes(readmeLink(lang) + "\n") || text.includes(readmeLink(lang) + "\r\n"), `${file} lacks ${readmeLink(lang)}`);
-    for (const theme of themes) {
-      const path = badgePath(lang, theme);
-      assert.ok(existsSync(path), path);
-      assert.match(readFileSync(path, "utf8"), new RegExp(`aria-label="${esc(label)}"`), `${path} is out of date: run node scripts/site-badge.mjs`);
-    }
-  }
-});

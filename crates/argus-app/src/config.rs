@@ -1,9 +1,4 @@
 //! Release metadata shared by the application adapters.
-pub const PROXY_PRESETS: [&str; 3] = [
-    "https://gh-proxy.com/",
-    "https://gh-proxy.org/",
-    "https://ghfast.top/",
-];
 static MANIFEST: std::sync::OnceLock<serde_json::Value> = std::sync::OnceLock::new();
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]

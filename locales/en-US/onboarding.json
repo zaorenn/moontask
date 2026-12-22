@@ -60,11 +60,6 @@
     "stable": "Stable",
     "beta": "Beta",
     "betaHint": "Beta also receives pre-releases: new features sooner, but possibly less stable.",
-    "route": "Download source",
-    "routeAuto": "Automatic",
-    "routeDirect": "GitHub only",
-    "routeProxy": "GitHub proxy only",
-    "proxyNotice": "GitHub proxies are run by third parties and can see this PC's IP address and the files it downloads. Installers must pass signature and version checks.",
     "unavailable": "This version can't update itself."
   },
   "privilege": {

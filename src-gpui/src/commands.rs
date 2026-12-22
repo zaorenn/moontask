@@ -51,8 +51,8 @@ pub use settings::{
     set_whats_new, suspend_hotkey,
 };
 pub use updates::{
-    check_update, install_update, open_channel, open_community, open_download_page, open_help,
-    open_homepage, open_latest_release, open_project_page, open_release_page, open_repository,
+    check_update, install_update, open_download_page, open_help,
+    open_latest_release, open_project_page, open_release_page, open_repository,
     open_sensor_driver_page, set_update_settings, update_status,
 };
 
@@ -703,70 +703,6 @@ mod tests {
             "{log:#?}"
         );
         assert!(log.iter().all(|line| !line.contains(&name)));
-    }
-
-    #[test]
-    fn the_download_page_follows_the_interface_language() {
-        use argus_core::i18n::Locale;
-        // The website keeps Simplified Chinese at its root.
-        assert_eq!(
-            app_commands::website_page("https://argustask.com", Locale::ZhCn, "/download/"),
-            "https://argustask.com/download/"
-        );
-        assert_eq!(
-            app_commands::website_page("https://argustask.com/", Locale::ZhTw, "/download/"),
-            "https://argustask.com/zh-TW/download/"
-        );
-        // The website has no Hebrew pages: Hebrew opens the English ones.
-        assert_eq!(
-            app_commands::website_page("https://argustask.com", Locale::HeIl, "/download/"),
-            app_commands::website_page("https://argustask.com", Locale::EnUs, "/download/")
-        );
-        // Every language the website offers has its own address.
-        let pages = Locale::ALL
-            .iter()
-            .filter(|locale| !matches!(locale, Locale::PtBr | Locale::HeIl | Locale::ArSa))
-            .map(|locale| {
-                app_commands::website_page("https://argustask.com", *locale, "/download/")
-            })
-            .collect::<std::collections::HashSet<_>>();
-        assert_eq!(pages.len(), Locale::ALL.len() - 3);
-        assert_eq!(
-            app_commands::website_page("https://argustask.com", Locale::KoKr, "/download/"),
-            "https://argustask.com/ko/download/"
-        );
-    }
-
-    #[test]
-    fn the_link_cards_open_only_their_own_pages() {
-        use argus_core::i18n::Locale;
-        let page = |locale, name| {
-            app_commands::project_page("https://argustask.com/", updater::REPO, locale, name)
-        };
-        assert_eq!(
-            page(Locale::EnUs, "changelog").as_deref(),
-            Some("https://argustask.com/en/changelog/")
-        );
-        assert_eq!(
-            page(Locale::ZhCn, "download").as_deref(),
-            Some("https://argustask.com/download/")
-        );
-        // The guide has one language: every interface opens the same page.
-        assert_eq!(page(Locale::JaJp, "guide"), page(Locale::ZhCn, "guide"));
-        assert_eq!(
-            page(Locale::ZhCn, "guide").as_deref(),
-            Some("https://argustask.com/docs/guide/")
-        );
-        for name in ["issues", "discussions", "releases"] {
-            let address = page(Locale::DeDe, name).expect("repository page");
-            assert!(
-                address.starts_with(&format!("{}/", updater::REPO)),
-                "{address}"
-            );
-        }
-        // Nothing else, so a request cannot name an address of its own.
-        assert_eq!(page(Locale::ZhCn, "https://example.com"), None);
-        assert_eq!(page(Locale::ZhCn, ""), None);
     }
 
     /// The saved settings cannot be read at start: what they decide is held

@@ -546,15 +546,8 @@
     "route": {
       "label": "Download source",
       "desc": "GitHub proxies are run by third parties and can see this PC's IP address and the files it downloads. Installers must pass signature and version checks.",
-      "auto": "Automatic (GitHub, official mirror, then proxies)",
       "direct": "GitHub only",
       "proxy": "GitHub proxy only"
-    },
-    "proxy": {
-      "label": "GitHub proxy",
-      "fallback": "If GitHub and the official mirror are unavailable, MoonTask tries this proxy, then the other built-in proxies.",
-      "only": "All update requests go through this proxy.",
-      "custom": "Custom…"
     },
     "custom": {
       "title": "Custom proxy",
@@ -581,16 +574,10 @@
     "quit": "Exit MoonTask",
     "support": "Project and support",
     "links": {
-      "website": {
-        "title": "MoonTask website",
-        "download": "Download",
-        "guide": "User guide",
-        "changelog": "Changelog"
-      },
       "repository": {
         "title": "GitHub repository",
+        "guide": "User guide",
         "issues": "Issues",
-        "discussions": "Discussions",
         "releases": "Releases"
       }
     },
@@ -598,20 +585,6 @@
       "title": "Welcome guide",
       "desc": "Go through the essential settings and tips again.",
       "open": "Open guide"
-    },
-    "community": {
-      "title": "Feedback and community",
-      "desc": "Join the QQ group {group} to report problems, suggest features or share experiences with other users (in Chinese).",
-      "join": "Join QQ group",
-      "copy": "Copy group number",
-      "number": "group number"
-    },
-    "channel": {
-      "title": "Telegram channel",
-      "desc": "Join the Telegram channel {channel} for release updates and project news.",
-      "join": "Join channel",
-      "copy": "Copy link",
-      "link": "channel link"
     },
     "license": {
       "title": "License",

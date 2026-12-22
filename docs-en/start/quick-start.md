@@ -1,29 +1,29 @@
 # Quick start
 
-This guide walks through downloading, installing, and launching Argus for the first time, followed by basic tasks on the Processes, Performance, and History pages and keeping Argus running in the background.
+This guide walks through downloading, installing, and launching MoonTask for the first time, followed by basic tasks on the Processes, Performance, and History pages and keeping MoonTask running in the background.
 
 ## 1. Download and install
 
 The installed version supports in-app updates and is recommended for most users. Follow these steps to install:
 
-1. Open the [official download page](https://argustask.com/download/) and download the installer matching your PC's architecture: `Argus_<version>_x64-setup.exe` for x64 PCs or `Argus_<version>_arm64-setup.exe` for ARM64 PCs.
+1. Open the [official download page](https://github.com/zaorenn/moontask/releases/latest) and download the installer matching your PC's architecture: `MoonTask_<version>_x64-setup.exe` for x64 PCs or `MoonTask_<version>_arm64-setup.exe` for ARM64 PCs.
 2. Run the installer and approve the Windows administrator prompt.
 3. Click **Install** on the setup page.
-4. Once installation completes, click **Launch Argus**.
+4. Once installation completes, click **Launch MoonTask**.
 
-Argus can also be used without installing: the portable version is a single executable. See [Choosing a version](install.md#choosing-a-version) for differences between the two editions.
+MoonTask can also be used without installing: the portable version is a single executable. See [Choosing a version](install.md#choosing-a-version) for differences between the two editions.
 
 ## 2. Complete the welcome guide
 
-On first launch, Argus opens the welcome guide to configure the essentials:
+On first launch, MoonTask opens the welcome guide to configure the essentials:
 
 1. Display language and theme.
 2. Navigation position, interface animations, chart animations, and refresh rate.
-3. Starting when signing in to Windows, keeping Argus in the system tray when closed, and the shortcut to show or hide the window.
+3. Starting when signing in to Windows, keeping MoonTask in the system tray when closed, and the shortcut to show or hide the window.
 4. Tray icon style, plus whether to enable the taskbar monitor and desktop monitor.
 5. Automatic update checks, release notifications, update channel, and download source.
 6. Optional running as administrator, privileged service, and kernel sensors.
-7. Whether to replace Windows Task Manager with Argus.
+7. Whether to replace Windows Task Manager with MoonTask.
 8. Tips for common actions.
 
 Changes on each step are saved immediately. Click **Skip** or press Esc on any step to finish the guide; it can be reopened anytime from the **About** page.
@@ -68,7 +68,7 @@ Holding Ctrl pauses updates on the Processes and Performance pages, freezing the
 
 ## 6. Review history
 
-While running, Argus records a frame of readings every 5 seconds and keeps 30 days by default. Follow these steps to inspect a past moment:
+While running, MoonTask records a frame of readings every 5 seconds and keeps 30 days by default. Follow these steps to inspect a past moment:
 
 1. Press Ctrl+6 to open the **History** page.
 2. Click the time range button on the left side of the navigation bar to choose 5 minutes, 3 hours, 1 day, 3 days, or a custom range.
@@ -76,11 +76,11 @@ While running, Argus records a frame of readings every 5 seconds and keeps 30 da
 
 ## 7. Keep running in the background
 
-By default, closing the window leaves Argus in the notification area (system tray) so sampling, history recording, and rules keep working. The tray icon defaults to the app icon; changing it to **Trend**, **Share**, **Number**, or **Runner** in the welcome guide or on the **Components** page displays live CPU usage in the tray. Press Ctrl+Alt+Esc anytime to show or hide the window.
+By default, closing the window leaves MoonTask in the notification area (system tray) so sampling, history recording, and rules keep working. The tray icon defaults to the app icon; changing it to **Trend**, **Share**, **Number**, or **Runner** in the welcome guide or on the **Components** page displays live CPU usage in the tray. Press Ctrl+Alt+Esc anytime to show or hide the window.
 
 ## Frequently asked questions
 
-Here are common questions when getting started with Argus.
+Here are common questions when getting started with MoonTask.
 
 <details>
 <summary>Why is CPU temperature not shown?</summary>
@@ -90,9 +90,9 @@ CPU temperature is read from the processor's internal sensors and requires enabl
 </details>
 
 <details>
-<summary>Is Argus still running after closing the window?</summary>
+<summary>Is MoonTask still running after closing the window?</summary>
 
-Yes, by default the window hides to the system tray. To exit completely, right-click the tray icon to open the quick panel and click **Exit Argus**. Turning off **Keep in the system tray when closed** makes closing the window exit Argus immediately.
+Yes, by default the window hides to the system tray. To exit completely, right-click the tray icon to open the quick panel and click **Exit MoonTask**. Turning off **Keep in the system tray when closed** makes closing the window exit MoonTask immediately.
 
 </details>
 
@@ -110,4 +110,4 @@ Settings are stored in `%APPDATA%\dev.argus.taskmanager`, and history records an
 
 </details>
 
-For other questions, ask in [GitHub Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a) or follow the [Contributing guide](../../.github/CONTRIBUTING.md) to report a bug.
+For other questions, ask in [GitHub Discussions](https://github.com/zaorenn/moontask/issues) or follow the [Contributing guide](../../.github/CONTRIBUTING.md) to report a bug.

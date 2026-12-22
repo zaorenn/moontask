@@ -285,7 +285,7 @@ pub struct Settings {
     pub update_notify: bool,
     pub update_channel: UpdateChannel,
     pub update_route: UpdateRoute,
-    /// GitHub proxy prefix, e.g. `https://gh-proxy.com/`.
+    /// A GitHub proxy of the user's own, as a prefix such as `https://example.com/`; empty until one is given.
     pub update_proxy: String,
     /// Show what a new version changed on its first start; off, a notice
     /// says it was updated instead.
@@ -332,7 +332,7 @@ impl Default for Settings {
             update_notify: true,
             update_channel: UpdateChannel::default(),
             update_route: UpdateRoute::default(),
-            update_proxy: crate::config::PROXY_PRESETS[0].into(),
+            update_proxy: String::new(),
             whats_new: true,
             hardware_acceleration: true,
             graphics_adapter: GraphicsAdapter::default(),
@@ -1303,7 +1303,7 @@ mod tests {
                 "trayInterval": 30000, "hotkey": "Ctrl+Alt+Escape", "hotkeyEnabled": true,
                 "rules": [], "history": true, "kernelSensors": false, "updateCheck": true,
                 "updateChannel": "stable", "updateRoute": "auto",
-                "updateProxy": crate::config::PROXY_PRESETS[0], "whatsNew": true,
+                "updateProxy": "", "whatsNew": true,
             }))
             .unwrap(),
         )

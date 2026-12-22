@@ -549,15 +549,8 @@
     "route": {
       "label": "Origen de descarga",
       "desc": "Los proxies de GitHub son operados por terceros y pueden conocer la dirección IP de este equipo y los archivos que descarga. Los instaladores deben superar la comprobación de firma y de versión.",
-      "auto": "Automático (GitHub, espejo oficial, luego proxies)",
       "direct": "GitHub solamente",
       "proxy": "Solo mediante proxy de GitHub"
-    },
-    "proxy": {
-      "label": "Proxy de GitHub",
-      "fallback": "Si fallan GitHub y el servidor espejo oficial, MoonTask prueba este proxy y después los demás proxies integrados.",
-      "only": "Todas las solicitudes de actualización pasan por este proxy.",
-      "custom": "Personalizado…"
     },
     "custom": {
       "title": "Proxy personalizado",
@@ -584,16 +577,10 @@
     "quit": "Salir de MoonTask",
     "support": "Proyecto y soporte",
     "links": {
-      "website": {
-        "title": "Sitio web de MoonTask",
-        "download": "Descargar",
-        "guide": "Guía de uso",
-        "changelog": "Cambios"
-      },
       "repository": {
         "title": "Repositorio de GitHub",
+        "guide": "Guía de uso",
         "issues": "Incidencias",
-        "discussions": "Discusiones",
         "releases": "Versiones"
       }
     },
@@ -601,20 +588,6 @@
       "title": "Guía de bienvenida",
       "desc": "Revise nuevamente las configuraciones y consejos esenciales.",
       "open": "Abrir guía"
-    },
-    "community": {
-      "title": "Comentarios y comunidad",
-      "desc": "Únase al grupo de QQ {group} para comunicar problemas, proponer funciones o compartir experiencias con otros usuarios (en chino).",
-      "join": "Unirse al grupo de QQ",
-      "copy": "Copiar número de grupo",
-      "number": "número de grupo"
-    },
-    "channel": {
-      "title": "Canal de Telegram",
-      "desc": "Únase al canal de Telegram {channel} para recibir novedades de las versiones y del proyecto.",
-      "join": "Unirse al canal",
-      "copy": "Copiar enlace",
-      "link": "enlace del canal"
     },
     "license": {
       "title": "Licencia",

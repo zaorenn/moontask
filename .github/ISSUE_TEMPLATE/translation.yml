@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        用于应用界面、安装程序、更新日志和官网的译文，简体中文为源文案。也可直接提交拉取请求修改 `locales/`，规则见[多语言说明](https://github.com/Ray-lea/Argus/blob/main/docs/development/i18n.md)。可使用中文或英文。
+        用于应用界面、安装程序、更新日志和官网的译文，简体中文为源文案。也可直接提交拉取请求修改 `locales/`，规则见[多语言说明](https://github.com/zaorenn/moontask/blob/main/docs/development/i18n.md)。可使用中文或英文。
 
-        Use this form for the text in the app, the installer, the changelog and the website. Simplified Chinese is the source text. You can also send a pull request that changes `locales/`. Refer to the [localization guide](https://github.com/Ray-lea/Argus/blob/main/docs/development/i18n.md) (in Chinese). Write in Chinese or English.
+        Use this form for the text in the app, the installer, the changelog and the website. Simplified Chinese is the source text. You can also send a pull request that changes `locales/`. Refer to the [localization guide](https://github.com/zaorenn/moontask/blob/main/docs/development/i18n.md) (in Chinese). Write in Chinese or English.
   - type: dropdown
     id: language
     attributes:
@@ -55,4 +55,4 @@ body:
     id: screenshot
     attributes:
       label: 截图与版本（选填）/ Screenshot and version (optional)
-      description: 附上截图，注明 Argus 版本。文字截断或重叠时请一并注明界面缩放和字号。/ Attach a screenshot and give the Argus version. For cut-off or overlapping text, also give the UI scale and the font size.
+      description: 附上截图，注明 MoonTask 版本。文字截断或重叠时请一并注明界面缩放和字号。/ Attach a screenshot and give the MoonTask version. For cut-off or overlapping text, also give the UI scale and the font size.

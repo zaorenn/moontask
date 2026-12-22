@@ -2,12 +2,12 @@
 
 [简体中文](../CONTRIBUTING.md) · **繁體中文** · [English](CONTRIBUTING.en.md) · [Español](CONTRIBUTING.es.md) · [Deutsch](CONTRIBUTING.de.md) · [日本語](CONTRIBUTING.ja.md) · [한국어](CONTRIBUTING.ko.md) · [Français](CONTRIBUTING.fr.md) · [Русский](CONTRIBUTING.ru.md) · [Türkçe](CONTRIBUTING.tr.md)
 
-感謝關注 Argus。提交問題與提取要求之前，請先閱讀本頁。
+感謝關注 MoonTask。提交問題與提取要求之前，請先閱讀本頁。
 
 ## 回報問題
 
-- Issue 範本分為缺陷回報、讀數異常、功能建議與翻譯問題；使用疑問請在[討論區](https://github.com/Ray-lea/Argus/discussions/categories/q-a)發問。每個 Issue 僅寫一個問題或需求。
-- 缺陷回報與讀數異常需要診斷資訊：在**關於**頁按一下**複製診斷資訊**後貼上，內容包括版本、執行狀態、硬體與顯示設定。舊版本沒有此按鈕或 Argus 無法啟動時，請填寫 Argus 完整版本、Windows 版本與安裝方式。
+- Issue 範本分為缺陷回報、讀數異常、功能建議與翻譯問題；使用疑問請在[討論區](https://github.com/zaorenn/moontask/issues)發問。每個 Issue 僅寫一個問題或需求。
+- 缺陷回報與讀數異常需要診斷資訊：在**關於**頁按一下**複製診斷資訊**後貼上，內容包括版本、執行狀態、硬體與顯示設定。舊版本沒有此按鈕或 MoonTask 無法啟動時，請填寫 MoonTask 完整版本、Windows 版本與安裝方式。
 - 缺陷回報與讀數異常必須附上診斷記錄，未提供記錄的 Issue 將直接關閉。診斷記錄位於**關於 → 開啟記錄檔資料夾**；無法啟動時，可在檔案總管網址列輸入 `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics`。附上涵蓋問題時間的記錄檔，並註明發生時間與時區。整機凍結或藍畫面請使用既有記錄，不要為填寫表單再次觸發。
 - 安全性漏洞請勿公開提交，請依[安全政策](../SECURITY.md)（簡體中文）私下回報。
 

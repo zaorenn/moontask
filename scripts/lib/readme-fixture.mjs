@@ -47,7 +47,7 @@ const replacements = {
 };
 const shellIcon = new Set(["csrss", "dwm", "lsass", "services", "smss", "svchost", "wininit"]);
 const networkClients = new Set(["msedge.exe", "Code.exe", "QQ.exe", "cargo.exe", "svchost.exe", "msedgewebview2.exe"]);
-const icons = new Map([["argus", readFileSync("resources/icons/32x32.png")]]);
+const icons = new Map([["moontask", readFileSync("resources/icons/32x32.png")]]);
 for (const file of readdirSync(`${source}/readme-icons`).sort()) {
   icons.set(file.slice(0, -4), readFileSync(`${source}/readme-icons/${file}`));
 }

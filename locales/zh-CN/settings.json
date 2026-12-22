@@ -521,15 +521,8 @@
     "route": {
       "label": "下载线路",
       "desc": "加速代理由第三方提供，可获知本机的 IP 地址及所下载的文件；安装包须通过签名与版本号校验。",
-      "auto": "自动（GitHub、官方镜像、加速代理）",
       "direct": "仅连接 GitHub",
       "proxy": "仅使用加速代理"
-    },
-    "proxy": {
-      "label": "加速代理",
-      "fallback": "GitHub 和官方镜像均连接失败时，依次尝试此代理和其他内置代理。",
-      "only": "所有更新请求均经由此代理。",
-      "custom": "自定义…"
     },
     "custom": {
       "title": "自定义代理",
@@ -556,16 +549,10 @@
     "quit": "退出 MoonTask",
     "support": "项目与支持",
     "links": {
-      "website": {
-        "title": "MoonTask 官网",
-        "download": "下载",
-        "guide": "使用指南",
-        "changelog": "更新日志"
-      },
       "repository": {
         "title": "GitHub 仓库",
+        "guide": "使用指南",
         "issues": "问题反馈",
-        "discussions": "讨论区",
         "releases": "发行版"
       }
     },
@@ -573,20 +560,6 @@
       "title": "首次启动引导",
       "desc": "重新查看常用设置与使用提示。",
       "open": "打开引导"
-    },
-    "community": {
-      "title": "交流与反馈",
-      "desc": "加入 QQ 群 {group}，反馈问题、提出建议或交流使用心得。",
-      "join": "加入 QQ 群",
-      "copy": "复制群号",
-      "number": "群号"
-    },
-    "channel": {
-      "title": "Telegram 频道",
-      "desc": "加入 Telegram 频道 {channel}，获取版本更新与项目动态。",
-      "join": "加入频道",
-      "copy": "复制链接",
-      "link": "频道链接"
     },
     "license": {
       "title": "许可证",

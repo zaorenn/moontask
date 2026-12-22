@@ -1,20 +1,20 @@
 # System Tray, Monitors, and Shortcuts
 
-This page explains how Argus behaves while running in the system tray, along with the tray icon, hover card, quick panel, Desktop monitor, Taskbar monitor, and Components page settings.
+This page explains how MoonTask behaves while running in the system tray, along with the tray icon, hover card, quick panel, Desktop monitor, Taskbar monitor, and Components page settings.
 
 ## Running in the Background
 
-By default, closing the Argus window keeps it running in the system tray. Tray-related settings are gathered on the [Components page](#components-page) (Ctrl+7).
+By default, closing the MoonTask window keeps it running in the system tray. Tray-related settings are gathered on the [Components page](#components-page) (Ctrl+7).
 
 ### Showing and Hiding the Window
 
-Click the tray icon or press Ctrl+Alt+Esc to show or hide the window; the shortcut can be changed or disabled in [Settings](settings/shortcuts.md#global-shortcut). When the tray icon has keyboard focus, pressing Enter or Space also toggles the window. Whether Argus hides depends on how it was triggered:
+Click the tray icon or press Ctrl+Alt+Esc to show or hide the window; the shortcut can be changed or disabled in [Settings](settings/shortcuts.md#global-shortcut). When the tray icon has keyboard focus, pressing Enter or Space also toggles the window. Whether MoonTask hides depends on how it was triggered:
 
 - Clicking the tray icon hides the window if it is not covered by another window.
 - Pressing the shortcut hides the window only if it is currently the active foreground window.
-- If the window is covered, minimized, or on another virtual desktop, Argus brings it to the front.
+- If the window is covered, minimized, or on another virtual desktop, MoonTask brings it to the front.
 
-Launching Argus again while an instance is running shows the existing window. Enabling **Start when signing in to Windows** launches Argus with `--hidden` so it starts quietly in the tray.
+Launching MoonTask again while an instance is running shows the existing window. Enabling **Start when signing in to Windows** launches MoonTask with `--hidden` so it starts quietly in the tray.
 
 When [Run as administrator](settings/permissions.md#run-as-administrator) is enabled, all of these entry points share that authorization and sign-in autostart still remains hidden; this authorization is independent of the privileged service.
 
@@ -24,7 +24,7 @@ While hidden in the tray, UI rendering pauses while sampling, history recording,
 
 While the Desktop monitor or Taskbar monitor is visible, sampling follows **Refresh rate** even if the main window is minimized or hidden in the tray, so readings and history update at the foreground cadence; minimized and tray refresh intervals do not apply during that time.
 
-When the window hides or minimizes, Argus immediately releases renderer caches and shrinks decoded icons; after 10 minutes by default, it also releases chart bitmaps, remaining decoded icons, component previews, and idle tray overlays, and returns unused memory to the OS, redrawing charts when the window reopens. This delay can be adjusted or disabled in [Data and history](settings/data.md#free-memory-when-hidden).
+When the window hides or minimizes, MoonTask immediately releases renderer caches and shrinks decoded icons; after 10 minutes by default, it also releases chart bitmaps, remaining decoded icons, component previews, and idle tray overlays, and returns unused memory to the OS, redrawing charts when the window reopens. This delay can be adjusted or disabled in [Data and history](settings/data.md#free-memory-when-hidden).
 
 For how tray CPU, GPU, and memory overhead is measured, see [Performance measurement](../development/performance.md).
 
@@ -32,7 +32,7 @@ For how tray CPU, GPU, and memory overhead is measured, see [Performance measure
 
 The tray icon defaults to **App icon** and can be switched from the **Tray icon** dropdown on the Components page:
 
-- **Trend**: Each column of dots in the Argus emblem represents one sample, lighting from bottom to top according to CPU usage. The rightmost column is newest in the accent color, shifting left on each update.
+- **Trend**: Each column of dots in the MoonTask emblem represents one sample, lighting from bottom to top according to CPU usage. The rightmost column is newest in the accent color, shifting left on each update.
 - **Share**: Lights a proportionate number of dots for current CPU usage—25 dots (4% each) at 16–24 px, or 100 dots (1% each) at 32 px.
 - **Number**: Displays the CPU usage percentage as digits.
 - **Runner**: Cycles a 5-frame cat silhouette at a frame interval between 25 ms and 500 ms based on CPU usage, colored by memory usage (taskbar text color below 70%, amber from 70%, red from 90%).
@@ -62,11 +62,11 @@ Right-clicking the tray icon (or pressing the Menu key while it has focus) opens
 - Version number at the top; when an update is ready, an **Update** button opens the update dialog.
 - Four live cards for CPU, memory, GPU, and network, each with a 60-sample curve; click any card to jump to that device on the Performance page.
 - The three busiest processes by CPU; click any process to locate it on the Processes page.
-- Footer actions for **Open Argus**, Pause/Resume updates, **Tray settings** (opens Components), and **Exit Argus**.
+- Footer actions for **Open MoonTask**, Pause/Resume updates, **Tray settings** (opens Components), and **Exit MoonTask**.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/tray-panel-en-dark.png">
-<img src="../../docs/images/guide/tray-panel-en-light.png" alt="Quick panel: Argus title and version at the top, four live cards with curves for CPU, memory, GPU, and network in the middle, the top three CPU-consuming processes below, and Open Argus, Pause updates, Tray settings, and Exit Argus buttons at the bottom">
+<img src="../../docs/images/guide/tray-panel-en-light.png" alt="Quick panel: MoonTask title and version at the top, four live cards with curves for CPU, memory, GPU, and network in the middle, the top three CPU-consuming processes below, and Open MoonTask, Pause updates, Tray settings, and Exit MoonTask buttons at the bottom">
 </picture>
 
 Click outside the panel, press Esc, or right-click the tray icon again to dismiss it. You can right-click immediately to reopen it without waiting.
@@ -75,7 +75,7 @@ When the tray icon is inside the **Show hidden icons** overflow flyout, the hove
 
 ### Tray Menu
 
-**Right-clicking the tray icon** on the Components page can be switched to **Menu**, which lists only **Open Argus**, **Update to x.y.z** (when an update is ready), and **Exit Argus**.
+**Right-clicking the tray icon** on the Components page can be switched to **Menu**, which lists only **Open MoonTask**, **Update to x.y.z** (when an update is ready), and **Exit MoonTask**.
 
 ## Desktop Monitor
 
@@ -152,7 +152,7 @@ When first enabled, the Desktop monitor appears at the top-right corner of the p
 
 When layout, style, or readings change, the window resizes while anchoring its right edge if positioned on the right half of the display (or its left edge otherwise), staying within the work area.
 
-Clicking does not steal focus from the active window. Double-click to open Argus, or right-click to open its menu: **Open Argus**, **Layout** (List panel, Curves panel, Gauges panel, or Strip), **Always on top**, **Lock position**, **Component settings…**, and **Turn off desktop monitor**.
+Clicking does not steal focus from the active window. Double-click to open MoonTask, or right-click to open its menu: **Open MoonTask**, **Layout** (List panel, Curves panel, Gauges panel, or Strip), **Always on top**, **Lock position**, **Component settings…**, and **Turn off desktop monitor**.
 
 Hovering briefly over a device group opens that device's [Detail card](#detail-cards) beside the window—to the right of a panel (or left if space is tight) aligned with the group top, or below a strip or wide short panel (above if space is tight) centered on the group.
 
@@ -202,7 +202,7 @@ Click the font name on the **Font** card to open the font picker, which shares t
 
 Numbers render with tabular digits, and missing glyphs fall back to system fonts for the current display language. Changing the font recalculates reserved widths for all readings.
 
-If a saved font is missing (uninstalled or synced from another PC), is a symbol font, or lacks Latin letters, the Taskbar monitor falls back to the default font and explains why in red on the card while keeping your saved setting so it resumes automatically once the font is installed and Argus restarts. Fonts are stored by English family name so switching display language does not affect them.
+If a saved font is missing (uninstalled or synced from another PC), is a symbol font, or lacks Latin letters, the Taskbar monitor falls back to the default font and explains why in red on the card while keeping your saved setting so it resumes automatically once the font is installed and MoonTask restarts. Fonts are stored by English family name so switching display language does not affect them.
 
 ### Number Format
 
@@ -264,7 +264,7 @@ On the native Windows 11 taskbar, readings avoid overlapping the Start button an
 
 When taskbar buttons are left-aligned (or top-aligned vertically), readings sit next to the tray after the Start button and may overlap part of the taskbar button strip.
 
-On Windows 10 or StartAllBack enhanced classic taskbars, the monitor uses the space yielded by the task button area, hides temporarily if not even one item fits, shifts as the tray grows or shrinks, and returns its space when turned off or when Argus exits.
+On Windows 10 or StartAllBack enhanced classic taskbars, the monitor uses the space yielded by the task button area, hides temporarily if not even one item fits, shifts as the tray grows or shrinks, and returns its space when turned off or when MoonTask exits.
 
 Whenever space is tight, only complete readings are shown (both disk rates or both network rates show or hide together), followed by `+N` (below on vertical taskbars) for hidden readings, omitting `+N` too if it cannot fit. Hidden readings remain accessible from the card and panel; see [Clicking and panel](#clicking-and-panel).
 
@@ -272,7 +272,7 @@ If Windows Explorer restarts, the monitor reattaches automatically; moving the t
 
 ### Clicking and Panel
 
-Click the Taskbar monitor to show or hide the Argus window, just like clicking the tray icon. Hovering highlights the hovered reading (each row in two-row Labels, both rates together for disk/network, or the whole tile/capsule/`+N`; Battery and Up time have no card and do not highlight) and after a short pause opens that device's [Detail card](#detail-cards) above it. Hovering `+N` lists all hidden readings by full name in the taskbar's number format, capped to the display work area with scrolling if needed.
+Click the Taskbar monitor to show or hide the MoonTask window, just like clicking the tray icon. Hovering highlights the hovered reading (each row in two-row Labels, both rates together for disk/network, or the whole tile/capsule/`+N`; Battery and Up time have no card and do not highlight) and after a short pause opens that device's [Detail card](#detail-cards) above it. Hovering `+N` lists all hidden readings by full name in the taskbar's number format, capped to the display work area with scrolling if needed.
 
 Adjacent readings belonging to the same device share one highlight block and open one combined card above the block (for example, adjacent CPU utilization, temperature, and power merge into a single highlight, and adjacent Capsules or Curves tiles brighten together).
 
@@ -314,17 +314,17 @@ Settings in the System tray section:
 | Tray icon | App icon (default), Trend, Share, Number, Runner | Visual style of the tray icon; see [Tray icon](#tray-icon) |
 | Hover card | On (default), Off | Toggle rich hover card vs. system tooltip; see [Hover card and quick panel](#hover-card-and-quick-panel) |
 | Right-clicking the tray icon | Quick panel (default), Menu | Action when right-clicking the tray icon |
-| Keep in the system tray when closed | On (default), Off | When off, closing the window exits Argus |
+| Keep in the system tray when closed | On (default), Off | When off, closing the window exits MoonTask |
 | Reopen from tray | Keep current page (default), Open default page | Which page appears when reopening from the tray |
 | Refresh interval in the tray | Every 0.5, 1, 2, 5 (default), 10, or 30 s | Sampling interval while hidden in the tray |
 
-When **Keep in the system tray when closed** is on, Argus samples at **Refresh interval in the tray** while hidden, keeping history and rules active.
+When **Keep in the system tray when closed** is on, MoonTask samples at **Refresh interval in the tray** while hidden, keeping history and rules active.
 
 ### Reopen From Tray
 
-**Reopen from tray** applies only after the window was hidden to the tray—when reopened via the global shortcut, tray icon, quick panel, tray menu, or launching Argus again. Restoring from minimized or focusing an already-visible window always keeps the current page.
+**Reopen from tray** applies only after the window was hidden to the tray—when reopened via the global shortcut, tray icon, quick panel, tray menu, or launching MoonTask again. Restoring from minimized or focusing an already-visible window always keeps the current page.
 
-If an open dialog is pending, Argus keeps that page so you can finish your action. In-page filters and sort orders are also preserved.
+If an open dialog is pending, MoonTask keeps that page so you can finish your action. In-page filters and sort orders are also preserved.
 
 ### Refresh Interval in the Tray
 

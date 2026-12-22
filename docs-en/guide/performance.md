@@ -79,9 +79,9 @@ When the system does not report compressed storage, the bar and legend omit it a
 
 The Details page reads disk information once each time it is opened. Click **Re-read** beside the switcher to refresh manually; the read timestamp appears in the top-right corner of the Health card. Temperature updates live, while other values remain as of the last read.
 
-Reading sends read-only queries to the disk's storage driver. If Argus exits abnormally during a read or within 2 minutes after a read returns (system crash, power loss, forced reset after hang, or process kill), automatic reading is paused on subsequent launches and the Details page displays "Automatic reading paused" with the reason.
+Reading sends read-only queries to the disk's storage driver. If MoonTask exits abnormally during a read or within 2 minutes after a read returns (system crash, power loss, forced reset after hang, or process kill), automatic reading is paused on subsequent launches and the Details page displays "Automatic reading paused" with the reason.
 
-Click **Read anyway** in that notice or **Re-read** beside the title to query normally without changing the selected page or disk. Once Argus stays running normally for 2 minutes after a read returns, automatic reading resumes; exiting earlier keeps the notice on the next launch.
+Click **Read anyway** in that notice or **Re-read** beside the title to query normally without changing the selected page or disk. Once MoonTask stays running normally for 2 minutes after a read returns, automatic reading resumes; exiting earlier keeps the notice on the next launch.
 
 ### Health Status
 
@@ -98,7 +98,7 @@ The NVMe temperature bar scales to the drive's reported critical temperature wit
 
 The Device information card lists model, firmware version, serial number, capacity, volumes, interface, PCIe / SATA / PATA UDMA transfer mode, NVMe or ATA standard version, sector size, and supported features. When current link speed differs from the drive's maximum supported link, both are shown; supported features include SMART, TRIM, write cache, and NCQ as reported by the drive.
 
-Serial numbers are hidden by default; click **Show** to reveal them. Argus prefers vendor NVMe/ATA serial numbers and falls back to SCSI unit serial numbers and generic Windows storage descriptors. Spindle RPM is shown as reported by ATA drives.
+Serial numbers are hidden by default; click **Show** to reveal them. MoonTask prefers vendor NVMe/ATA serial numbers and falls back to SCSI unit serial numbers and generic Windows storage descriptors. Spindle RPM is shown as reported by ATA drives.
 
 ### SMART Attributes
 
@@ -128,7 +128,7 @@ Health status is determined as follows:
 
 NVMe remaining life is `100 − Percentage Used`; Percentage Used is the vendor's endurance estimate and may exceed 100%. Critical warnings and remaining life are evaluated independently. Missing thresholds and readings show "—".
 
-USB bridges often omit SMART status prediction. When device failure prediction is unavailable, Argus evaluates attributes against thresholds: any pre-fail attribute at or below threshold yields "Critical", otherwise the table above applies; if thresholds are also unavailable, status shows "Unknown". Reading preserves the drive's SMART enabled state.
+USB bridges often omit SMART status prediction. When device failure prediction is unavailable, MoonTask evaluates attributes against thresholds: any pre-fail attribute at or below threshold yields "Critical", otherwise the table above applies; if thresholds are also unavailable, status shows "Unknown". Reading preserves the drive's SMART enabled state.
 
 Extended data for ATA/SATA, USB-SAT, and SCSI/SAS is read through the running privileged service, which can be installed, started, or updated in **Settings → Permissions**. Coverage of vendor-specific USB/RAID tunnels is tracked in the [Roadmap](../roadmap.md).
 
@@ -154,7 +154,7 @@ All mini-charts except an enlarged first engine share the same size. Drag the di
 
 ### Power State
 
-When Windows powers down an idle GPU (such as the discrete GPU in a hybrid-graphics laptop), a **Power state** row displays "Asleep" with a tooltip explanation. While asleep, Argus skips querying temperature, fan speed, clocks, voltage, and power so it does not wake the GPU, while utilization and memory continue updating normally. Once the GPU wakes, the row disappears and telemetry resumes.
+When Windows powers down an idle GPU (such as the discrete GPU in a hybrid-graphics laptop), a **Power state** row displays "Asleep" with a tooltip explanation. While asleep, MoonTask skips querying temperature, fan speed, clocks, voltage, and power so it does not wake the GPU, while utilization and memory continue updating normally. Once the GPU wakes, the row disappears and telemetry resumes.
 
 ## Curves and Scales
 
