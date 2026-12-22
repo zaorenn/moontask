@@ -1,12 +1,12 @@
-name: release
+name: installer
 
+# The installer made here is for looking at, unsigned. The one of a release is built from its tag and signed in
+# zaorenn/foolmoon-launcher (.github/workflows/family.yml), the only place the release key is.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -21,11 +21,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - uses: Swatinem/rust-cache@v2
-
-      - name: The tag is the version
-        if: github.ref_type == 'tag'
-        shell: bash
-        run: test "v$(grep -m1 '^version' Cargo.toml | sed 's/[^"]*"\([^"]*\)".*/\1/')" = "$GITHUB_REF_NAME"
 
       - name: Test view logic
         run: cargo test -p argus-view-logic -- --nocapture
@@ -46,10 +41,7 @@ jobs:
         shell: pwsh
         run: if (-not (Test-Path 'C:/Program Files (x86)/NSIS/makensis.exe')) { winget install --id NSIS.NSIS -e --silent --accept-package-agreements --accept-source-agreements }
 
-      # A tag is only packed with the signature the launcher asks for (kit/pack.mjs stops without the key)
       - name: Installer
-        env:
-          UPDATE_SIGNING_KEY: ${{ github.ref_type == 'tag' && secrets.UPDATE_SIGNING_KEY || '' }}
         run: node crates/foolmoon-core/kit/pack.mjs dist/moontask dist/out
 
       - uses: actions/upload-artifact@v4
@@ -57,19 +49,3 @@ jobs:
           name: MoonTask-setup
           path: dist/out/*
           if-no-files-found: error
-
-  release:
-    if: github.ref_type == 'tag'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: MoonTask-setup
-          path: out
-      - name: Publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --title "MoonTask $GITHUB_REF_NAME" --generate-notes
