@@ -15,10 +15,8 @@ Different files serve different audiences and should not mix content across role
 | `docs/guide/` | Argus users | UI, workflows, settings, and metric definitions |
 | `docs/development/` | Contributors and maintainers | Development environment, commands, builds, testing, releases |
 | `docs/architecture/`, `docs/design/` | Contributors | Module responsibilities, data flow, design trade-offs and evidence |
-| `AGENTS.md` (root and subdirectories) | AI agents | Agent-specific rules and operational notes |
 | `changelog/` | Users | Per-release changes; see [Changelog Content](release.md#changelog-content) |
 
-`docs/` is strictly for human readers. Rules governing AI agent behavior—such as approval requirements, reply checklists, and agent tool usage—belong in the relevant `AGENTS.md`. Human-facing explanations must not live only in `AGENTS.md`.
 
 ## Documentation Types
 

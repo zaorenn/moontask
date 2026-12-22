@@ -4,7 +4,6 @@ This page describes Windows code signing for Argus: SignPath project configurati
 
 ## Code Signing Policy
 
-The public [Code signing policy](../../README.md#code-signing-policy) and its [English version](../../readme/README.en.md#code-signing-policy) document signing status, responsible members, and the [Privacy Policy](../../PRIVACY.md). The homepage, download section, and GitHub Release body must all link to this policy; whenever signing status changes, update both Chinese and English notices together.
 
 ## SignPath Configuration
 

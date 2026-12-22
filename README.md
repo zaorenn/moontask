@@ -1,15 +1,44 @@
-# MoonTask
+<h1 align="center">MoonTask</h1>
 
-Modern, ultra-responsive Windows Task Manager for the **FoolMoon Ecosystem**, built in Rust & GPUI.
+<p align="center">A task manager for Windows, written in Rust and drawn on the graphics card. Part of FoolMoon.<br>
+<a href="#türkçe">Türkçe</a></p>
 
-Derived from [Ray-lea/Argus](https://github.com/Ray-lea/Argus) under the **GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)**.
+## What it does
 
-## FoolMoon Ecosystem Enhancements
-- **Live Shared Theme Sync (`%APPDATA%\FoolMoon\shared\theme.json`):** Automatically matches your FoolMoon Studio material — including **Editorial Cream Matte Paper**, **Blood Moon Matte Velvet**, and **Nebula Matte Indigo** — live without restarting.
-- **Lower Resource Footprint:** Removed GPUI profiler build overhead and added a smart idle working-set trimmer (`SetProcessWorkingSetSizeEx`) so cold startup pages return to Windows automatically.
-- **Faster View Logic:** Zero-allocation ASCII collation keys and fast first-byte-skip case-insensitive search filtering in `argus-view-logic`.
-- **Ecosystem Discovery:** Registers itself in `%APPDATA%\FoolMoon\shared\apps.json` for FoolMoon Launcher, Notch, and Hub.
+- **Programs, speed, startup and services** in one window that keeps answering while the PC is busy.
+- **Ctrl+Shift+Esc**, if you want it to open MoonTask.
+- **Tells you about a program that keeps the PC busy**, in FoolMoon's notch; sooner while you are in a focus session.
+- **Gives memory back** when its window is not in use.
+- **Updates only from its own releases** here.
 
-## License
+## With the other FoolMoon apps
 
-This project is licensed under **AGPL-3.0-or-later**, retaining full upstream copyright and license terms from [Ray-lea/Argus](https://github.com/Ray-lea/Argus). See [LICENSE](LICENSE).
+MoonTask wears the look chosen in FoolMoon the moment it changes.
+It is installed and updated from [FoolMoon](https://github.com/zaorenn/foolmoon-launcher) → Apps, and works the same without FoolMoon.
+
+## Build
+
+```powershell
+cargo build -p argus-service --release --bin argus-taskmgr-launcher --bin argus-taskmgr-recover
+cargo build --manifest-path src-gpui/Cargo.toml --release --bin moontask
+```
+
+The folders and crates keep the names of the original (`argus-…`), and its longer documentation is in [docs-en](docs-en/README.md).
+
+## Licence
+
+AGPL-3.0-or-later, see [LICENSE](LICENSE). MoonTask is made from [Argus](https://github.com/Ray-lea/Argus) by Ray-lea, under the same licence; the
+copyright of that work stays with its author. What it carries from others is in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+---
+
+## Türkçe
+
+Windows için, Rust ile yazılmış, ekran kartıyla çizilen bir görev yöneticisi. FoolMoon'un parçası.
+
+- **Programlar, hız, başlangıç ve hizmetler** tek pencerede; bilgisayar meşgulken de yanıt verir.
+- İstersen **Ctrl+Shift+Esc** onu açar.
+- Bilgisayarı uzun süre meşgul eden programı FoolMoon'un notch'unda haber verir.
+- Yalnızca buradaki kendi sürümlerinden güncellenir.
+
+**Kurulum:** FoolMoon → Uygulamalar. **Lisans:** AGPL-3.0-or-later; Ray-lea'nın [Argus](https://github.com/Ray-lea/Argus) projesi üzerine kuruludur.

@@ -4,7 +4,7 @@ This page is the index of all Argus documentation. New users can start with [Qui
 
 This is the official English documentation (synced from the Chinese source before releases). For the Chinese source documentation, see [简体中文文档](../docs/README.md).
 
-Project overview and download links: [简体中文](../README.md) · [繁體中文](../readme/README.zh-TW.md) · [English](../readme/README.en.md) · [Español](../readme/README.es.md) · [Deutsch](../readme/README.de.md) · [日本語](../readme/README.ja.md) · [한국어](../readme/README.ko.md) · [Français](../readme/README.fr.md) · [Русский](../readme/README.ru.md).
+Project overview: [README](../README.md).
 
 ## Getting started
 
