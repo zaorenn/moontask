@@ -209,6 +209,7 @@ impl Palette {
     }
 }
 pub fn apply(mode: ThemeMode, window: &mut Window, cx: &mut App) {
+    crate::foolmoon_bridge::lay_glass(window, cx);
     Theme::change(mode, Some(window), cx);
     let design = design();
     let colors = &design[if mode == ThemeMode::Dark {

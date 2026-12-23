@@ -19,6 +19,7 @@ mod hotkey;
 mod installer;
 mod instance;
 mod leftovers;
+mod liquid;
 mod logging;
 mod memory_pressure;
 mod native_runtime;

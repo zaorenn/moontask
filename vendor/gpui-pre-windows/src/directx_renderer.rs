@@ -962,7 +962,8 @@ impl DirectComposition {
             };
             before_target();
             unsafe {
-                let comp_target = comp_device.CreateTargetForHwnd(hwnd, false)?;
+                // (the upper of the two places a window has: the glass of crates/rf-glass is composed in the lower one)
+                let comp_target = comp_device.CreateTargetForHwnd(hwnd, true)?;
                 let swap_visual = if let Some(chain) = swap_chain {
                     let visual = comp_device.CreateVisual()?;
                     visual.SetContent(chain)?;

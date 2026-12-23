@@ -23,6 +23,8 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 static ACTIVE_LOOK: OnceLock<RwLock<Option<Look>>> = OnceLock::new();
 static THEME_GEN: AtomicU64 = AtomicU64::new(0);
 static INITIALIZED: AtomicBool = AtomicBool::new(false);
+/// Liquid glass lies under the window: its ground is the glass, and nothing is painted over it.
+static GLASS: AtomicBool = AtomicBool::new(false);
 static FOLLOW_LOOK: AtomicBool = AtomicBool::new(true);
 static LAUNCHER_TASK_KEY: AtomicBool = AtomicBool::new(false);
 
@@ -161,6 +163,42 @@ fn reload_shared_theme() -> bool {
     true
 }
 
+/// Puts the look's liquid glass under the window, or gives the window back the backdrop Windows has for it. Asked again a little later:
+/// a graphics driver that refuses the glass says so only after it was tried.
+pub fn lay_glass(window: &mut gpui_kit::Window, cx: &mut App) {
+    if lay(window) {
+        window
+            .spawn(cx, async move |cx| {
+                smol::Timer::after(Duration::from_secs(4)).await;
+                let _ = cx.update(|window, _| lay(window));
+            })
+            .detach();
+    }
+}
+
+fn lay(window: &mut gpui_kit::Window) -> bool {
+    use gpui_kit::gpui::WindowBackgroundAppearance as Ground;
+    let hwnd = crate::shell::hwnd_of(window).0 as isize;
+    let look = active_look().read().unwrap_or_else(|e| e.into_inner()).clone().filter(|_| follow_look());
+    let backdrop = crate::platform::supports_backdrop();
+    let on = backdrop && look.is_some_and(|l| crate::liquid::wanted(&l) && crate::liquid::put(hwnd, &l));
+    if !on {
+        crate::liquid::take(hwnd);
+    }
+    window.set_background_appearance(if on {
+        Ground::Transparent
+    } else if backdrop {
+        Ground::MicaBackdrop
+    } else {
+        Ground::Opaque
+    });
+    if GLASS.swap(on, Ordering::Relaxed) != on {
+        THEME_GEN.fetch_add(1, Ordering::Relaxed);
+        window.refresh();
+    }
+    on
+}
+
 /// Applies the live FoolMoon look onto MoonTask's GPUI palette when following FoolMoon.
 pub fn apply_palette(p: &mut crate::frontend::theme::Palette) {
     if !follow_look() {
@@ -169,6 +207,24 @@ pub fn apply_palette(p: &mut crate::frontend::theme::Palette) {
     let guard = active_look().read().unwrap_or_else(|e| e.into_inner());
     if let Some(look) = guard.as_ref() {
         paint(p, look);
+        if GLASS.load(Ordering::Relaxed) {
+            // the glass is tinted and softened under the window already, and what lies in the window is of the same glass: a card is
+            // a thinner place that lets more light through, a field a darker one (as :root[data-liquid] in the launcher's tokens.css)
+            let t = &look.tokens;
+            let thin = |dark: f32, light: f32| if t.light { veil(Color::WHITE, light) } else { veil(Color::WHITE, dark) };
+            let deep = |dark: f32, light: f32| veil(Color::BLACK, if t.light { light } else { dark });
+            p.background = veil(t.canvas, 0.);
+            p.layer = thin(0.06, 0.34);
+            p.chart_surface = thin(0.04, 0.28);
+            p.layer_strong = thin(0.09, 0.44);
+            p.face = thin(0.08, 0.42);
+            p.control = deep(0.2, 0.08);
+            p.control_face = thin(0.1, 0.5);
+            p.control_hover = thin(0.15, 0.62);
+            p.muted = color(t.ink1.toward(t.stone, 0.1));
+            p.faint = color(t.ink1.toward(t.stone, 0.2));
+            p.glyph = p.muted;
+        }
     }
 }
 

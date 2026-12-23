@@ -518,7 +518,8 @@ impl NativeTable {
             .top(px(y))
             .h(px(ROW_HEIGHT))
             .flex()
-            .bg(p.chart_surface.blend(tone.opacity(HEADING_TINT)))
+            // (on glass the table's own ground is see-through; the rows under a held heading must not be read through it)
+            .bg(if p.chart_surface.a < 1. { p.raised } else { p.chart_surface }.blend(tone.opacity(HEADING_TINT)))
             // The rows under it neither light up nor take the press; the wheel still scrolls.
             .block_mouse_except_scroll()
             .child(cell(name_width, name))

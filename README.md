@@ -13,7 +13,8 @@
 
 ## With the other FoolMoon apps
 
-MoonTask wears the look chosen in FoolMoon the moment it changes.
+MoonTask wears the look chosen in FoolMoon the moment it changes. When that look is liquid glass, its window is a live pane: it blurs
+what is behind it, bends it at the edge and catches the light there.
 It is installed and updated from [FoolMoon](https://github.com/zaorenn/foolmoon-launcher) → Apps, and works the same without FoolMoon.
 
 ## Build
