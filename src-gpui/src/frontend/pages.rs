@@ -521,6 +521,7 @@ impl Desktop {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        self.sheet_changed(cx);
         match key {
             caption::KEEP_ON_TOP => {
                 self.keep_on_top(value.as_bool().unwrap_or(false));

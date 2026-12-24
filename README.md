@@ -9,6 +9,7 @@
 - **Ctrl+Shift+Esc**, if you want it to open MoonTask.
 - **Tells you about a program that keeps the PC busy**, in FoolMoon's notch; sooner while you are in a focus session.
 - **Gives memory back** when its window is not in use.
+- **Its settings are in FoolMoon too**: Settings > Apps changes them from there, at once while it runs and at its next start otherwise.
 - **Updates only from its own releases** here.
 
 ## With the other FoolMoon apps
@@ -40,6 +41,7 @@ Windows için, Rust ile yazılmış, ekran kartıyla çizilen bir görev yöneti
 - **Programlar, hız, başlangıç ve hizmetler** tek pencerede; bilgisayar meşgulken de yanıt verir.
 - İstersen **Ctrl+Shift+Esc** onu açar.
 - Bilgisayarı uzun süre meşgul eden programı FoolMoon'un notch'unda haber verir.
+- **Ayarları FoolMoon'da da var**: Ayarlar > Uygulamalar'dan değişir; uygulama açıksa hemen, kapalıysa bir sonraki açılışında uygulanır.
 - Yalnızca buradaki kendi sürümlerinden güncellenir.
 
 **Kurulum:** FoolMoon → Uygulamalar. **Lisans:** AGPL-3.0-or-later; Ray-lea'nın [Argus](https://github.com/Ray-lea/Argus) projesi üzerine kuruludur.

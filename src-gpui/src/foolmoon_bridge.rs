@@ -9,6 +9,7 @@
 //!    launcher runs (`launcherTaskKey`), and only without it does MoonTask keep a hook of its own. The
 //!    switch is read when `system.json` changes, not on a timer.
 
+use crate::native_runtime::HostEvent;
 use foolmoon_core::{Color, Look, Theme};
 use gpui_kit::{App, Hsla, rgb};
 use serde_json::{Map, Value};
@@ -440,6 +441,7 @@ pub fn init(host: &crate::native_runtime::Host, cx: &mut App) {
     FOLLOW_LOOK.store(load_follow_look(), Ordering::Relaxed);
     reload_shared_theme();
     let host = host.clone();
+    let asked = host.clone();
 
     // The look changes when the launcher writes it (the shared one, or MoonTask's own): Windows says so, and nothing is read
     // in between. It used to be looked at twice a second, all day.
@@ -455,6 +457,13 @@ pub fn init(host: &crate::native_runtime::Host, cx: &mut App) {
         }
     })
     .detach();
+
+    // What FoolMoon's Settings ask for is carried out by the window.
+    let wishes = foolmoon_core::prefs::wish_name("moontask");
+    match foolmoon_core::shared::watch(&[&wishes], move |_| asked.emit(HostEvent::Wishes)) {
+        Ok(w) => std::mem::forget(w),
+        Err(e) => log::warn!("FoolMoon's wishes are not watched: {e}"),
+    }
 
     // Ctrl+Shift+Esc: read now and again when system.json changes; nothing wakes in between.
     #[cfg(windows)]

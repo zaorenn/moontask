@@ -39,6 +39,7 @@ mod release_notes;
 mod reorder;
 mod scrollbar;
 mod sensor_hint;
+mod sheet;
 use mirror::{PlacedAt, left_to_right, physical};
 mod shift;
 mod star;
@@ -361,6 +362,9 @@ struct Desktop {
     adapter_listing: pages::AdapterListing,
     next_request: u64,
     interval: u64,
+    /// The settings put up for FoolMoon (`sheet`): once the start is over, and the number of the latest change.
+    sheet_up: bool,
+    sheet_serial: u64,
     paused: bool,
     control_paused: bool,
     /// The process rows last asked to carry the optional counters
@@ -496,6 +500,8 @@ impl Desktop {
             adapter_listing: Default::default(),
             next_request: 0,
             interval,
+            sheet_up: false,
+            sheet_serial: 0,
             paused: false,
             control_paused: false,
             extra_counters: RefCell::default(),
@@ -924,6 +930,7 @@ pub fn run(host: Host, options: Options) -> anyhow::Result<()> {
                         crate::platform::keep_on_top(&host, true);
                     }
                 });
+                view.update(cx, |desktop, cx| desktop.start_sheet(window, cx));
                 let placements = view.read(cx).charts.placements.clone();
                 let clock = view.read(cx).charts.clock.clone();
                 let active = view.read(cx).charts.active.clone();

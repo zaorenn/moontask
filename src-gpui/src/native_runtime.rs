@@ -114,6 +114,10 @@ pub enum HostEvent {
         dark: bool,
     },
     LanguageChanged,
+    /// FoolMoon's Settings asked for a change (`foolmoon_core::prefs`).
+    Wishes,
+    /// A second start named the page to show.
+    OpenPage(String),
     Blur,
     Restored(RestoredInfo),
     HotkeyChanged,
@@ -168,6 +172,8 @@ impl HostEvent {
             Self::UpdateStatus(_) => "update-status",
             Self::ThemeChanged { .. } => "argus-theme",
             Self::LanguageChanged => "argus-language",
+            Self::Wishes => "foolmoon-wishes",
+            Self::OpenPage(_) => "open-page",
             Self::Blur => "argus-blur",
             Self::Restored(_) => "argus-restored",
             Self::HotkeyChanged => "argus-hotkey-changed",

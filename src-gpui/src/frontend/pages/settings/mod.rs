@@ -256,7 +256,10 @@ impl Desktop {
                             follow_title.clone(),
                             follow,
                             false,
-                            |this, on, _, cx| crate::foolmoon_bridge::set_follow_look(on, &this.host, cx),
+                            |this, on, _, cx| {
+                                crate::foolmoon_bridge::set_follow_look(on, &this.host, cx);
+                                this.sheet_changed(cx);
+                            },
                             window,
                             cx,
                         )],

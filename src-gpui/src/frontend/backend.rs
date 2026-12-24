@@ -156,6 +156,7 @@ impl Desktop {
             .is_some_and(|pending| pending.cache == Some(Answer::Settings));
         self.complete_reply(id, result, window, cx);
         if settings {
+            self.sheet_changed(cx);
             self.send_queued_settings(window, cx);
         }
     }
@@ -460,8 +461,17 @@ impl Desktop {
                 HostEvent::ThemeChanged { dark } => {
                     self.set_theme(dark, window, cx);
                 }
+                HostEvent::Wishes => self.take_wishes(window, cx),
+                HostEvent::OpenPage(name) => {
+                    if self.overlay.modal.is_none()
+                        && let Some(page) = Page::named(&name)
+                    {
+                        self.act(FrontendAction::Page(page), window, cx);
+                    }
+                }
                 HostEvent::LanguageChanged => {
                     changed = true;
+                    self.sheet_changed(cx);
                     self.restyle_monitors(cx);
                 }
                 HostEvent::Blur => {
@@ -1459,6 +1469,7 @@ impl Desktop {
             FrontendAction::Interval(ms) => {
                 self.interval = ms;
                 self.prefs.set("interval", ms);
+                self.sheet_changed(cx);
                 self.request(
                     AppCommand::SetInterval { ms },
                     None,
