@@ -31,6 +31,14 @@ pub(super) fn use_full_depth(scene: &Scene, width: u32, height: u32) -> bool {
     false
 }
 
+/// Direct3D destroys what was released only when its context is flushed: unflushed, a replaced device kept every buffer it had.
+fn let_go(context: &ID3D11DeviceContext) {
+    unsafe {
+        context.ClearState();
+        context.Flush();
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum PresentOutcome {
     Presented,
@@ -273,6 +281,8 @@ impl DirectXRenderer {
         self.skip_draws = true;
         self.restore_root_pending = false;
         self.recovery_required = false;
+        // Every context this change ends the use of, flushed once nothing of theirs is held here any more.
+        let mut ended: Vec<ID3D11DeviceContext> = Vec::new();
         let mut disable_direct_composition = self.disable_direct_composition;
         let mut hwnd_swap_chain = disable_direct_composition || windows_opaque_window_requested();
         // A requested change of renderer leaves a working device behind. Its
@@ -332,8 +342,17 @@ impl DirectXRenderer {
                 comp.charts.release_transient();
             }
             old.2 = self.devices.take();
+            if !keep_showing || self.retired.is_some() {
+                ended.extend(old.2.as_ref().map(|d| d.device_context.clone()));
+            }
             if !keep_showing {
                 // With what an unfinished change still kept on screen.
+                ended.extend(
+                    self.retired
+                        .as_ref()
+                        .and_then(|r| r.2.as_ref())
+                        .map(|d| d.device_context.clone()),
+                );
                 self.retired = None;
             } else if self.retired.is_none() {
                 self.retired = Some(old);
@@ -464,6 +483,7 @@ impl DirectXRenderer {
         self.disable_direct_composition = disable_direct_composition;
         self.request = directx_devices.request;
         self.skip_draws = true;
+        ended.iter().for_each(let_go);
         Ok(())
     }
 
@@ -498,6 +518,9 @@ impl DirectXRenderer {
         })
         .context("Binding the window to the new device");
         drop(old_resources);
+        if let Some(old) = &old_devices {
+            let_go(&old.device_context);
+        }
         drop(old_devices);
         match bound {
             Ok(comp) => {

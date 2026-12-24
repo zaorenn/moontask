@@ -18,6 +18,8 @@ const ID: &str = "moontask";
 /// The first sheet waits until the start is over, a change until the hand has let go.
 const START: Duration = Duration::from_secs(6);
 const SETTLE: Duration = Duration::from_millis(700);
+/// How often it is looked whether a wish has been carried out.
+const ANSWER: Duration = Duration::from_millis(40);
 
 /// Interface animations are `motion.*` here but named by their controls there.
 const MOTION: [&str; 2] = ["windowMotion", "uiMotion"];
@@ -180,11 +182,26 @@ impl Desktop {
                 }
             }
         }
-        // the commands answer in a moment; the sheet that strikes the wishes out is the one after them
+        // the commands answer in a moment; the sheet that strikes the wishes out is the first one that has them all
         self.sheet_serial += 1;
         let mine = self.sheet_serial;
         cx.spawn(async move |this, cx| {
-            cx.background_executor().timer(if seen.is_empty() { Duration::ZERO } else { SETTLE }).await;
+            let began = std::time::Instant::now();
+            while !seen.is_empty() && began.elapsed() < SETTLE {
+                cx.background_executor().timer(ANSWER).await;
+                let there = this.update(cx, |this, _| {
+                    let sheet = this.sheet();
+                    seen.iter().all(|(key, value)| {
+                        sheet.item(key).is_none_or(|item| {
+                            let wanted = if value.is_null() { &item.default } else { value };
+                            prefs::same(&item.value, wanted) || !item.takes(value)
+                        })
+                    })
+                });
+                if !matches!(there, Ok(false)) {
+                    break;
+                }
+            }
             let _ = this.update(cx, |this, cx| {
                 if this.sheet_serial == mine {
                     this.show_sheet(seen, cx);
