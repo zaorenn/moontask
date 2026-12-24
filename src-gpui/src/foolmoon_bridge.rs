@@ -46,6 +46,12 @@ pub fn follow_look() -> bool {
 }
 
 /// Tells the window its look changed: light or dark, its own colours and the component library's.
+/// Whether FoolMoon asks for less motion.
+pub fn calm() -> bool {
+    CALM.load(Ordering::Relaxed)
+}
+static CALM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 fn wear(host: &crate::native_runtime::Host) {
     crate::shell::apply_theme(host, host.settings().get().theme);
 }
@@ -440,6 +446,7 @@ pub fn init(host: &crate::native_runtime::Host, cx: &mut App) {
     std::thread::spawn(register_app);
     FOLLOW_LOOK.store(load_follow_look(), Ordering::Relaxed);
     reload_shared_theme();
+    CALM.store(Theme::calm(), Ordering::Relaxed);
     let host = host.clone();
     let asked = host.clone();
 
@@ -450,6 +457,10 @@ pub fn init(host: &crate::native_runtime::Host, cx: &mut App) {
     cx.spawn(async move |cx| {
         let _watch = watch;
         while heard.recv().await.is_ok() {
+            let calm = Theme::calm();
+            if CALM.swap(calm, Ordering::Relaxed) != calm {
+                host.emit(HostEvent::Calm);
+            }
             if reload_shared_theme() {
                 wear(&host);
                 let _ = cx.update(|cx| cx.refresh_windows());

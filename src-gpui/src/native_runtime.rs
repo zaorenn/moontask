@@ -116,6 +116,8 @@ pub enum HostEvent {
     LanguageChanged,
     /// FoolMoon's Settings asked for a change (`foolmoon_core::prefs`).
     Wishes,
+    /// FoolMoon asks for less motion now, or no longer does.
+    Calm,
     /// A second start named the page to show.
     OpenPage(String),
     Blur,
@@ -173,6 +175,7 @@ impl HostEvent {
             Self::ThemeChanged { .. } => "argus-theme",
             Self::LanguageChanged => "argus-language",
             Self::Wishes => "foolmoon-wishes",
+            Self::Calm => "foolmoon-calm",
             Self::OpenPage(_) => "open-page",
             Self::Blur => "argus-blur",
             Self::Restored(_) => "argus-restored",

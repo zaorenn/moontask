@@ -462,6 +462,10 @@ impl Desktop {
                     self.set_theme(dark, window, cx);
                 }
                 HostEvent::Wishes => self.take_wishes(window, cx),
+                HostEvent::Calm => {
+                    self.apply_motion(cx);
+                    cx.notify();
+                }
                 HostEvent::OpenPage(name) => {
                     if self.overlay.modal.is_none()
                         && let Some(page) = Page::named(&name)

@@ -2056,7 +2056,8 @@ impl Desktop {
         self.chart_frame(plot_rc, height, &look)
     }
     pub(in crate::frontend) fn apply_motion(&mut self, cx: &mut Context<Self>) {
-        let system = crate::platform::system_motion();
+        // (with no choice made here, Windows and FoolMoon both have a say)
+        let system = crate::platform::system_motion() && !crate::foolmoon_bridge::calm();
         let motion = self
             .prefs
             .get::<Option<bool>>("motion.ui", None)
