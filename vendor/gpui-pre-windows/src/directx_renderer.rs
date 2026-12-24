@@ -265,6 +265,38 @@ struct DirectComposition {
     charts: chart_composition::ChartComposition,
 }
 
+/// What is left of a composition whose target is gone.
+struct EndedTree(IDCompositionDevice, Option<IDCompositionVisual>);
+
+impl DirectComposition {
+    /// The target, to be dropped when the window may lose it, and the rest, to be ended after that.
+    fn take_apart(self) -> (IDCompositionTarget, EndedTree) {
+        (self.comp_target, EndedTree(self.comp_device, self.swap_visual))
+    }
+
+    fn end(self) {
+        let (target, tree) = self.take_apart();
+        drop(target);
+        tree.end();
+    }
+}
+
+impl EndedTree {
+    /// Tells the compositor that nothing of this is shown any more. Without it the compositor keeps the swap chain, and through it
+    /// the whole Direct3D device: tens of megabytes for every change of renderer.
+    fn end(self) {
+        unsafe {
+            if let Some(visual) = &self.1 {
+                visual.SetContent(None).ok();
+            }
+            // (a device that is lost takes no commit: there is nothing to wait for then)
+            if crate::ui_activity::commit(|| self.0.Commit()).is_ok() {
+                self.0.WaitForCommitCompletion().ok();
+            }
+        }
+    }
+}
+
 impl DirectXRendererDevices {
     pub(crate) fn new(
         directx_devices: &DirectXDevices,
@@ -967,6 +999,7 @@ impl DirectComposition {
                 let swap_visual = if let Some(chain) = swap_chain {
                     let visual = comp_device.CreateVisual()?;
                     visual.SetContent(chain)?;
+                    let mut covering = None;
                     if let Some(previous) = previous {
                         // The compositor shows nothing of a swap chain for
                         // the first passes after it enters a tree; that of
@@ -995,9 +1028,17 @@ impl DirectComposition {
                                 break;
                             }
                         }
+                        covering = Some((cover, old, first));
                     }
                     comp_target.SetRoot(&visual)?;
                     crate::ui_activity::commit(|| comp_device.Commit())?;
+                    if let Some((cover, old, first)) = covering {
+                        // Said to the compositor, not only dropped here: it kept the old chain, and its device with it, for good.
+                        old.SetContent(None)?;
+                        first.SetContent(None)?;
+                        cover.RemoveAllVisuals()?;
+                        crate::ui_activity::commit(|| comp_device.Commit())?;
+                    }
                     Some(visual)
                 } else {
                     // A native swap chain already presents into the HWND.

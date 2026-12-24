@@ -316,6 +316,7 @@ const CANDIDATE_VKEYS: &[VIRTUAL_KEY] = &[
 
 #[cfg(test)]
 mod tests {
+    use super::VK_4;
     use crate::WindowsKeyboardMapper;
     use gpui::{Keystroke, Modifiers, PlatformKeyboardMapper};
 
@@ -334,15 +335,24 @@ mod tests {
         assert_eq!(mapped.key(), "a");
         assert_eq!(*mapped.modifiers(), Modifiers::control());
 
+        // The key of the 4, as the keyboard of this PC has it: `4` and `$` on an American one, `4` and `+` on a Turkish one.
+        let four = mapper.vkey_to_key[&VK_4.0].clone();
+        let shifted = mapper.vkey_to_shifted[&VK_4.0].clone();
+        let plain = Keystroke {
+            modifiers: Modifiers::control(),
+            key: shifted.clone(),
+            key_char: None,
+        };
+
         // Shifted case, ctrl-$
         let keystroke = Keystroke {
             modifiers: Modifiers::control(),
             key: "$".to_string(),
             key_char: None,
         };
-        let mapped = mapper.map_key_equivalent(keystroke.clone(), true);
-        assert_eq!(*mapped.inner(), keystroke);
-        assert_eq!(mapped.key(), "4");
+        let mapped = mapper.map_key_equivalent(keystroke, true);
+        assert_eq!(*mapped.inner(), plain);
+        assert_eq!(mapped.key(), four);
         assert_eq!(*mapped.modifiers(), Modifiers::control_shift());
 
         // Shifted case, but shift is true
@@ -352,8 +362,8 @@ mod tests {
             key_char: None,
         };
         let mapped = mapper.map_key_equivalent(keystroke, true);
-        assert_eq!(mapped.inner().modifiers, Modifiers::control());
-        assert_eq!(mapped.key(), "4");
+        assert_eq!(*mapped.inner(), plain);
+        assert_eq!(mapped.key(), four);
         assert_eq!(*mapped.modifiers(), Modifiers::control_shift());
 
         // Windows style
@@ -363,9 +373,8 @@ mod tests {
             key_char: None,
         };
         let mapped = mapper.map_key_equivalent(keystroke, true);
-        assert_eq!(mapped.inner().modifiers, Modifiers::control());
-        assert_eq!(mapped.inner().key, "$");
-        assert_eq!(mapped.key(), "4");
+        assert_eq!(*mapped.inner(), plain);
+        assert_eq!(mapped.key(), four);
         assert_eq!(*mapped.modifiers(), Modifiers::control_shift());
     }
 }

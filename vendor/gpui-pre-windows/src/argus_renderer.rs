@@ -353,9 +353,15 @@ impl DirectXRenderer {
                         .and_then(|r| r.2.as_ref())
                         .map(|d| d.device_context.clone()),
                 );
-                self.retired = None;
+                for comp in [self.retired.take().and_then(|r| r.0), old.0.take()] {
+                    if let Some(comp) = comp {
+                        comp.end();
+                    }
+                }
             } else if self.retired.is_none() {
                 self.retired = Some(old);
+            } else if let Some(comp) = old.0.take() {
+                comp.end();
             }
             self.swapchain_bind_pending = keep_showing;
             // Otherwise an earlier change still waits for its first frame:
@@ -500,6 +506,7 @@ impl DirectXRenderer {
         // without either. Hiding beforehand may already have dropped `retired`.
         let Retired(old_composition, old_resources, old_devices) =
             self.retired.take().unwrap_or_default();
+        let (old_target, old_tree) = old_composition.map(DirectComposition::take_apart).unzip();
         let devices = self.devices.as_ref().context("devices missing")?;
         let resources = self.resources.as_ref().context("resources missing")?;
         let bound = DirectComposition::for_window_after(
@@ -507,7 +514,7 @@ impl DirectXRenderer {
             self.hwnd,
             Some(&resources.swap_chain),
             old_resources.as_ref().map(|old| &old.swap_chain),
-            move || drop(old_composition),
+            move || drop(old_target),
         )
         .or_else(|error| {
             // The old frame could not cover the takeover (its device may be
@@ -517,6 +524,9 @@ impl DirectXRenderer {
             DirectComposition::for_window(devices, self.hwnd, Some(&resources.swap_chain))
         })
         .context("Binding the window to the new device");
+        if let Some(tree) = old_tree {
+            tree.end();
+        }
         drop(old_resources);
         if let Some(old) = &old_devices {
             let_go(&old.device_context);
