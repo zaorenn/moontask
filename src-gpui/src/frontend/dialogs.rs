@@ -168,11 +168,6 @@ impl Desktop {
                 self.set_settings_section("rules", window, cx);
                 return;
             }
-            "proxy" => {
-                self.overlay.proxy_draft = Some(text(&args, "updateProxy").to_owned());
-                self.set_settings_section("update", window, cx);
-                return;
-            }
             "sensors" => {
                 self.set_sensors(boolean(&args, "enabled"), window, cx);
                 return;

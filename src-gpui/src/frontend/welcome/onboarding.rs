@@ -3,7 +3,7 @@ use super::super::*;
 use super::configuration;
 use crate::hotkey::HotkeyError;
 use crate::settings::{
-    DesktopMonitorPatch, TaskbarMonitorPatch, Theme, TrayIcon, TrayPatch, UpdateChannel,
+    DesktopMonitorPatch, TaskbarMonitorPatch, Theme, TrayIcon, TrayPatch,
 };
 use crate::updater::UpdatePhase;
 use argus_service::ServiceState;
@@ -751,7 +751,6 @@ impl Desktop {
                     .child(self.onboarding_note(label("onboarding.components.more"), false));
             }
             "update" => {
-                let channel = settings.update_channel;
                 let disabled = self
                     .held
                     .updates
@@ -786,34 +785,6 @@ impl Desktop {
                             cx,
                         ),
                     ))
-                    .child(
-                        self.onboarding_row(
-                            label("onboarding.update.channel"),
-                            (channel == UpdateChannel::Beta)
-                                .then(|| label("onboarding.update.betaHint")),
-                            self.segments(
-                                "onboarding-channel",
-                                [UpdateChannel::Stable, UpdateChannel::Beta]
-                                    .into_iter()
-                                    .map(|value| {
-                                        (
-                                            label(match value {
-                                                UpdateChannel::Stable => "onboarding.update.stable",
-                                                UpdateChannel::Beta => "onboarding.update.beta",
-                                            }),
-                                            None,
-                                            FrontendAction::Preference(
-                                                "updateChannel".into(),
-                                                json!(value),
-                                            ),
-                                            channel == value,
-                                        )
-                                    })
-                                    .collect(),
-                                cx,
-                            ),
-                        ),
-                    )
                     .when_some(disabled, |d, status| {
                         d.child(
                             self.onboarding_note(

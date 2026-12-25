@@ -52,14 +52,10 @@
   },
   "update": {
     "title": "保持最新",
-    "body": "MoonTask 从 GitHub Releases 获取新版本。安装包须通过签名校验，安装前需手动确认。",
+    "body": "FoolMoon 启动器会查找新版本、校验签名并安装。请打开启动器的“应用”页面。",
     "check": "自动检查更新",
-    "checkHint": "启动约 1 分钟后检查一次，此后每天检查一次。",
+    "checkHint": "FoolMoon 启动器发现新版本时，MoonTask 会提醒你。未经同意不会安装任何内容。",
     "notifyHint": "窗口隐藏或不在前台时，通过 Windows 通知提示新版本。",
-    "channel": "更新通道",
-    "stable": "稳定版",
-    "beta": "测试版",
-    "betaHint": "测试版同时接收预发布版本，提前提供新功能，稳定性可能不及稳定版。",
     "unavailable": "此版本不支持应用内更新。"
   },
   "privilege": {

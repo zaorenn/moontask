@@ -52,14 +52,10 @@
   },
   "update": {
     "title": "Manter atualizado",
-    "body": "O MoonTask obtém novas versões pelo GitHub Releases. Os instaladores passam por verificação de assinatura e nada é instalado sem confirmação manual.",
+    "body": "O launcher do FoolMoon procura novas versões, verifica a assinatura e as instala. Abra a página Apps dele.",
     "check": "Verificar atualizações automaticamente",
-    "checkHint": "Verifica cerca de 1 minuto após iniciar e depois uma vez por dia.",
+    "checkHint": "O MoonTask avisa quando o launcher do FoolMoon encontra uma nova versão. Nada é instalado sem a sua permissão.",
     "notifyHint": "Usa notificações do Windows enquanto o MoonTask estiver oculto ou em segundo plano.",
-    "channel": "Canal de atualização",
-    "stable": "Estável",
-    "beta": "Beta",
-    "betaHint": "O canal Beta também recebe pré-lançamentos, trazendo novidades antes, porém com estabilidade possivelmente menor.",
     "unavailable": "Esta versão não suporta atualizações no aplicativo."
   },
   "privilege": {

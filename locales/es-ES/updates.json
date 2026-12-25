@@ -44,11 +44,11 @@
     "empty": "No hay notas de la versión para mostrar aquí; consulte los lanzamientos en GitHub.",
     "language": "Algunas de estas notas de la versión solo están disponibles en chino.",
     "hint": "La instalación requiere permiso de administrador. MoonTask se cierra brevemente y se vuelve a abrir en la misma página cuando finaliza la instalación.",
-    "portable": "La versión portátil no se actualiza automáticamente. Descargue la nueva versión desde la página de lanzamiento.",
+    "portable": "El lanzador de FoolMoon busca las nuevas versiones, comprueba su firma y las instala. Abre su página Apps.",
     "github": "Ver en GitHub",
     "install": "Reiniciar y actualizar",
     "starting": "Iniciando…",
-    "download": "Descargar",
+    "download": "Abrir actualizaciones del lanzador",
     "later": "Más tarde",
     "close": "Cerrar"
   },
@@ -60,6 +60,6 @@
   },
   "notification": {
     "ready": "La actualización se ha descargado y su firma se ha verificado. Haga clic para ver las novedades e instalarla.",
-    "available": "La versión portátil se actualiza descargando la nueva versión desde la página de lanzamiento. Haga clic para ver las novedades."
+    "available": "El lanzador de FoolMoon busca las nuevas versiones, comprueba su firma y las instala. Abre su página Apps."
   }
 }

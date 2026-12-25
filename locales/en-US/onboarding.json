@@ -52,14 +52,10 @@
   },
   "update": {
     "title": "Stay up to date",
-    "body": "MoonTask gets new versions from GitHub Releases. Installers must pass a signature check, and nothing is installed without confirmation.",
+    "body": "The FoolMoon launcher looks for new versions, checks their signature and installs them. Open its Apps page.",
     "check": "Check for updates automatically",
-    "checkHint": "About a minute after start, then once a day.",
+    "checkHint": "MoonTask tells you when the FoolMoon launcher has found a new version. Nothing is installed without your consent.",
     "notifyHint": "Uses Windows notifications while MoonTask is hidden or inactive.",
-    "channel": "Update channel",
-    "stable": "Stable",
-    "beta": "Beta",
-    "betaHint": "Beta also receives pre-releases: new features sooner, but possibly less stable.",
     "unavailable": "This version can't update itself."
   },
   "privilege": {

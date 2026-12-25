@@ -48,7 +48,9 @@
     "system": "Igual que Windows",
     "light": "Claro",
     "dark": "Oscuro",
-    "notSaved": "Se cambió el tema, pero no se pudo guardar; es posible que MoonTask vuelva al tema anterior la próxima vez que se inicie. {error}"
+    "notSaved": "Se cambió el tema, pero no se pudo guardar; es posible que MoonTask vuelva al tema anterior la próxima vez que se inicie. {error}",
+    "followFoolmoon": "Seguir la apariencia de FoolMoon",
+    "followFoolmoonDesc": "Si está activado, MoonTask sigue al instante el color y el material elegidos en FoolMoon Launcher. Desactívalo para elegir tu propio tema."
   },
   "navigation": {
     "title": "Posición de navegación",
@@ -521,42 +523,24 @@
     "current": "Versión actual {version} · {build}",
     "detail": {
       "ready": "La instalación requiere permiso de administrador. MoonTask se cierra durante la instalación y se reinicia cuando termina.",
-      "portable": "La versión portátil no se actualiza automáticamente. Descargue la nueva versión desde la página de lanzamiento.",
+      "portable": "El lanzador de FoolMoon busca las nuevas versiones, comprueba su firma y las instala. Abre su página Apps.",
       "downloaded": "Descargado {received} de {source}.",
       "downloadedOf": "Se han descargado {received} de {total} desde {source}.",
       "checked": "Última comprobación: {time}.",
       "checkedFrom": "Última comprobación: {time}, de {source}.",
-      "source": "Las actualizaciones proceden de GitHub Releases o del servidor espejo oficial de MoonTask. Se verifica la firma del instalador antes de instalar."
+      "source": "El lanzador de FoolMoon busca las nuevas versiones, comprueba su firma y las instala. Abre su página Apps."
     },
     "restart": "Reiniciar y actualizar",
     "download": "Descargar",
     "check": "Buscar actualizaciones",
     "auto": {
       "title": "Buscar actualizaciones automáticamente",
-      "desc": "Comprueba una vez al día. Las nuevas versiones se descargan en segundo plano y se instalan solo después de la confirmación."
+      "desc": "MoonTask avisa cuando el lanzador de FoolMoon encuentra una nueva versión. No se instala nada sin tu permiso."
     },
     "whatsNew": {
       "title": "Mostrar novedades después de actualizar",
       "desc": "Al desactivarlo, solo aparece un aviso de actualización en la esquina inferior derecha.",
       "view": "Ver cambios de esta versión"
-    },
-    "channel": {
-      "label": "Canal de actualizaciones",
-      "desc": "Beta obtiene nuevas funciones antes, pero puede ser menos estable que Estable. Después de cambiar de Beta a Estable, MoonTask se actualiza solo una vez que una versión estable es más nueva que la actual.",
-      "stable": "Estable",
-      "beta": "Beta"
-    },
-    "route": {
-      "label": "Origen de descarga",
-      "desc": "Los proxies de GitHub son operados por terceros y pueden conocer la dirección IP de este equipo y los archivos que descarga. Los instaladores deben superar la comprobación de firma y de versión.",
-      "direct": "GitHub solamente",
-      "proxy": "Solo mediante proxy de GitHub"
-    },
-    "custom": {
-      "title": "Proxy personalizado",
-      "desc": "Prefijo que se añade a las direcciones de GitHub. Debe usar https, por ejemplo, https://example.com/.",
-      "label": "Dirección del proxy personalizado",
-      "save": "Guardar"
     },
     "star": {
       "title": "Recordatorio de estrella",
@@ -767,5 +751,7 @@
   "confirmEnd": {
     "title": "Confirmar antes de finalizar una tarea",
     "desc": "Si se desactiva, finalizar una tarea o un árbol de procesos se aplica de inmediato sin preguntar."
-  }
+  },
+  "launcherUpdates": "Abrir actualizaciones del lanzador",
+  "launcherOwnsTaskKey": "FoolMoon Launcher gestiona ahora Ctrl+Mayús+Esc."
 }

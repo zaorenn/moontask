@@ -811,7 +811,7 @@ mod tests {
             crate::shell::hotkey::set(&unread, "Ctrl+Alt+KeyK"),
             Err(crate::hotkey::HotkeyError::SaveFailed)
         ));
-        crate::async_runtime::block_on(updater::check(&unread));
+        updater::check(&unread);
         let status = updater::status(&unread);
         assert!(matches!(status.state, updater::UpdatePhase::Disabled));
         assert!(status.checked_at.is_none());

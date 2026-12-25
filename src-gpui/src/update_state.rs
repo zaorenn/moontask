@@ -4,7 +4,6 @@
 //! `updater` does, and holds this state through `Host`.
 
 use std::collections::BTreeMap;
-use std::path::PathBuf;
 use std::sync::Mutex;
 
 use serde::{Deserialize, Serialize};
@@ -78,125 +77,18 @@ pub struct UpdateStatus {
     pub portable: bool,
 }
 
-/// The verified installer of `version`, on disk.
-#[derive(Clone)]
-pub(crate) struct Ready {
-    pub(crate) version: String,
-    pub(crate) path: PathBuf,
-    pub(crate) signature: String,
-    pub(crate) pq_signature: Option<String>,
-}
-
 pub(crate) struct Inner {
     pub(crate) status: UpdateStatus,
-    pub(crate) ready: Option<Ready>,
-    pub(crate) next_check: i64,
-    /// A check is running (`check`); there is never more than one.
-    checking: bool,
-    /// Bumped by `reset`: what a running check finds after that belongs to
-    /// the channel before, so it drops it and looks again.
-    pub(crate) generation: u64,
 }
 
 impl Inner {
     pub(crate) fn new(status: UpdateStatus) -> Self {
-        Self {
-            status,
-            ready: None,
-            next_check: 0,
-            checking: false,
-            generation: 0,
-        }
-    }
-
-    /// Forgets the downloaded update (another channel), unless an installer
-    /// is starting. A check under way looks again once it ends, so meanwhile
-    /// the state says checking. Returns whether it forgot.
-    pub(crate) fn reset(&mut self) -> bool {
-        if matches!(
-            self.status.state,
-            UpdatePhase::Disabled | UpdatePhase::Installing
-        ) {
-            return false;
-        }
-        self.generation += 1;
-        self.ready = None;
-        self.next_check = 0;
-        self.status = UpdateStatus {
-            state: if self.checking {
-                UpdatePhase::Checking
-            } else {
-                UpdatePhase::Idle
-            },
-            portable: self.status.portable,
-            ..Default::default()
-        };
-        true
-    }
-
-    /// Starts a check unless one is running: its generation.
-    pub(crate) fn begin_check(&mut self) -> Option<u64> {
-        if self.checking {
-            return None;
-        }
-        self.checking = true;
-        Some(self.generation)
-    }
-
-    /// Ends a check of `generation`, or returns the generation to check again
-    /// for when a reset came meanwhile. Under the same lock as `reset`, so a
-    /// reset either reaches this check or finds none running and the caller
-    /// starts one.
-    pub(crate) fn end_check(&mut self, generation: u64) -> Option<u64> {
-        if self.generation != generation {
-            return Some(self.generation);
-        }
-        self.checking = false;
-        None
-    }
-
-    /// Whether what a check of `generation` found still applies: not after a
-    /// reset, and never while an installer is starting, whose state only the
-    /// install itself ends.
-    pub(crate) fn current(&self, generation: u64) -> bool {
-        self.generation == generation && self.status.state != UpdatePhase::Installing
-    }
-
-    /// Hands out the ready installer to run, now installing.
-    pub(crate) fn start_install(&mut self) -> Option<Ready> {
-        let ready = self
-            .ready
-            .clone()
-            .filter(|_| self.status.state == UpdatePhase::Ready)?;
-        self.status.state = UpdatePhase::Installing;
-        self.status.error = None;
-        Some(ready)
-    }
-
-    /// The installer did not start: offered again, with `error` unless the
-    /// administrator prompt was declined; or, `changed` on disk, dropped.
-    pub(crate) fn install_failed(&mut self, changed: bool, error: Option<String>) {
-        if self.status.state != UpdatePhase::Installing {
-            return;
-        }
-        if changed {
-            self.ready = None;
-            self.next_check = 0;
-            self.status.state = UpdatePhase::Error;
-        } else {
-            self.status.state = UpdatePhase::Ready;
-        }
-        self.status.error = error;
+        Self { status }
     }
 }
 
-/// The updater's state as `Host` holds it, and whether the installer kept
-/// from the last run has been read back (`updater::start`), which checks
-/// wait for.
-pub struct Updates(
-    pub(crate) Mutex<Inner>,
-    pub(crate) tokio::sync::watch::Sender<bool>,
-);
+/// The updater's state as `Host` holds it.
+pub struct Updates(pub(crate) Mutex<Inner>);
 
 /// Why an update was not installed. `cancelled`: the administrator prompt
 /// was declined, which is no failure.

@@ -48,7 +48,9 @@
     "system": "Windows に合わせる",
     "light": "ライト",
     "dark": "ダーク",
-    "notSaved": "テーマを切り替えましたが、設定を保存できませんでした。次回の起動時に元のテーマに戻る場合があります。{error}"
+    "notSaved": "テーマを切り替えましたが、設定を保存できませんでした。次回の起動時に元のテーマに戻る場合があります。{error}",
+    "followFoolmoon": "FoolMoon の外観に合わせる",
+    "followFoolmoonDesc": "オンにすると、FoolMoon Launcher で選んだ色と質感に MoonTask がすぐに合わせます。自分でテーマを選ぶにはオフにします。"
   },
   "navigation": {
     "title": "ナビゲーション位置",
@@ -499,42 +501,24 @@
     "current": "現行バージョン {version}・{build}",
     "detail": {
       "ready": "インストールには管理者権限が必要です。インストール中は MoonTask が終了し、完了すると再起動します。",
-      "portable": "ポータブル版は自動更新に対応していません。リリース ページから新しいバージョンをダウンロードしてください。",
+      "portable": "FoolMoon ランチャーが新しいバージョンを探し、署名を確認してインストールします。ランチャーの「アプリ」ページを開いてください。",
       "downloaded": "{source} から {received} をダウンロードしました。",
       "downloadedOf": "{source} から {total} 中 {received} をダウンロードしました。",
       "checked": "最終チェック日：{time}。",
       "checkedFrom": "最終チェック：{time}、{source} から。",
-      "source": "アップデートは GitHub リリースまたは公式 MoonTask ミラーから提供されます。MoonTask は、インストール前にインストーラーの署名を検証します。"
+      "source": "FoolMoon ランチャーが新しいバージョンを探し、署名を確認してインストールします。ランチャーの「アプリ」ページを開いてください。"
     },
     "restart": "再起動とアップデート",
     "download": "ダウンロード",
     "check": "アップデートを確認する",
     "auto": {
       "title": "アップデートを自動的に確認する",
-      "desc": "1 日 1 回確認します。新しいバージョンはバックグラウンドでダウンロードされ、確認後にのみインストールされます。"
+      "desc": "FoolMoon ランチャーが新しいバージョンを見つけると MoonTask がお知らせします。許可なくインストールされることはありません。"
     },
     "whatsNew": {
       "title": "更新後に変更内容を表示",
       "desc": "無効にすると、右下の更新完了通知のみを表示します。",
       "view": "このバージョンの変更内容を表示"
-    },
-    "channel": {
-      "label": "更新チャネル",
-      "desc": "ベータ版はより早く新機能を追加しますが、安定版よりも安定性が低い可能性があります。ベータ版から安定版に切り替えた後、MoonTask は安定版が現在のバージョンより新しい場合にのみ更新されます。",
-      "stable": "安定版",
-      "beta": "ベータ版"
-    },
-    "route": {
-      "label": "ダウンロード元",
-      "desc": "GitHub プロキシは第三者が運営しており、この PC の IP アドレスとダウンロード対象のファイルを把握できます。インストーラーは署名とバージョン番号の検証に合格する必要があります。",
-      "direct": "GitHubのみ",
-      "proxy": "GitHub プロキシのみ"
-    },
-    "custom": {
-      "title": "カスタムプロキシ",
-      "desc": "GitHub の URL の前に追加するプレフィックスです。https を使用してください（例：https://example.com/）。",
-      "label": "カスタム プロキシ URL",
-      "save": "保存"
     },
     "star": {
       "title": "スターのリマインダー",
@@ -741,5 +725,7 @@
   "confirmEnd": {
     "title": "タスクの終了前に確認する",
     "desc": "オフにすると、タスクやプロセス ツリーの終了時に確認せず、すぐに実行します。"
-  }
+  },
+  "launcherUpdates": "ランチャーの更新を開く",
+  "launcherOwnsTaskKey": "Ctrl+Shift+Esc は現在 FoolMoon Launcher が処理しています。"
 }

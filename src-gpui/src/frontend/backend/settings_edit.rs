@@ -165,13 +165,6 @@ pub(in crate::frontend) fn update_settings(change: UpdateChange) -> SettingsEdit
     })
 }
 
-/// Saves the proxy typed in the box; nothing for an empty box. The proxy
-/// saved typed again saves nothing either, told as it is sent.
-pub(in crate::frontend) fn typed_proxy(typed: &str) -> Option<SettingsEdit> {
-    let proxy = typed.trim();
-    (!proxy.is_empty()).then(|| update_settings(UpdateChange::Proxy(proxy.to_owned())))
-}
-
 /// Saves the background intervals with `ms` as how often the data is sampled
 /// while the window is `away`: "minimized", or hidden in the tray.
 pub(in crate::frontend) fn background_intervals(away: &'static str, ms: u64) -> SettingsEdit {
@@ -429,32 +422,6 @@ mod tests {
         assert_eq!(found.map(|rule| rule.id.as_str()), Some("n"));
         assert!(queue.next(&held).is_none());
         assert_eq!(held.rules.len(), 1);
-    }
-
-    /// The saved proxy A, then B typed while another settings command is in
-    /// flight, and A again: A is the proxy held as it is typed, not the one
-    /// held as it is sent after B, so it is saved. With nothing in flight,
-    /// the saved proxy typed again saves nothing.
-    #[test]
-    fn the_proxy_typed_back_is_saved_after_another() {
-        let saved = "http://proxy-a.example:8080";
-        let mut held = Settings {
-            update_proxy: saved.into(),
-            ..Settings::default()
-        };
-        let mut queue = SettingsQueue::default();
-        assert!(super::typed_proxy("  ").is_none());
-        let again = super::typed_proxy(saved).unwrap();
-        assert!(matches!(
-            queue.ask(again, &held, false),
-            Some(Err(super::Held::Same))
-        ));
-        for typed in ["http://proxy-b.example:8080", saved] {
-            let edit = super::typed_proxy(typed).unwrap();
-            assert!(queue.ask(edit, &held, true).is_none());
-        }
-        assert!(answered(&mut queue, &mut held).is_empty());
-        assert_eq!(held.update_proxy, saved);
     }
 
     /// A change that failed changed nothing held: the one after it saves its

@@ -26,7 +26,9 @@
     "system": "跟隨系統",
     "light": "淺色",
     "dark": "深色",
-    "notSaved": "已切換佈景主題，但無法儲存此設定，下次啟動 MoonTask 時可能恢復原本的佈景主題。{error}"
+    "notSaved": "已切換佈景主題，但無法儲存此設定，下次啟動 MoonTask 時可能恢復原本的佈景主題。{error}",
+    "followFoolmoon": "跟隨 FoolMoon 外觀",
+    "followFoolmoonDesc": "開啟後，MoonTask 會即時跟隨 FoolMoon Launcher 中選擇的顏色與材質。關閉後可自選佈景主題。"
   },
   "navigation": {
     "title": "導覽列位置",
@@ -471,42 +473,24 @@
     "current": "目前版本 {version} · {build}",
     "detail": {
       "ready": "安裝需要系統管理員授權；安裝期間 MoonTask 將結束，完成後自動重新啟動。",
-      "portable": "免安裝版不支援自動更新，請從發行頁下載新版本。",
+      "portable": "FoolMoon 啟動器會尋找新版本、驗證簽章並安裝。請開啟啟動器的「應用程式」頁面。",
       "downloaded": "已下載 {received}，來自 {source}。",
       "downloadedOf": "已下載 {received} / {total}，來自 {source}。",
       "checked": "上次檢查：{time}。",
       "checkedFrom": "上次檢查：{time}，來自 {source}。",
-      "source": "更新來自 GitHub Releases 或 MoonTask 官方鏡像，安裝前驗證安裝套件簽章。"
+      "source": "FoolMoon 啟動器會尋找新版本、驗證簽章並安裝。請開啟啟動器的「應用程式」頁面。"
     },
     "restart": "重新啟動並更新",
     "download": "前往下載",
     "check": "檢查更新",
     "auto": {
       "title": "自動檢查更新",
-      "desc": "每天檢查一次，新版本在背景下載，安裝前需手動確認。"
+      "desc": "FoolMoon 啟動器發現新版本時，MoonTask 會提醒你。未經同意不會安裝任何內容。"
     },
     "whatsNew": {
       "title": "更新後顯示更新內容",
       "desc": "關閉後僅在右下角提示已更新。",
       "view": "檢視本版本更新"
-    },
-    "channel": {
-      "label": "更新通道",
-      "desc": "測試版提前提供新功能，穩定性可能不及穩定版。由測試版切換至穩定版後，需等到穩定版的版本號高於目前版本時才會更新。",
-      "stable": "穩定版",
-      "beta": "測試版"
-    },
-    "route": {
-      "label": "下載線路",
-      "desc": "加速 Proxy 由第三方提供，可得知本機的 IP 位址及所下載的檔案；安裝套件須通過簽章與版本號驗證。",
-      "direct": "僅連線 GitHub",
-      "proxy": "僅使用加速 Proxy"
-    },
-    "custom": {
-      "title": "自訂 Proxy",
-      "desc": "新增在 GitHub 位址之前的前置詞，須使用 https，例如 https://example.com/。",
-      "label": "自訂 Proxy 位址",
-      "save": "儲存"
     },
     "star": {
       "title": "Star 提醒",
@@ -735,5 +719,7 @@
   "confirmEnd": {
     "title": "結束處理程序前確認",
     "desc": "關閉後，結束處理程序或處理程序樹時不再詢問，立即執行。"
-  }
+  },
+  "launcherUpdates": "開啟啟動器更新",
+  "launcherOwnsTaskKey": "Ctrl+Shift+Esc 目前由 FoolMoon Launcher 處理。"
 }

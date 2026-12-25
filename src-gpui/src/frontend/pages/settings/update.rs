@@ -1,24 +1,11 @@
 //! Updates: the state of the offered release and what can be done with it,
-//! the check schedule, channel, route and proxy, and the version and kind of
+//! the check schedule, and the version and kind of
 //! this build, which the About page and the tray show as well.
 use super::super::section_rail::SectionCard;
 use super::*;
-use crate::frontend::backend::settings_edit::{UpdateChange, typed_proxy, update_settings};
-use crate::frontend::widgets::{ButtonExt, Field, Tone};
-use crate::settings::{UpdateChannel, UpdateRoute};
+use crate::frontend::backend::settings_edit::{UpdateChange, update_settings};
+use crate::frontend::widgets::{ButtonExt, Tone};
 use crate::updater::UpdatePhase;
-
-/// The channels on offer, each with the text that names it.
-const CHANNELS: [(UpdateChannel, &str); 2] = [
-    (UpdateChannel::Stable, "settings.update.channel.stable"),
-    (UpdateChannel::Beta, "settings.update.channel.beta"),
-];
-
-/// The routes on offer, each with the text that names it.
-const ROUTES: [(UpdateRoute, &str); 2] = [
-    (UpdateRoute::Direct, "settings.update.route.direct"),
-    (UpdateRoute::Proxy, "settings.update.route.proxy"),
-];
 
 impl Desktop {
     // ---- Updates ----------------------------------------------------------------
@@ -26,17 +13,6 @@ impl Desktop {
     /// Saves the update settings with `change` made to them.
     fn save_update(&mut self, change: UpdateChange, window: &mut Window, cx: &mut Context<Self>) {
         self.edit_settings(update_settings(change), window, cx);
-    }
-
-    fn save_proxy_draft(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(input) = self.overlay.inputs.get("proxyDraft").cloned() else {
-            return;
-        };
-        // Whether it is the proxy saved is told as it is sent, after the
-        // settings changes waiting before it.
-        if let Some(edit) = typed_proxy(&input.read(cx).value()) {
-            self.edit_settings(edit, window, cx);
-        }
     }
 
     pub(super) fn update_cards(
@@ -164,7 +140,10 @@ impl Desktop {
                 .into_any_element(),
             );
         }
-        if state == Some(UpdatePhase::Available) && !version.is_empty() {
+        if state == Some(UpdatePhase::Available)
+            && !version.is_empty()
+            && crate::foolmoon_bridge::launcher_exe().is_none()
+        {
             let version = version.to_owned();
             controls.push(
                 self.btn(
@@ -364,100 +343,6 @@ impl Desktop {
             "settings.update.whatsNew.desc",
             vec![view, whats_new],
         ));
-        let channel = self.held.settings.update_channel;
-        let channel_select = self.select(
-            "update-channel",
-            label("settings.update.channel.label"),
-            CHANNELS.iter().map(|(_, key)| label(key)).collect(),
-            CHANNELS.iter().position(|(known, _)| *known == channel),
-            false,
-            |this, index, window, cx| {
-                this.save_update(UpdateChange::Channel(CHANNELS[index].0), window, cx)
-            },
-            cx,
-        );
-        cards.push(self.setting_text(
-            "updateChannel",
-            "SparkleIcon",
-            "settings.update.channel.label",
-            "settings.update.channel.desc",
-            vec![channel_select],
-        ));
-        let route = self.held.settings.update_route;
-        let route_select = self.select(
-            "update-route",
-            label("settings.update.route.label"),
-            ROUTES.iter().map(|(_, key)| label(key)).collect(),
-            // The automatic route of an older version is GitHub alone now.
-            Some(usize::from(route == UpdateRoute::Proxy)),
-            false,
-            |this, index, window, cx| {
-                this.save_update(UpdateChange::Route(ROUTES[index].0), window, cx)
-            },
-            cx,
-        );
-        cards.push(self.setting_text(
-            "updateRoute",
-            "GlobeIcon",
-            "settings.update.route.label",
-            "settings.update.route.desc",
-            vec![route_select],
-        ));
-        if route == UpdateRoute::Proxy {
-            let proxy = self.held.settings.update_proxy.clone();
-            {
-                let initial = self
-                    .overlay
-                    .proxy_draft
-                    .clone()
-                    .unwrap_or_else(|| proxy.clone());
-                let input = self.inline_input(
-                    "proxyDraft",
-                    &initial,
-                    |this, window, cx| this.save_proxy_draft(window, cx),
-                    window,
-                    cx,
-                );
-                let draft = input.read(cx).value().trim().to_owned();
-                // While a settings change is on its way, the proxy saved may
-                // change before this one is sent: it is told then whether
-                // the draft saves anything.
-                let unchanged = draft == proxy && !self.awaits(&Answer::Settings);
-                let form = div()
-                    .flex()
-                    .items_center()
-                    .gap(px(8.))
-                    .child(div().w(px(220.)).child(self.text_field(
-                        &input,
-                        widgets::input(&input),
-                        Field::Boxed,
-                        label("settings.update.custom.label").into(),
-                        true,
-                        window,
-                        cx,
-                    )))
-                    .child(
-                        self.btn(
-                            "proxy-save",
-                            label("settings.update.custom.save"),
-                            None,
-                            Tone::Plain,
-                        )
-                        .inert(draft.is_empty() || unchanged)
-                        .on_click(
-                            cx.listener(|this, _, window, cx| this.save_proxy_draft(window, cx)),
-                        ),
-                    )
-                    .into_any_element();
-                cards.push(self.setting_text(
-                    "customProxy",
-                    "GlobeIcon",
-                    "settings.update.custom.title",
-                    "settings.update.custom.desc",
-                    vec![form],
-                ));
-            }
-        }
     }
 
     /// Starts the downloaded installer; a declined prompt is no failure.

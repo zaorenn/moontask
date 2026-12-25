@@ -325,7 +325,6 @@ pub(in crate::frontend) struct OverlayModalState {
     pub forms: HashMap<String, Entity<InputState>>,
     pub inputs: HashMap<String, Entity<InputState>>,
     pub input_subscriptions: Vec<Subscription>,
-    pub proxy_draft: Option<String>,
     pub spin: Option<widgets::Spin>,
     pub spin_hover: Option<(&'static str, bool)>,
     pub hotkey: widgets::HotkeyCard,

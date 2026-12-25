@@ -48,7 +48,9 @@
     "system": "Wie Windows",
     "light": "Hell",
     "dark": "Dunkel",
-    "notSaved": "Das Design wurde geändert, konnte aber nicht gespeichert werden; beim nächsten Start verwendet MoonTask möglicherweise wieder das vorherige Design. {error}"
+    "notSaved": "Das Design wurde geändert, konnte aber nicht gespeichert werden; beim nächsten Start verwendet MoonTask möglicherweise wieder das vorherige Design. {error}",
+    "followFoolmoon": "Aussehen von FoolMoon übernehmen",
+    "followFoolmoonDesc": "Ist dies an, übernimmt MoonTask sofort Farbe und Material aus dem FoolMoon Launcher. Schalte es aus, um ein eigenes Design zu wählen."
   },
   "navigation": {
     "title": "Navigationsposition",
@@ -514,42 +516,24 @@
     "current": "Aktuelle Version {version} · {build}",
     "detail": {
       "ready": "Für die Installation ist eine Administratorberechtigung erforderlich. MoonTask wird währenddessen beendet und danach neu gestartet.",
-      "portable": "Die portable Version wird nicht automatisch aktualisiert. Laden Sie die neue Version von der Release-Seite herunter.",
+      "portable": "Der FoolMoon-Launcher sucht neue Versionen, prüft ihre Signatur und installiert sie. Öffne dort die Seite „Apps“.",
       "downloaded": "{received} von {source} heruntergeladen.",
       "downloadedOf": "{received} von {total} von {source} heruntergeladen.",
       "checked": "Zuletzt überprüft: {time}.",
       "checkedFrom": "Zuletzt überprüft: {time}, von {source}.",
-      "source": "Updates kommen von GitHub-Releases oder dem offiziellen MoonTask-Spiegel. MoonTask überprüft die Signatur des Installationsprogramms vor der Installation."
+      "source": "Der FoolMoon-Launcher sucht neue Versionen, prüft ihre Signatur und installiert sie. Öffne dort die Seite „Apps“."
     },
     "restart": "Neu starten und aktualisieren",
     "download": "Herunterladen",
     "check": "Nach Updates suchen",
     "auto": {
       "title": "Automatisch nach Updates suchen",
-      "desc": "Überprüft einmal täglich. Neue Versionen werden im Hintergrund heruntergeladen und erst nach Bestätigung installiert."
+      "desc": "MoonTask sagt Bescheid, wenn der FoolMoon-Launcher eine neue Version gefunden hat. Ohne Zustimmung wird nichts installiert."
     },
     "whatsNew": {
       "title": "Neuerungen nach dem Update anzeigen",
       "desc": "Bei deaktivierter Option erscheint nur unten rechts ein Hinweis auf das abgeschlossene Update.",
       "view": "Änderungen dieser Version anzeigen"
-    },
-    "channel": {
-      "label": "Updatekanal",
-      "desc": "Beta bietet neue Funktionen früher, kann aber weniger stabil als der Kanal „Stabil“ sein. Nach dem Wechsel von „Beta“ zu „Stabil“ erfolgt ein Update erst, wenn eine stabile Version eine höhere Versionsnummer als die aktuelle Version hat.",
-      "stable": "Stabil",
-      "beta": "Beta"
-    },
-    "route": {
-      "label": "Downloadquelle",
-      "desc": "GitHub-Proxys werden von Dritten betrieben. Sie können die IP-Adresse dieses PCs und die heruntergeladenen Dateien sehen. Installationspakete müssen die Signatur- und Versionsprüfung bestehen.",
-      "direct": "Nur GitHub",
-      "proxy": "Nur über GitHub-Proxy"
-    },
-    "custom": {
-      "title": "Benutzerdefinierter Proxy",
-      "desc": "Ein Präfix, das vor GitHub-URLs hinzugefügt wurde. Es muss https verwenden, z. B. https://example.com/.",
-      "label": "Benutzerdefinierte Proxy-URL",
-      "save": "Speichern"
     },
     "star": {
       "title": "Stern-Erinnerung",
@@ -759,5 +743,7 @@
   "confirmEnd": {
     "title": "Vor dem Beenden eines Tasks bestätigen",
     "desc": "Wenn deaktiviert, werden Tasks und Prozessstrukturen ohne Rückfrage sofort beendet."
-  }
+  },
+  "launcherUpdates": "Updates im Launcher öffnen",
+  "launcherOwnsTaskKey": "Strg+Umschalt+Esc wird derzeit vom FoolMoon Launcher verwaltet."
 }

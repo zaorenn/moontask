@@ -48,7 +48,9 @@
     "system": "Windows 설정 따르기",
     "light": "밝게",
     "dark": "어둡게",
-    "notSaved": "테마를 변경했지만 설정을 저장하지 못했습니다. 다음에 MoonTask를 시작하면 이전 테마로 돌아갈 수 있습니다. {error}"
+    "notSaved": "테마를 변경했지만 설정을 저장하지 못했습니다. 다음에 MoonTask를 시작하면 이전 테마로 돌아갈 수 있습니다. {error}",
+    "followFoolmoon": "FoolMoon 모양 따르기",
+    "followFoolmoonDesc": "켜면 MoonTask가 FoolMoon Launcher에서 고른 색과 재질을 바로 따릅니다. 직접 테마를 고르려면 끄세요."
   },
   "navigation": {
     "title": "탐색 모음 위치",
@@ -493,42 +495,24 @@
     "current": "현재 버전 {version} · {build}",
     "detail": {
       "ready": "설치하려면 관리자 권한이 필요합니다. 설치 중에는 MoonTask가 종료되며, 설치가 끝나면 다시 시작합니다.",
-      "portable": "포터블 버전은 자동 업데이트를 지원하지 않습니다. 릴리스 페이지에서 새 버전을 다운로드하세요.",
+      "portable": "FoolMoon 런처가 새 버전을 찾아 서명을 확인하고 설치합니다. 런처의 앱 페이지를 여세요.",
       "downloaded": "다운로드 완료: {received} · 출처: {source}",
       "downloadedOf": "다운로드: {received} / {total} · 출처: {source}",
       "checked": "마지막 확인: {time}",
       "checkedFrom": "마지막 확인: {time} · 출처: {source}",
-      "source": "업데이트는 GitHub 릴리스 또는 MoonTask 공식 미러에서 제공됩니다. 설치하기 전에 설치 프로그램의 서명을 확인합니다."
+      "source": "FoolMoon 런처가 새 버전을 찾아 서명을 확인하고 설치합니다. 런처의 앱 페이지를 여세요."
     },
     "restart": "다시 시작하고 업데이트",
     "download": "다운로드",
     "check": "업데이트 확인",
     "auto": {
       "title": "업데이트 자동 확인",
-      "desc": "하루에 한 번 확인합니다. 새 버전은 백그라운드에서 다운로드되며 확인을 거쳐야 설치됩니다."
+      "desc": "FoolMoon 런처가 새 버전을 찾으면 MoonTask가 알려 줍니다. 동의 없이는 아무것도 설치되지 않습니다."
     },
     "whatsNew": {
       "title": "업데이트 후 변경 사항 표시",
       "desc": "끄면 MoonTask가 업데이트되었다는 알림만 오른쪽 아래에 표시됩니다.",
       "view": "이 버전의 변경 사항 보기"
-    },
-    "channel": {
-      "label": "업데이트 채널",
-      "desc": "베타 버전에서 새 기능을 먼저 사용할 수 있지만, 안정 버전보다 불안정할 수 있습니다. 베타에서 안정 채널로 바꾸면 현재 버전보다 최신 안정 버전이 나왔을 때만 업데이트합니다.",
-      "stable": "안정 버전",
-      "beta": "베타 버전"
-    },
-    "route": {
-      "label": "다운로드 경로",
-      "desc": "GitHub 프록시는 제3자가 운영하며, 이 PC의 IP 주소와 다운로드한 파일을 확인할 수 있습니다. 설치 프로그램은 서명과 버전 검사를 통과해야 합니다.",
-      "direct": "GitHub만 사용",
-      "proxy": "GitHub 프록시만 사용"
-    },
-    "custom": {
-      "title": "사용자 지정 프록시",
-      "desc": "GitHub URL 앞에 붙일 주소입니다. https://example.com/처럼 https를 사용해야 합니다.",
-      "label": "사용자 지정 프록시 URL",
-      "save": "저장"
     },
     "star": {
       "title": "GitHub 스타 알림",
@@ -735,5 +719,7 @@
   "confirmEnd": {
     "title": "작업 끝내기 전에 확인",
     "desc": "끄면 작업이나 프로세스 트리를 끝낼 때 묻지 않고 바로 실행합니다."
-  }
+  },
+  "launcherUpdates": "런처 업데이트 열기",
+  "launcherOwnsTaskKey": "Ctrl+Shift+Esc는 현재 FoolMoon Launcher가 처리합니다."
 }

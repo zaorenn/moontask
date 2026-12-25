@@ -52,14 +52,10 @@
   },
   "update": {
     "title": "Güncel kalın",
-    "body": "MoonTask yeni sürümleri GitHub Releases'ten alır. Yükleyiciler imza denetiminden geçmek zorundadır ve onay olmadan hiçbir şey yüklenmez.",
+    "body": "Yeni sürümleri FoolMoon launcher arar, imzasını denetler ve kurar. Launcher'ın Uygulamalar sayfasını aç.",
     "check": "Güncellemeleri otomatik denetle",
-    "checkHint": "Başlangıçtan yaklaşık bir dakika sonra, ardından günde bir kez.",
+    "checkHint": "FoolMoon launcher yeni bir sürüm bulunca MoonTask haber verir. Onayın olmadan hiçbir şey kurulmaz.",
     "notifyHint": "MoonTask gizli veya etkin değilken Windows bildirimlerini kullanır.",
-    "channel": "Güncelleme kanalı",
-    "stable": "Kararlı",
-    "beta": "Beta",
-    "betaHint": "Beta, ön sürümleri de alır: yeni özellikler daha erken gelir ancak daha az kararlı olabilir.",
     "unavailable": "Bu sürüm kendini güncelleyemez."
   },
   "privilege": {

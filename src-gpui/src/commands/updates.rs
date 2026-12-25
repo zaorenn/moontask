@@ -10,16 +10,16 @@ pub fn update_status(app: &Host) -> UpdateStatus {
     updater::status(app)
 }
 
-/// Starts a check; progress arrives as `update-status` events.
+/// Reads anew what the launcher noted.
 pub fn check_update(app: &Host) -> UpdateStatus {
-    let handle = app.clone();
-    crate::async_runtime::spawn(async move { updater::check(&handle).await });
+    updater::check(app);
     updater::status(app)
 }
 
-/// Runs the downloaded installer; Argus exits and the installer relaunches it.
+/// The launcher installs updates: its Apps page is opened.
 pub fn install_update(app: &Host) -> Result<(), updater::InstallError> {
-    updater::install(app)
+    updater::open_release_page(&updater::status(app).version.unwrap_or_default())
+        .map_err(updater::InstallError::failed)
 }
 
 pub fn set_update_settings(
@@ -35,7 +35,6 @@ pub fn set_update_settings(
         updater::normalize_proxy(&proxy)?
     };
     let store = app.settings();
-    let previous = store.get().update_channel;
     store
         .update(|s| {
             s.update_check = check;
@@ -44,12 +43,6 @@ pub fn set_update_settings(
             s.update_proxy = proxy;
         })
         .map_err(|e| argus_core::os_message::io_error(&e))?;
-    // A downloaded update belongs to the old channel; look at the new one now.
-    if previous != channel {
-        updater::reset(app);
-        let handle = app.clone();
-        crate::async_runtime::spawn(async move { updater::check(&handle).await });
-    }
     Ok(settings_view(app))
 }
 

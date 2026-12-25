@@ -182,12 +182,6 @@ impl Desktop {
             "install_update" => {
                 self.overlay.busy.remove("install");
             }
-            "set_update_settings" => {
-                if matches!(reply, AppReply::Settings(_)) {
-                    self.overlay.proxy_draft = None;
-                    self.overlay.inputs.remove("proxyDraft");
-                }
-            }
             "export_config" => {
                 self.overlay.busy.remove("configTransfer");
                 self.notify_toast(ToastKind::Success, label("settings.transfer.exported"));

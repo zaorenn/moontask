@@ -48,7 +48,9 @@
     "system": "跟随系统",
     "light": "浅色",
     "dark": "深色",
-    "notSaved": "已切换主题，但未能保存此设置，下次启动 MoonTask 时可能恢复原主题。{error}"
+    "notSaved": "已切换主题，但未能保存此设置，下次启动 MoonTask 时可能恢复原主题。{error}",
+    "followFoolmoon": "跟随 FoolMoon 外观",
+    "followFoolmoonDesc": "开启后，MoonTask 会实时跟随 FoolMoon Launcher 中选择的颜色和材质。关闭后可自选主题。"
   },
   "navigation": {
     "title": "导航栏位置",
@@ -493,42 +495,24 @@
     "current": "当前版本 {version} · {build}",
     "detail": {
       "ready": "安装需要管理员授权；安装期间 MoonTask 将退出，完成后自动重新启动。",
-      "portable": "免安装版不支持自动更新，请从发布页下载新版本。",
+      "portable": "FoolMoon 启动器会查找新版本、校验签名并安装。请打开启动器的“应用”页面。",
       "downloaded": "已下载 {received}，来自 {source}。",
       "downloadedOf": "已下载 {received} / {total}，来自 {source}。",
       "checked": "上次检查：{time}。",
       "checkedFrom": "上次检查：{time}，来自 {source}。",
-      "source": "更新来自 GitHub Releases 或 MoonTask 官方镜像，安装前校验安装包签名。"
+      "source": "FoolMoon 启动器会查找新版本、校验签名并安装。请打开启动器的“应用”页面。"
     },
     "restart": "重启并更新",
     "download": "前往下载",
     "check": "检查更新",
     "auto": {
       "title": "自动检查更新",
-      "desc": "每天检查一次，新版本在后台下载，安装前需手动确认。"
+      "desc": "FoolMoon 启动器发现新版本时，MoonTask 会提醒你。未经同意不会安装任何内容。"
     },
     "whatsNew": {
       "title": "更新后显示更新内容",
       "desc": "关闭后仅在右下角提示已更新。",
       "view": "查看本版本更新"
-    },
-    "channel": {
-      "label": "更新通道",
-      "desc": "测试版提前提供新功能，稳定性可能不及稳定版。由测试版切换到稳定版后，需等到稳定版的版本号高于当前版本时才会更新。",
-      "stable": "稳定版",
-      "beta": "测试版"
-    },
-    "route": {
-      "label": "下载线路",
-      "desc": "加速代理由第三方提供，可获知本机的 IP 地址及所下载的文件；安装包须通过签名与版本号校验。",
-      "direct": "仅连接 GitHub",
-      "proxy": "仅使用加速代理"
-    },
-    "custom": {
-      "title": "自定义代理",
-      "desc": "添加在 GitHub 地址之前的前缀，须使用 https，例如 https://example.com/。",
-      "label": "自定义代理地址",
-      "save": "保存"
     },
     "star": {
       "title": "Star 提醒",
@@ -735,5 +719,7 @@
   "confirmEnd": {
     "title": "结束进程前确认",
     "desc": "关闭后，结束进程或进程树时不再询问，立即执行。"
-  }
+  },
+  "launcherUpdates": "打开启动器更新",
+  "launcherOwnsTaskKey": "Ctrl+Shift+Esc 目前由 FoolMoon Launcher 处理。"
 }
