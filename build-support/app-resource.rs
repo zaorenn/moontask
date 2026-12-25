@@ -47,7 +47,8 @@ pub fn configure(program: &Program) {
     } else {
         String::new()
     };
-    let product = metadata["productName"].as_str().unwrap();
+    // (productName is the one its files, folders and records are kept under)
+    let product = metadata["displayName"].as_str().unwrap();
     let resource = format!(
         "#pragma code_page(65001)\n#include <windows.h>\n{}1 VERSIONINFO\nFILEVERSION {}\nPRODUCTVERSION {}\nFILEOS VOS_NT_WINDOWS32\nFILETYPE VFT_APP\nBEGIN\n BLOCK \"StringFileInfo\"\n BEGIN\n BLOCK \"040904B0\"\n BEGIN\n VALUE \"ProductName\", \"{}\\0\"\n VALUE \"FileDescription\", \"{}\\0\"\n VALUE \"FileVersion\", \"{}\\0\"\n VALUE \"ProductVersion\", \"{}\\0\"\n VALUE \"CompanyName\", \"{}\\0\"\n VALUE \"LegalCopyright\", \"{}\\0\"\n END\n END\n BLOCK \"VarFileInfo\"\n BEGIN\n VALUE \"Translation\", 0x409, 1200\n END\nEND\n",
         icon,

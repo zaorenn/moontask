@@ -245,6 +245,21 @@ fn uninstall() -> Result<()> {
     removed
 }
 
+/// Whether the registered service runs a program older than this one.
+pub(crate) fn image_behind() -> bool {
+    let image = (|| {
+        let manager = scm(SC_MANAGER_CONNECT)?;
+        open(&manager, SERVICE_QUERY_STATUS | SERVICE_QUERY_CONFIG)?
+            .map(|service| binary(&service, &directory()?))
+            .transpose()
+    })();
+    image
+        .ok()
+        .flatten()
+        .and_then(|image| crate::taskmgr::image_version(&image))
+        .is_some_and(|version| crate::taskmgr::older(version, crate::VERSION))
+}
+
 /// Brings an installed service to this executable, for the installer: it
 /// already runs elevated after replacing argus.exe, so an update asks for
 /// administrator rights once. The service stays with the account that

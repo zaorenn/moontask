@@ -974,14 +974,29 @@ pub fn run_mode(id: &str) -> Option<i32> {
                 // Every installation runs this. What the sensor driver's setups
                 // of Argus 0.5 and earlier left goes now: this version keeps
                 // it in the protected folder.
-                let _ = crate::driver::retire_legacy_setup();
-                refresh(id, false)
+                bring_along(id)
             }
             "--argus-admin-remove" if args.len() == 1 => refresh(id, true),
             _ => ticket::standard_mode(id, &args).unwrap_or(Err(87)),
         },
     ))
 }
+/// Whether this account starts an administrator copy older than this program.
+pub(crate) fn copy_behind(id: &str) -> bool {
+    security::current_sid()
+        .and_then(|sid| grant(id, &sid))
+        .ok()
+        .flatten()
+        .and_then(|(dir, record)| crate::taskmgr::image_version(&dir.join(&record.image)))
+        .is_some_and(|version| crate::taskmgr::older(version, crate::VERSION))
+}
+
+/// The administrator copies replaced by this program, as its installer asks.
+pub(crate) fn bring_along(id: &str) -> Result<()> {
+    let _ = crate::driver::retire_legacy_setup();
+    refresh(id, false)
+}
+
 fn refresh(id: &str, remove: bool) -> Result<()> {
     if !argus_core::privilege::is_elevated() {
         return Err(5);

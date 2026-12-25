@@ -746,7 +746,7 @@
     "exported": "Yapılandırma dosyası dışa aktarıldı.",
     "confirm": {
       "title": "Yapılandırmayı içe aktar",
-      "body": "Mevcut ayarlar ve arayüz tercihleri değiştirilecek, ardından MoonTask yeniden başlatılacaktır.\n\nArgus {version} sürümünden dışa aktarıldı, {time}",
+      "body": "Mevcut ayarlar ve arayüz tercihleri değiştirilecek, ardından MoonTask yeniden başlatılacaktır.\n\nMoonTask {version} sürümünden dışa aktarıldı, {time}",
       "action": "İçe aktar ve yeniden başlat"
     },
     "error": {

@@ -28,6 +28,7 @@ pub use errors::{
 pub(crate) use follow::{
     follow_update, maintenance_error, recovery_files_unused, restore_for_maintenance, sweep,
 };
+pub(crate) use status::copy_behind;
 pub use status::{Cause, Failure, Status, Step, status};
 pub(crate) use status::{image_version, older};
 

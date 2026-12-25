@@ -320,6 +320,11 @@ impl Failure {
     }
 }
 
+/// Whether the replacement is on and opens a copy older than this program.
+pub(crate) fn copy_behind() -> bool {
+    status().is_ok_and(|status| status.older.is_some())
+}
+
 pub fn status() -> Result<Status> {
     let mut machine = machine()?;
     let live = machine.observe()?;

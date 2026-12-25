@@ -9,6 +9,7 @@ pub(crate) use health::{directory, owner, running_pid};
 #[cfg(test)]
 pub(crate) use tx::IMAGE;
 pub use uac::{ManageServiceAction, manage};
+pub(crate) use uac::image_behind;
 pub(crate) use uac::{refresh, run_helper};
 
 #[cfg(test)]

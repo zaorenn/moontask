@@ -206,6 +206,9 @@ pub fn run() -> anyhow::Result<()> {
     if let Some(code) = argus_service::admin::run_mode(&options.identifier) {
         std::process::exit(code);
     }
+    if let Some(code) = leftovers::copies_mode(&options.identifier) {
+        std::process::exit(code);
+    }
     let paths = native_runtime::Paths::new(options.identifier.clone());
     if std::env::args().any(|a| leftovers::is_close_arg(&a)) {
         leftovers::close_copies(&options.identifier);

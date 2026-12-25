@@ -4,6 +4,7 @@
 pub mod admin;
 mod background;
 mod cleanup;
+pub mod copies;
 mod diagnostics;
 mod disk;
 pub mod driver;

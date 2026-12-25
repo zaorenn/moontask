@@ -1,1 +1,1 @@
-{ "id": "moontask", "name": "MoonTask", "dir": "MoonTask", "exe": "moontask.exe", "repo": "https://github.com/zaorenn/moontask", "license": "AGPL-3.0-or-later", "showLicense": true }
+{ "id": "moontask", "name": "MoonTask", "dir": "MoonTask", "exe": "moontask.exe", "repo": "https://github.com/zaorenn/moontask", "license": "AGPL-3.0-or-later", "showLicense": true, "afterInstall": "--after-install" }

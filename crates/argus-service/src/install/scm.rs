@@ -288,6 +288,41 @@ fn set_binary(service: &Service, path: &Path) -> Result<()> {
     )
 }
 
+/// The name Windows lists the service under. A service registered by a version
+/// that went by another name keeps that one until it is written again.
+fn write_name(service: &Service) {
+    let name = wide(&display_name());
+    let result = unsafe {
+        ChangeServiceConfigW(
+            service.0,
+            ENUM_SERVICE_TYPE(SERVICE_NO_CHANGE),
+            SERVICE_START_TYPE(SERVICE_NO_CHANGE),
+            SERVICE_ERROR(SERVICE_NO_CHANGE),
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            PCWSTR(name.as_ptr()),
+        )
+    };
+    if let Err(error) = result {
+        argus_core::diagnostics::warn(
+            "service display name",
+            argus_core::diagnostics::code(win(error)),
+        );
+    }
+}
+
+fn display_name() -> String {
+    if cfg!(debug_assertions) {
+        tr!("service.displayNameDev")
+    } else {
+        tr!("service.displayName")
+    }
+}
+
 /// Lets the SCM restart the service after an unexpected exit, three times with
 /// growing pauses, and then do nothing until the reset period passes. The
 /// trailing `SC_ACTION_NONE` is what ends the sequence: once the failures
@@ -444,14 +479,7 @@ impl ScmControl for Machine<'_> {
                 CreateServiceW(
                     self.manager.0,
                     PCWSTR(wide(crate::SERVICE_NAME).as_ptr()),
-                    PCWSTR(
-                        wide(&if cfg!(debug_assertions) {
-                            tr!("service.displayNameDev")
-                        } else {
-                            tr!("service.displayName")
-                        })
-                        .as_ptr(),
-                    ),
+                    PCWSTR(wide(&display_name()).as_ptr()),
                     SERVICE_ALL_ACCESS,
                     SERVICE_WIN32_OWN_PROCESS,
                     SERVICE_AUTO_START,
@@ -495,6 +523,7 @@ impl ScmControl for Machine<'_> {
     fn set_failure_actions(&mut self) {
         if let Some(service) = self.service.as_ref() {
             write_failure_actions(service);
+            write_name(service);
         }
     }
 

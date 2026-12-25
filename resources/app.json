@@ -2,7 +2,8 @@
   "productName": "Argus",
   "version": "0.8.0",
   "identifier": "dev.argus.taskmanager",
-  "publisher": "Argus contributors",
+  "displayName": "MoonTask",
+  "publisher": "FoolMoon",
   "copyright": "© 2026 Argus contributors",
   "homepage": "https://github.com/zaorenn/moontask",
   "window": {
